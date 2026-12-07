@@ -123,6 +123,9 @@ Structure:
 - A shared `.phone-tabbar` at the bottom whose active tab the story updates as it moves between
   views. Memory and More have no view in the demo, so they're `<a href="#practice">` links that
   smooth-scroll to the Practice section (`html`'s `scroll-behavior`, instant under reduced motion).
+  Their `data-glow-target` tells `Practice.astro`'s script which card to outline once the scroll
+  settles — Memory → the Memory card, More → the Analyze a sentence card — with the same 2px accent
+  border flash as the app's `useHighlightFlash` (`.is-highlighted` in `global.css`).
 - A hidden "↻ Replay" button that appears once the story finishes.
 
 Two `<script>` blocks:

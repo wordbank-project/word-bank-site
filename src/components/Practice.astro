@@ -52,7 +52,10 @@ function posClass(pos: string): string {
 
     <div class="grid grid-cols-2 gap-8 max-[860px]:grid-cols-1" data-stagger>
         {/* ---- Analyze a sentence ---- */}
-        <article class="rounded-[14px] border border-line bg-card p-6.5">
+        <article
+            class="relative rounded-[14px] border border-line bg-card p-6.5"
+            data-practice-card="analyze"
+        >
             <h3 class="mb-2 text-[1.05rem]">{t.practice.analyze.heading}</h3>
             <p class="mb-5 text-[0.93rem] text-ink-muted">
                 {t.practice.analyze.intro}
@@ -129,7 +132,10 @@ function posClass(pos: string): string {
         </article>
 
         {/* ---- Memory ---- */}
-        <article class="rounded-[14px] border border-line bg-card p-6.5">
+        <article
+            class="relative rounded-[14px] border border-line bg-card p-6.5"
+            data-practice-card="memory"
+        >
             <h3 class="mb-2 text-[1.05rem]">{t.practice.memory.heading}</h3>
             <p class="mb-5 text-[0.93rem] text-ink-muted">
                 {t.practice.memory.intro}
@@ -433,4 +439,57 @@ function posClass(pos: string): string {
             showCard(0);
         });
     }
+
+    // ---- Highlight a card when the phone mockup's tab bar links here ----
+    // PhoneMockup's Memory and More tabs are #practice links carrying
+    // data-glow-target ("memory" / "analyze"). Once the smooth scroll has
+    // settled, briefly outline that card (the app's highlight-border flash)
+    // so the visitor sees where to look.
+    const HIGHLIGHT_MS = 1700;
+
+    // Resolves once the page has stopped scrolling (scrollY unchanged for a
+    // few frames), or after a cap, since Safari has no reliable `scrollend`.
+    function waitForScrollEnd(): Promise<void> {
+        return new Promise((resolve) => {
+            const started = performance.now();
+            let lastY = window.scrollY;
+            let stableFrames = 0;
+            const check = () => {
+                const y = window.scrollY;
+                stableFrames = y === lastY ? stableFrames + 1 : 0;
+                lastY = y;
+                if (stableFrames >= 6 || performance.now() - started > 1500) {
+                    resolve();
+                    return;
+                }
+                requestAnimationFrame(check);
+            };
+            requestAnimationFrame(check);
+        });
+    }
+
+    const highlightTimers = new Map<HTMLElement, number>();
+    document.querySelectorAll<HTMLAnchorElement>("[data-glow-target]").forEach((link) =>
+        link.addEventListener("click", async () => {
+            const target = document.querySelector<HTMLElement>(
+                `[data-practice-card="${link.dataset.glowTarget}"]`,
+            );
+            if (!target) {
+                return;
+            }
+            await waitForScrollEnd();
+            // Restart the highlight if it's still running from a previous tap.
+            target.classList.remove("is-highlighted");
+            void target.offsetWidth;
+            target.classList.add("is-highlighted");
+            window.clearTimeout(highlightTimers.get(target));
+            highlightTimers.set(
+                target,
+                window.setTimeout(
+                    () => target.classList.remove("is-highlighted"),
+                    HIGHLIGHT_MS,
+                ),
+            );
+        }),
+    );
 </script>

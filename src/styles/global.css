@@ -824,6 +824,45 @@ body {
     color: var(--accent);
 }
 
+/* Practice card highlight — shown after the phone's Memory/More tab scrolls
+   here (Practice.astro adds/removes .is-highlighted). Same as the app's
+   useHighlightFlash: a 2px accent border, full strength at once, held 1.2s,
+   then faded out over 0.5s. Drawn on ::after so it never replaces the card's
+   own stagger-in animation. */
+[data-practice-card]::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 2px solid var(--accent);
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+}
+
+[data-practice-card].is-highlighted::after {
+    animation: practice-highlight 1.7s linear both;
+}
+
+/* 0–1.2s: visible; 1.2–1.7s: fade out. */
+@keyframes practice-highlight {
+    0%,
+    70.6% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Reduced motion: no fade, the border just shows while the class is on. */
+@media (prefers-reduced-motion: reduce) {
+    [data-practice-card].is-highlighted::after {
+        animation: none;
+        opacity: 1;
+    }
+}
+
 /* ------------------------------------------------------------------ */
 /* Phone mockup story animation (PhoneMockup.astro)                    */
 /* Four views slide inside a fixed-height stage; the script drives     */

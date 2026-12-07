@@ -307,10 +307,16 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
                 {
                     /* Memory and More have no view in this demo, so they jump to
                        the Practice section instead (smooth via html's
-                       scroll-behavior, instant under reduced motion). */
+                       scroll-behavior, instant under reduced motion), then
+                       Practice.astro outlines the matching card: Memory → the
+                       Memory card, More → the Analyze a sentence card. */
                 }
-                <a href="#practice" data-tab="memory">{t.phone.tabs.memory}</a>
-                <a href="#practice" data-tab="more">{t.phone.tabs.more}</a>
+                <a href="#practice" data-tab="memory" data-glow-target="memory"
+                    >{t.phone.tabs.memory}</a
+                >
+                <a href="#practice" data-tab="more" data-glow-target="analyze"
+                    >{t.phone.tabs.more}</a
+                >
             </div>
         </div>
     </div>
