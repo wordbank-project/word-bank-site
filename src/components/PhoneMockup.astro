@@ -304,8 +304,13 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
                 <span class="active" data-tab="readlist"
                     >{t.phone.tabs.library}</span
                 >
-                <span data-tab="memory">{t.phone.tabs.memory}</span>
-                <span data-tab="more">{t.phone.tabs.more}</span>
+                {
+                    /* Memory and More have no view in this demo, so they jump to
+                       the Practice section instead (smooth via html's
+                       scroll-behavior, instant under reduced motion). */
+                }
+                <a href="#practice" data-tab="memory">{t.phone.tabs.memory}</a>
+                <a href="#practice" data-tab="more">{t.phone.tabs.more}</a>
             </div>
         </div>
     </div>

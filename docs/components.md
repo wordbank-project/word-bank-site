@@ -121,7 +121,8 @@ Structure:
   markup — search results, the book detail page with an "add word" field and word card, the words
   list with part-of-speech filter chips, and the read list with status filter chips.
 - A shared `.phone-tabbar` at the bottom whose active tab the story updates as it moves between
-  views.
+  views. Memory and More have no view in the demo, so they're `<a href="#practice">` links that
+  smooth-scroll to the Practice section (`html`'s `scroll-behavior`, instant under reduced motion).
 - A hidden "↻ Replay" button that appears once the story finishes.
 
 Two `<script>` blocks:

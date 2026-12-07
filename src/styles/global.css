@@ -813,6 +813,17 @@ body {
     font-weight: 700;
 }
 
+/* Memory/More link to #practice — look like the other tabs until hovered. */
+.phone-tabbar a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.phone-tabbar a:hover,
+.phone-tabbar a:focus-visible {
+    color: var(--accent);
+}
+
 /* ------------------------------------------------------------------ */
 /* Phone mockup story animation (PhoneMockup.astro)                    */
 /* Four views slide inside a fixed-height stage; the script drives     */
