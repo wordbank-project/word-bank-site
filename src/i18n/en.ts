@@ -35,6 +35,7 @@ export const en: Copy = {
         iosSoon: 'iOS — coming soon',
         webAvailable: 'Web — available',
         starPill: 'Free & open source — star us on GitHub',
+        starPillShort: 'Star us on GitHub',
     },
     download: {
         heading: 'Get Word Bank for Android',

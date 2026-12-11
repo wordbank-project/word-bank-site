@@ -79,7 +79,8 @@ commented sections:
 
 ## `Hero.astro`
 The above-the-fold section (`id="top"`). Above the headline sits an eyebrow pill linking to
-`REPO_URL` (`t.hero.starPill`, `data-ph-event="repo_click"`, `location: hero_star`) — a small
+`REPO_URL` (`t.hero.starPill`, or the shorter `t.hero.starPillShort` below 560px so it stays on
+one line; `data-ph-event="repo_click"`, `location: hero_star`) — a small
 `<script>` fills its live star count from the public GitHub API and leaves it hidden on any
 failure. Renders the gradient headline (with a live link to
 `#dictionary` styled via `global.css`'s `.text-gradient-accent`), the sub-line, a row of

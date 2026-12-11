@@ -63,6 +63,7 @@ export interface Copy {
         iosSoon: string;
         webAvailable: string;
         starPill: string; // the GitHub star pill above the headline
+        starPillShort: string; // shorter version for phones
     };
     // The Download section (Download.astro). The APK lives on GitHub Releases,
     // so `notes` exists to set expectations before the install: sideloading an
