@@ -16,14 +16,14 @@
  * @param {string} opts.key A unique key to identify the modal in history state.
  * @param {() => boolean} opts.isOpen A function that returns true if the modal is open.
  * @param {() => void} opts.close A function that closes the modal.
- * @returns {object} An object containing `pushOnOpen` and `requestClose` methods.
+ * @returns {{ pushOnOpen: () => void; requestClose: () => void }} The `pushOnOpen` and `requestClose` functions.
  *
  */
 export function backDismiss(opts: {
     key: string;
     isOpen: () => boolean;
     close: () => void;
-}) {
+}): { pushOnOpen: () => void; requestClose: () => void } {
     window.addEventListener("popstate", () => {
         if (opts.isOpen()) {
             opts.close();
