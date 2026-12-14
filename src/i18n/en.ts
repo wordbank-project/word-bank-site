@@ -57,6 +57,7 @@ export const en: Copy = {
         nativeOnly: 'Daily reminders to practice your Memory words.',
         nativeOnlySoon:
             'More features that only the installed app can offer are on the way.',
+        nativeOnlyIssues: 'See issues',
         webPrompt: 'Rather not install anything?',
         webCta: 'Open the web app',
     },

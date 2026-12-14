@@ -24,6 +24,10 @@ export type Feature = {
 // Word Bank is open source — link the repo from the "Built with" section.
 export const REPO_URL = 'https://github.com/wordbank-project/word-bank';
 
+// Open issues for app-only and AI features, linked from the Download section's
+// "Only in the mobile app" box. The comma in `label:native,AI` means OR.
+export const ISSUES_URL = `${REPO_URL}/issues?q=is%3Aissue%20is%3Aopen%20label%3Anative%2CAI`;
+
 // Where the public Android build lives. `/releases/latest` always resolves to
 // the newest release, so this never needs updating when a new beta ships —
 // unlike an Expo per-build URL, which carries a fresh UUID every time. The

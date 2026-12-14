@@ -57,6 +57,7 @@ export const nl: Copy = {
         nativeOnly: 'Dagelijkse herinneringen om je Geheugen-woorden te oefenen.',
         nativeOnlySoon:
             'Er komen meer functies die alleen de geïnstalleerde app kan bieden.',
+        nativeOnlyIssues: 'Bekijk de issues',
         webPrompt: 'Liever niets installeren?',
         webCta: 'Open de web-app',
     },

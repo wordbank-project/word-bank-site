@@ -88,6 +88,7 @@ export interface Copy {
         nativeOnlyLabel: string; // lead-in, rendered on its own line
         nativeOnly: string; // why install rather than use the web app
         nativeOnlySoon: string; // the same, for what isn't built yet
+        nativeOnlyIssues: string; // link to the open native/AI issues on GitHub
         webPrompt: string; // "Rather not install anything?"
         webCta: string;
     };

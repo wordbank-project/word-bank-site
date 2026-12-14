@@ -57,6 +57,7 @@ export const fr: Copy = {
         nativeOnly: 'Des rappels quotidiens pour réviser vos mots Mémoire.',
         nativeOnlySoon:
             'D’autres fonctionnalités réservées à l’application installée arrivent.',
+        nativeOnlyIssues: 'Voir les tickets',
         webPrompt: 'Vous préférez ne rien installer ?',
         webCta: "Ouvrir l'app web",
     },
