@@ -1,11 +1,7 @@
 ---
-// Brand mark — kept in sync with the app's logo (word-bank/assets/logo.svg):
-// a rounded accent square holding a white open book + bookmark. Ported as inline
-// SVG (not an <img>) so the accent square follows --accent and the wordmark
-// themes, and the same mark can be reused at any size.
-//
-// `withWordmark` adds the two-tone "Word Bank" wordmark beside the mark —
-// "Word" in ink, "Bank" in accent, matching logo.svg's .word/.bank fills.
+// Brand mark, kept in sync with the app's logo (word-bank/assets/logo.svg). Inline
+// SVG rather than an <img>, so the square and wordmark follow the theme's colours.
+// `withWordmark` adds "Word" (ink) and "Bank" (accent) beside the mark.
 interface Props {
     size?: number;
     withWordmark?: boolean;

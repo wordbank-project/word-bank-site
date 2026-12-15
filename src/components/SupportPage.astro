@@ -19,12 +19,10 @@ const t = getCopy(lang);
 const s = t.supportPage;
 
 /**
- * Wraps an inline SVG path/shape in the shared 26x26 icon-chrome markup used
- * by every card icon on this page.
+ * Wraps SVG shapes in the 26x26 icon markup shared by every card on this page.
  *
- * @param {string} inner The inner SVG markup (e.g. a `<path>`).
- * @returns {string} The complete `<svg>` markup.
- *
+ * @param inner - The inner SVG markup (e.g. a `<path>`).
+ * @returns The complete `<svg>` markup.
  */
 const svg = (inner: string): string =>
     `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;

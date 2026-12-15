@@ -1,27 +1,26 @@
 /**
- * Make a modal dismissable with the browser / phone Back button instead of it
- * navigating away from the site.
+ * Makes the browser's Back button close a modal instead of leaving the page.
  *
- * Usage:
- *   const { pushOnOpen, requestClose } = backDismiss({ key, isOpen, close });
- *   - call `pushOnOpen()` right after you show the modal (adds a history entry);
- *   - wire `requestClose()` to your ✕ / backdrop / Esc / select handlers;
- *   - keep `close()` as the actual hide — it's what a Back press (popstate) runs.
+ * @remarks
+ * Opening adds a history entry, and Back pops it, which runs `close()`. Closing by hand
+ * must go through `requestClose()`, which pops that same entry, so history stays balanced.
  *
- * A Back press pops the entry we pushed → `popstate` → `close()`, instead of
- * leaving the page. A manual close routes through `requestClose()`, which pops
- * that same entry (→ popstate → close), so history stays balanced.
+ * @example
+ * ```ts
+ * const { pushOnOpen, requestClose } = backDismiss({ key, isOpen, close });
+ * // Call pushOnOpen() right after showing the modal.
+ * // Use requestClose() for the ✕, backdrop, Esc and select handlers.
+ * ```
  *
- * @param {object} opts Options for configuring the back dismiss behavior.
- * @param {string} opts.key A unique key to identify the modal in history state.
- * @param {() => boolean} opts.isOpen A function that returns true if the modal is open.
- * @param {() => void} opts.close A function that closes the modal.
- * @returns {{ pushOnOpen: () => void; requestClose: () => void }} The `pushOnOpen` and `requestClose` functions.
- *
+ * @param opts - How to identify, check and close the modal.
+ * @returns `pushOnOpen` and `requestClose`, to call as in the example.
  */
 export function backDismiss(opts: {
+    /** Unique key that identifies the modal in the history state. */
     key: string;
+    /** Whether the modal is open right now. */
     isOpen: () => boolean;
+    /** Hides the modal. Also runs on a Back press. */
     close: () => void;
 }): { pushOnOpen: () => void; requestClose: () => void } {
     window.addEventListener("popstate", () => {

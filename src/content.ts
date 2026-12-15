@@ -28,9 +28,8 @@ export const REPO_URL = 'https://github.com/wordbank-project/word-bank';
 // "Only in the mobile app" box. The comma in `label:native,AI` means OR.
 export const ISSUES_URL = `${REPO_URL}/issues?q=is%3Aissue%20is%3Aopen%20label%3Anative%2CAI`;
 
-// Email for private requests about personal data, shown on the privacy page
-// (/privacy). PrivacyPage.astro stops the
-// build while it's empty, so the page can't go live without a contact.
+// Email for private requests about personal data, shown on /privacy. PrivacyPage.astro
+// stops the build while it's empty, so the page can't go live without a contact.
 export const CONTACT_EMAIL = 'test';
 
 // Where the public Android build lives. `/releases/latest` always resolves to
@@ -108,11 +107,9 @@ export const MOCK_BOOKS: MockBook[] = [
     { title: 'Pride and Prejudice', author: 'Jane Austen', status: 'reading', wordCount: 8, coverColor: '#8d5fb0' },
 ];
 
-// Data for the animated phone-mockup story (search 1984 → add "doublethink" →
-// sentence + note → Words List). Proper nouns / untranslatable bits live here;
-// the translatable strings (definition, sentence, note, labels) are in the
-// per-locale Copy under `phone.demo`. The searched book is MOCK_BOOKS[0], so
-// the story ends on the Read List with its badge bumping 12 → 13.
+// Data for the animated phone story (search 1984 → add "doublethink" → Words List). Only
+// proper nouns and other untranslatable bits; the rest is in Copy under `phone.demo`. The
+// searched book is MOCK_BOOKS[0], so the story ends with its badge going 12 → 13.
 export const PHONE_DEMO = {
     query: '1984',
     results: [
@@ -202,13 +199,9 @@ export const GLOSSARY_FALLBACK: GlossaryWord[] = [
     { word: 'halcyon', partOfSpeech: 'adjective', phonetic: '/ˈhæl.si.ən/', definition: 'Denoting a past period that was idyllically happy and peaceful.' },
 ];
 
-// Curated word entries with real dictionary data (word, phonetic, and every
-// {partOfSpeech, definition} pair to show, in display order) baked directly
-// into the site. DictionaryShowcase's "try it" field checks this list before
-// ever making a live call — these 10 words (also what the placeholder
-// typewriter cycles through) always resolve instantly with zero network
-// latency, regardless of the live API's health; typing any other English
-// word still does a normal live lookup as before.
+// Word entries with real dictionary data, in display order. DictionaryShowcase's "try it"
+// field checks this list first, so these words (the ones the placeholder cycles through)
+// work without the live API. Any other English word gets a live lookup.
 export type DictionaryEntry = {
     word: string;
     phonetic: string;
@@ -298,10 +291,8 @@ export const TRY_WORDS: DictionaryEntry[] = [
     },
 ];
 
-// Baked example sentences for the "Analyze a sentence" demo (Practice.astro).
-// English source text, untranslated (same precedent as DictionaryShowcase's
-// demo word). The AI "meaning" explanation for each is translatable copy,
-// index-aligned, at Copy.practice.analyze.meanings — keep both arrays the
+// Example sentences for the "Analyze a sentence" demo (Practice.astro), in English only.
+// The explanations are translated in Copy.practice.analyze.meanings: keep both arrays the
 // same length and order.
 export const ANALYZE_EXAMPLES: string[] = [
     "The committee's decision left everyone reading between the lines.",
@@ -309,11 +300,9 @@ export const ANALYZE_EXAMPLES: string[] = [
     'His apology felt like too little, too late.',
 ];
 
-// Structural data for the "Memory" flip-card demo (Practice.astro). Mirrors
-// PHONE_DEMO.existingWords's shape. Definition + example sentence are
-// translatable copy, index-aligned, at Copy.practice.memory.cards — keep both
-// arrays the same length and order. Four entries so every text-pos-* colour
-// is exercised (same intent as GLOSSARY_FALLBACK).
+// Structural data for the "Memory" flip cards (Practice.astro). Definitions and example
+// sentences are translated in Copy.practice.memory.cards: keep both arrays the same
+// length and order. Four entries, so every text-pos-* colour is used.
 export type MemoryDemoCard = { word: string; ipa: string; pos: string };
 
 export const MEMORY_DEMO: MemoryDemoCard[] = [

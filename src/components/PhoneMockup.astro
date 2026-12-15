@@ -21,12 +21,9 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
 ---
 
 {
-    /* Animated story: search 1984 → open it → type "doublethink" → definition
-    card → sentence + note → the word is saved on the book page → over to the
-    Read List, where the count updates 12 → 13. Plays once on first view; ↻
-    replays. The Read List view is the server-rendered default: no-JS users see
-    that static mockup, while prefers-reduced-motion users still get the whole
-    walkthrough, just with instant, motion-free transitions. */
+    /* Animated story: search 1984 → open it → type "doublethink" → definition card →
+    sentence + note → saved on the book page → Read List, where the count goes 12 → 13.
+    The Read List is the server-rendered default, so that's what no-JS visitors see. */
 }
 <div class="phone-wrap">
     <div class="phone" role="group" aria-label={t.phone.aria}>
@@ -291,12 +288,9 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
             </div>
 
             {
-                /* Shared tab bar — the story moves the active tab as it navigates.
-                   Matches the app's 5 tabs (Search, Words, Library, Memory, More;
-                   see (tabs)/_layout.tsx) — text only, no icons. "memory" has no
-                   view of its own in this demo, so it's never marked active; that
-                   mirrors "more", which is likewise present but unvisited by the
-                   scripted story. */
+                /* Shared tab bar: the app's 5 tabs (see (tabs)/_layout.tsx), text
+                   only. The story moves the active tab; "memory" and "more" have no
+                   view here, so they never become active. */
             }
             <div class="phone-tabbar" data-tabbar>
                 <span data-tab="search">{t.phone.tabs.search}</span>
@@ -306,10 +300,8 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
                 >
                 {
                     /* Memory and More have no view in this demo, so they jump to
-                       the Practice section instead (smooth via html's
-                       scroll-behavior, instant under reduced motion), then
-                       Practice.astro outlines the matching card: Memory → the
-                       Memory card, More → the Analyze a sentence card. */
+                       the Practice section, where Practice.astro outlines the
+                       matching card: Memory → Memory, More → Analyze a sentence. */
                 }
                 <a href="#practice" data-tab="memory" data-glow-target="memory"
                     >{t.phone.tabs.memory}</a
@@ -363,18 +355,12 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
 </script>
 
 <script>
-    // ---------------------------------------------------------------------
-    // The mockup story: a pausable step-queue timeline. Plays once when the
-    // phone first scrolls into view; pauses off-screen / on hidden tab;
-    // ↻ resets and replays. Under prefers-reduced-motion the SAME walkthrough
-    // still runs, but motion-free: view changes are instant cuts (CSS kills the
-    // slide transitions) and text is filled in one beat instead of typed. Only
-    // no-JS users see the plain server-rendered Read List.
+    // The mockup story: a pausable step queue. Plays once when the phone scrolls into
+    // view, pauses off-screen or on a hidden tab; ↻ replays. With reduced motion the
+    // same story runs with instant cuts and no typing.
     //
-    // The replay button reports to PostHog imperatively (not via data-ph-event)
-    // because its useful properties — which pass this is, whether playback was
-    // interrupted — are only known at click time. See analytics.md.
-    // ---------------------------------------------------------------------
+    // The replay button calls track() itself instead of using data-ph-event, because
+    // its properties (which pass, interrupted or not) are only known at click time.
     import { track } from "../lib/analytics";
 
     const wrap = document.querySelector<HTMLElement>(".phone-wrap");

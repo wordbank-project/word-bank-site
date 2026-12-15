@@ -1,24 +1,14 @@
-// Internationalisation layer for the site.
+// Translations. Each locale is a static route (`/`, `/nl/`, `/fr/`), and components get
+// their text at build time through `getCopy(lang)`. Every locale must satisfy `Copy`, so
+// `npm run check` fails on a missing key.
 //
-// The site is built as static per-locale routes: `/` (English), `/nl/` (Dutch),
-// `/fr/` (French). Each `.astro` component takes a `lang` prop and resolves its
-// copy via `getCopy(lang)` — so the HTML is fully translated at build time (no
-// runtime text-swapping, no flash, SEO-friendly). The `Copy` interface is the
-// single shape every locale must satisfy, so `npm run check` fails if a
-// translation key is missing.
-//
-// ── Adding a language ────────────────────────────────────────────────────────
-// Everything (the header dropdown, hreflang alternates, og:locale, the
-// remembered-choice redirect) derives from the registry below, so a new
-// language needs exactly four touches:
-//   1. Create `src/i18n/xx.ts` exporting a `Copy` object (copy en.ts and
-//      translate — the type guarantees you can't miss a key).
-//   2. Register it here: add to the `Lang` union, `LANGS`, `LANG_META`, `COPY`.
-//   3. Create `src/pages/xx/index.astro` containing `<Page lang="xx" />`.
+// Adding a language:
+//   1. Create `src/i18n/xx.ts` exporting a `Copy` object (copy en.ts and translate).
+//   2. Register it here: the `Lang` union, `LANGS`, `LANG_META` and `COPY`.
+//   3. Create `src/pages/xx/`, with the same pages as `src/pages/nl/`.
 //   4. Add the locale to the sitemap config in `astro.config.mjs`.
-// Fields typed `Record<Lang, string>` (e.g. `dictionary.chips.names`) will
-// type-error in every existing locale file until the new language's translated
-// name is added there — that's the sync guarantee, not a chore to skip.
+// `Record<Lang, string>` fields then give a type error in every other locale file until
+// the new language's name is added there.
 import type { IconName, SupportPlatformId } from '../content';
 import { en } from './en';
 import { nl } from './nl';
@@ -248,9 +238,8 @@ const COPY: Record<Lang, Copy> = { en, nl, fr };
 /**
  * Resolves the translated copy for a locale.
  *
- * @param {Lang} lang The locale to resolve.
- * @returns {Copy} The full `Copy` object for that locale.
- *
+ * @param lang - The locale to resolve.
+ * @returns The full `Copy` object for that locale.
  */
 export function getCopy(lang: Lang): Copy {
     return COPY[lang];
@@ -259,9 +248,8 @@ export function getCopy(lang: Lang): Copy {
 /**
  * Root path for a locale.
  *
- * @param {Lang} lang The locale to resolve.
- * @returns {string} `/` for the default language, `/xx/` otherwise.
- *
+ * @param lang - The locale to resolve.
+ * @returns `/` for the default language, `/xx/` otherwise.
  */
 export function localeRoot(lang: Lang): string {
     return lang === DEFAULT_LANG ? '/' : `/${lang}/`;

@@ -1,16 +1,13 @@
-// Regenerate the brand raster assets from the single SVG mark. favicon.svg is the
-// source of truth; run this whenever the mark changes:  npm run gen:favicons
+// Regenerates the brand images from favicon.svg. Run after the mark changes:
+// npm run gen:favicons
 //
 // Outputs:
-//   public/favicon.png        512x512, transparent rounded corners (browser tab)
-//   public/apple-touch-icon.png 180x180, corners filled accent, no alpha (iOS
-//                               rejects alpha and applies its own corner mask)
-//   public/og-image.png       1200x630 social card: mark + "Word Bank" wordmark
-//                               (bump ?v= in Layout.astro when this changes, so
-//                                Discord/etc. re-fetch instead of serving cache)
+//   public/favicon.png           512x512, transparent rounded corners (browser tab)
+//   public/apple-touch-icon.png  180x180, opaque: iOS rejects alpha and rounds corners itself
+//   public/og-image.png          1200x630 social card; bump ?v= in Layout.astro when it
+//                                changes, so Discord etc. fetch the new one
 //
-// `sharp` is available transitively (via Astro/Netlify deps); it's only used at
-// generation time, so it isn't a declared project dependency.
+// `sharp` comes in through Astro/Netlify, so it isn't a declared dependency.
 import sharp from 'sharp';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

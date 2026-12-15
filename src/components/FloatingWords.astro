@@ -8,9 +8,8 @@ import { HERO_WORDS, MAX_FLOATING_WORDS } from "../content";
 /**
  * Deterministic string hash (djb2-like), used to seed each word's layout.
  *
- * @param {string} str The word to hash.
- * @returns {number} A non-negative integer hash of `str`.
- *
+ * @param str - The word to hash.
+ * @returns A non-negative integer hash of `str`.
  */
 function hashString(str: string): number {
     let h = 0;
@@ -23,9 +22,8 @@ function hashString(str: string): number {
 /**
  * Deterministic pseudo-random number in [0, 1), seeded by an integer.
  *
- * @param {number} n The seed.
- * @returns {number} A pseudo-random value in [0, 1).
- *
+ * @param n - The seed.
+ * @returns A pseudo-random value in [0, 1).
  */
 function seeded(n: number): number {
     const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -35,23 +33,21 @@ function seeded(n: number): number {
 /**
  * Maps a value in [0, 1) onto [min, max).
  *
- * @param {number} value The input value, in [0, 1).
- * @param {number} min The lower bound of the output range.
- * @param {number} max The upper bound of the output range.
- * @returns {number} `value` scaled into [min, max).
- *
+ * @param value - The input value, in [0, 1).
+ * @param min - The lower bound of the output range.
+ * @param max - The upper bound of the output range.
+ * @returns `value` scaled into [min, max).
  */
 function range(value: number, min: number, max: number): number {
     return min + value * (max - min);
 }
 
 /**
- * Builds the inline `style` for one floating word: position, size, and
- * animation timing, all deterministically derived from the word itself.
+ * Builds the inline `style` for one floating word. Position, size and animation
+ * timing all derive from the word itself, so every build gives the same layout.
  *
- * @param {string} word The word to position.
- * @returns {string} A CSS inline-style string.
- *
+ * @param word - The word to position.
+ * @returns A CSS inline-style string.
  */
 function styleFor(word: string): string {
     const h = hashString(word);

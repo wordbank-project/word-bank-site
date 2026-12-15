@@ -16,9 +16,8 @@ const t = getCopy(lang);
 /**
  * Maps a part of speech to its colour-coded Tailwind utility class.
  *
- * @param {string} pos The part of speech (e.g. "noun", "adjective").
- * @returns {string} The matching `text-pos-*` class, or `text-accent` as a fallback.
- *
+ * @param pos - The part of speech (e.g. "noun", "adjective").
+ * @returns The matching `text-pos-*` class, or `text-accent` as a fallback.
  */
 function posClass(pos: string): string {
     const p = pos.toLowerCase();
@@ -39,12 +38,9 @@ function posClass(pos: string): string {
 ---
 
 {
-    /* Two baked, fully local demos — no live network/AI calls. The Analyze
-    card lets a visitor pick one of three example sentences and see the kind
-    of plain-language explanation the app's AI feature returns; the Memory
-    card is a real tap-to-flip flashcard the visitor can play through. Both
-    widgets pre-render every state server-side and just toggle `hidden` /
-    classes, matching DictionaryShowcase's approach to its definition list. */
+    /* Two local demos without live network or AI calls: pick an example sentence to
+    see an explanation like the app's, and flip through real flashcards. Every state
+    is rendered on the server; the script only toggles `hidden` and classes. */
 }
 <Section id="practice">
     <h2>{t.practice.heading}</h2>
@@ -67,12 +63,9 @@ function posClass(pos: string): string {
                 aria-label={t.practice.analyze.chipsAria}
             >
                 {
-                    /* A filled rest-state background (not just a border) plus a
-                    trailing ✓/› glyph — the same accent-colored "there's more
-                    here, tap it" vocabulary as DictionaryShowcase's "Choose
-                    other definition ›" — make these read as buttons rather
-                    than static quoted text at a glance, including on touch
-                    where there's no hover state to reveal it. */
+                    /* The filled background and trailing ✓/› make these read as
+                    buttons, also on touch, where there's no hover state. Same look
+                    as DictionaryShowcase's "Choose other definition ›". */
                 }
                 {
                     ANALYZE_EXAMPLES.map((sentence, i) => (
@@ -441,10 +434,8 @@ function posClass(pos: string): string {
     }
 
     // ---- Highlight a card when the phone mockup's tab bar links here ----
-    // PhoneMockup's Memory and More tabs are #practice links carrying
-    // data-glow-target ("memory" / "analyze"). Once the smooth scroll has
-    // settled, briefly outline that card (the app's highlight-border flash)
-    // so the visitor sees where to look.
+    // PhoneMockup's Memory and More tabs carry data-glow-target ("memory" /
+    // "analyze"). Once the smooth scroll has settled, briefly outline that card.
     const HIGHLIGHT_MS = 1700;
 
     // Resolves once the page has stopped scrolling (scrollY unchanged for a
