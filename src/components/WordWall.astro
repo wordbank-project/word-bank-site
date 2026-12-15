@@ -15,9 +15,8 @@ const t = getCopy(lang);
 /**
  * Maps a part of speech to its colour-coded Tailwind utility class.
  *
- * @param {string} pos The part of speech (e.g. "noun", "adj").
- * @returns {string} The matching `text-pos-*` class, or `text-accent` as a fallback.
- *
+ * @param pos - The part of speech (e.g. "noun", "adj").
+ * @returns The matching `text-pos-*` class, or `text-accent` as a fallback.
  */
 function posClass(pos: string): string {
     const p = pos.toLowerCase();

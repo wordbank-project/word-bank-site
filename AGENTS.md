@@ -171,7 +171,7 @@ gains/renames a feature, update `content.ts` (and `DictionaryShowcase`/`PhoneMoc
 Shared with the sibling `word-bank-app` / `word-bank-server` repos, scoped here to `.ts` files
 and `.astro` frontmatter (component `<script>` blocks are dense, already-narrated vanilla-JS glue
 — their small local closures like `closeMenu`/`applyFilter` stay as plain `//`-commented code,
-not individually JSDoc'd):
+not individually documented):
 
 - **Guard clauses, not nested conditionals.** Validate/reject early and return, rather than
   nesting the "happy path" inside `if`/`else`. See `posClass` in
@@ -180,12 +180,12 @@ not individually JSDoc'd):
 - **Every `if`/`for`/`while` body is braced**, even single-statement ones — no one-liners like
   `if (x) return y;`. Not ESLint-enforced here (no ESLint in this project), just the convention;
   keep it manually.
-- **JSDoc on every named function in `.ts` files and `.astro` frontmatter** — `/**` alone on its
-  opening line, description on the next line, a blank `*` line, then `@param {Type} name
-  Description.` per parameter (type in braces even though TS already has it — mirrors
-  `word-bank-server`) and `@returns {Type} Description.` (plural, type in braces), then another
-  blank `*` line before the closing `*/`. See
-  [`src/lib/analytics.ts`](src/lib/analytics.ts)'s `track`/`initAnalytics` for the canonical shape.
+- **[TSDoc](https://tsdoc.org/) on every named function in `.ts` files and `.astro`
+  frontmatter**, with the same rules as `word-bank-app`'s `AGENTS.md`: a summary of one or two
+  sentences, then `@param name - Description.` and `@returns Description.` No types in braces
+  (TypeScript has them), no `@returns` for `void`, no blank `*` line before the closing `*/`.
+  See [`src/lib/analytics.ts`](src/lib/analytics.ts)'s `track`/`initAnalytics`.
+- **Other comments explain *why***, in about 4 lines at most. Longer background goes in `docs/`.
 
 ---
 

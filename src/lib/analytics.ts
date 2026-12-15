@@ -1,13 +1,6 @@
-// PostHog analytics — cookieless, opt-out-by-default-when-unconfigured.
-//
-// The site is a static, per-locale marketing page. We init PostHog in cookieless
-// mode (no cookies, no local storage → no consent banner needed) and capture the
-// marketing funnel: pageviews (segmented by locale), the Android download click
-// (the conversion), and a handful of engagement events.
-//
-// Graceful degradation mirrors the PUBLIC_WORDS_API_URL pattern used elsewhere:
-// with no PUBLIC_POSTHOG_KEY set, initAnalytics() is a no-op and track() drops
-// every event, so the page builds and behaves exactly as it did before.
+// PostHog analytics without cookies or local storage: pageviews per locale, the Android
+// download click (the conversion) and a few engagement events. Without a
+// PUBLIC_POSTHOG_KEY, initAnalytics() and track() do nothing and the site works as usual.
 import posthog from "posthog-js";
 import type { Lang } from "../i18n";
 
@@ -31,12 +24,10 @@ const UI_HOST = "https://eu.posthog.com";
 let ready = false;
 
 /**
- * Initialise PostHog once, cookielessly, and wire declarative click events.
- * No-ops when no key is configured. Called from Layout.astro with the page locale.
+ * Starts PostHog once, without cookies, and wires up the declarative click events.
+ * Does nothing when no key is configured.
  *
- * @param {Lang} locale The current page locale, for segmenting every event.
- * @returns {void} Returns nothing; sets `ready` so `track()` can fire events.
- *
+ * @param locale - The current page locale, attached to every event.
  */
 export function initAnalytics(locale: Lang): void {
     if (ready || !KEY) {
@@ -46,14 +37,10 @@ export function initAnalytics(locale: Lang): void {
     posthog.init(KEY, {
         api_host: HOST,
         ui_host: UI_HOST,
-        // In-memory only: no cookies, no localStorage, no sessionStorage — so
-        // no GDPR consent banner is needed. We use memory persistence rather
-        // than PostHog's `cookieless_mode`, which dropped our events in practice
-        // (they appeared in Live but never persisted to the warehouse). The
-        // trade-off is unique-visitor precision — a returning visitor or a
-        // cross-page navigation can count as a new person — which is acceptable
-        // for a marketing landing page where visit → download is the metric
-        // that matters.
+        // In-memory only, so no cookie banner is needed. PostHog's own
+        // `cookieless_mode` dropped events: they showed in Live but were never saved.
+        // Downside: a returning visitor can count as a new person, which is fine for
+        // measuring visit → download.
         persistence: "memory",
         capture_pageview: true,
         capture_pageleave: true,
@@ -84,12 +71,10 @@ export function initAnalytics(locale: Lang): void {
 }
 
 /**
- * Capture a named event. No-op until initAnalytics() has run with a key.
+ * Captures a named event. Does nothing until initAnalytics() has run with a key.
  *
- * @param {string} event The name of the event to capture.
- * @param {Record<string, unknown>} [props] Optional properties to attach to the event.
- * @returns {void} Returns nothing; sends the event to PostHog if ready.
- *
+ * @param event - The name of the event.
+ * @param props - Optional properties to attach to the event.
  */
 export function track(event: string, props?: Record<string, unknown>): void {
     if (!ready) {
@@ -99,12 +84,11 @@ export function track(event: string, props?: Record<string, unknown>): void {
 }
 
 /**
- * Turn an element's data-ph-* attributes into event properties, dropping the
- * event name itself: data-ph-platform="android" → { platform: "android" }.
+ * Turns an element's data-ph-* attributes into event properties, without the event
+ * name itself: `data-ph-platform="android"` becomes `platform: "android"`.
  *
- * @param {DOMStringMap} dataset The dataset of the element containing data-ph-* attributes.
- * @returns {Record<string, string>} An object containing the event properties.
- *
+ * @param dataset - The dataset of the element with the data-ph-* attributes.
+ * @returns The event properties.
  */
 function phProps(dataset: DOMStringMap): Record<string, string> {
     const props: Record<string, string> = {};

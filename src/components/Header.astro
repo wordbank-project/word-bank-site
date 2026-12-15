@@ -447,13 +447,10 @@ const iconClass = "w-[18px] h-[18px]";
         .map((a) => document.querySelector<HTMLElement>(a.hash))
         .filter((el): el is HTMLElement => el !== null);
     if (spyTargets.length && "IntersectionObserver" in window) {
-        // On a fresh load with a #fragment (e.g. arriving from a language
-        // switch), jump there instantly BEFORE registering the observers.
-        // Module scripts run before the browser's own fragment scroll, so the
-        // hero observer would otherwise fire with the still-at-top viewport
-        // and strip the hash via replaceState — losing the target. "instant"
-        // also sidesteps the css smooth-scroll race. scrollIntoView honours
-        // the sections' scroll-margin-top, so they land below the sticky bar.
+        // On a fresh load with a #fragment, jump there BEFORE registering the
+        // observers: module scripts run before the browser's own fragment scroll, so
+        // the hero observer would still see the top of the page and strip the hash.
+        // "instant" avoids a race with the css smooth scroll.
         const initialTarget = location.hash
             ? document.querySelector<HTMLElement>(location.hash)
             : null;

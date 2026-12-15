@@ -10,9 +10,8 @@ interface Props {
     lang?: Lang;
     title?: string;
     description?: string;
-    /** Path under the locale root (e.g. "support") for subpages, so hreflang
-        alternates and the remembered-language redirect stay on this page
-        instead of falling back to the locale's homepage. */
+    /** Path under the locale root (e.g. "support"), so hreflang alternates and the
+        remembered-language redirect stay on this page. */
     subpath?: string;
 }
 
@@ -108,11 +107,9 @@ const faqSchema = subpath
             )
         }
 
-        <!-- Honour a remembered language choice before paint: if the visitor
-             previously switched locale, send them to the matching page (no flash,
-             no history entry). Only fires on an explicit mismatch, so shared
-             links and crawlers are unaffected; the choice is written by the
-             toggle in Header.astro. -->
+        <!-- Sends visitors who switched language before to the matching page, before
+             paint and without a history entry. The choice is saved by the toggle in
+             Header.astro, so shared links and crawlers are unaffected. -->
         <script is:inline define:vars={{ pageLang: lang, localeRoots }}>
             (() => {
                 try {
