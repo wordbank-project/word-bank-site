@@ -216,6 +216,7 @@ export const fr: Copy = {
     footer: {
         tagline: 'Votre coffre à mots personnel',
         support: 'Nous soutenir',
+        privacy: 'Confidentialité',
     },
     supportPage: {
         meta: {
@@ -260,6 +261,137 @@ export const fr: Copy = {
             copied: 'Copié !',
         },
         thanks: 'Chaque contribution — argent, code ou bon mot — garde Word Bank gratuit pour tout le monde. Merci. ❤️',
+    },
+    privacyPage: {
+        meta: {
+            title: 'Confidentialité · Word Bank',
+            description:
+                'Ce que Word Bank garde sur votre appareil, ce qu’il envoie et où, et ce que nos serveurs et ce site conservent.',
+        },
+        heading: 'Confidentialité',
+        updated: 'Dernière mise à jour : 13 décembre 2026',
+        intro: 'Word Bank est créé par un seul développeur, pas par une entreprise. Cette page explique simplement ce qui reste sur votre appareil, ce qui en sort et où cela va.',
+        summary: {
+            heading: 'En bref',
+            items: [
+                'Pas de compte, pas de publicité, et rien n’est vendu.',
+                'Vos livres, mots, phrases, notes, critiques et statistiques d’entraînement sont stockés uniquement sur votre appareil : dans l’application sur Android, ou dans votre navigateur pour l’application web. Nous ne les recevons jamais.',
+                'Certaines fonctions envoient un élément de texte précis à un service, par exemple un mot à rechercher. Le tableau ci-dessous les liste tous.',
+            ],
+        },
+        table: {
+            heading: 'Ce qui quitte votre appareil, et où cela va',
+            columns: { feature: 'Fonction', sent: 'Ce qui est envoyé', to: 'Destinataire' },
+            rows: [
+                {
+                    feature: 'Rechercher un livre, couvertures',
+                    sent: 'Ce que vous tapez dans la recherche, ou le titre et l’auteur d’un livre',
+                    to: 'Open Library (Internet Archive)',
+                },
+                {
+                    feature: 'Définitions et prononciation des mots',
+                    sent: 'Le mot et sa langue',
+                    to: 'Notre serveur de dictionnaire (dict.wordbankapp.com)',
+                },
+                {
+                    feature: 'Suggestions pendant que vous tapez un mot',
+                    sent: 'Les lettres tapées',
+                    to: 'Datamuse pour l’anglais, notre serveur de dictionnaire pour les autres langues',
+                },
+                {
+                    feature: 'Traduire un mot (seulement quand vous le touchez)',
+                    sent: 'Le mot et les deux codes de langue',
+                    to: 'Google Traduction',
+                },
+                {
+                    feature: 'Enregistrer un mot',
+                    sent: 'Uniquement le mot et sa définition publique, sa nature et sa prononciation. Aucun livre, phrase, note ni rien sur vous.',
+                    to: 'Notre flux de mots, affiché publiquement sur le mur de mots de ce site',
+                },
+                {
+                    feature: 'Exemples de mots, livres et phrases',
+                    sent: 'Un code de langue',
+                    to: 'Notre serveur, qui interroge Groq',
+                },
+                {
+                    feature: 'Analyser une phrase',
+                    sent: 'La phrase et la langue',
+                    to: 'Notre serveur, puis Groq (Cerebras quand Groq est saturé)',
+                },
+                {
+                    feature: 'Analyser des notes',
+                    sent: 'Vos notes sur ce livre, son titre et son auteur, et la langue',
+                    to: 'Notre serveur, puis Groq (Cerebras quand Groq est saturé)',
+                },
+                {
+                    feature: 'Mises à jour de l’application (Android)',
+                    sent: 'La version de l’application, la plateforme et un identifiant aléatoire pour cette installation',
+                    to: 'Expo, qui fournit les mises à jour',
+                },
+            ],
+            notes: [
+                'Un mot enregistré est toujours ajouté au mur de mots public. Il n’existe pas encore de réglage pour désactiver cela.',
+                'Les deux fonctions d’analyse ne s’exécutent que lorsque vous appuyez sur le bouton. N’y mettez pas de noms ni d’autres données personnelles.',
+                'Le rappel d’entraînement quotidien est programmé sur votre téléphone. Rien n’est envoyé pour cela.',
+                'Exporter vos données crée un fichier sur votre appareil. Ce que vous en faites ensuite vous appartient.',
+            ],
+        },
+        sections: [
+            {
+                heading: 'Nos serveurs',
+                paragraphs: [
+                    'Le flux de mots, les fonctions d’IA et le dictionnaire tournent sur nos propres serveurs chez DigitalOcean, accessibles via Cloudflare. Ils conservent :',
+                ],
+                items: [
+                    'Le flux de mots : chaque mot enregistré avec un compteur et ses informations publiques de dictionnaire, jusqu’à sa suppression.',
+                    'Les réponses de l’IA : en mémoire uniquement, pour répondre plus vite à une question répétée. Elles disparaissent au redémarrage du serveur.',
+                    'Les journaux : quelle adresse a été appelée, le résultat et la durée. Aucune adresse IP et aucun texte envoyé. Les journaux ont une taille maximale fixe et les anciennes lignes sont écrasées.',
+                    'La limitation de débit : votre adresse IP est comptée en mémoire pendant une minute, pour éviter qu’une seule personne épuise les limites partagées.',
+                ],
+            },
+            {
+                heading: 'Fournisseurs d’IA',
+                paragraphs: [
+                    'Le texte que vous choisissez d’analyser est envoyé à Groq, ou à Cerebras quand Groq est saturé. Ce sont deux entreprises américaines qui font tourner le modèle d’IA et traitent ce texte selon leur propre politique de confidentialité : groq.com/privacy-policy et cerebras.ai/privacy-policy. Nous n’y joignons aucun nom, compte ni information sur l’appareil.',
+                ],
+            },
+            {
+                heading: 'Ce site',
+                items: [
+                    'Ce site et l’application web (app.wordbankapp.com) sont hébergés par Netlify.',
+                    'Nous utilisons PostHog, sur des serveurs dans l’UE, pour savoir combien de personnes visitent le site et téléchargent l’application. Il ne dépose aucun cookie et ne stocke rien dans votre navigateur, d’où l’absence de bannière de cookies.',
+                    'Il enregistre les pages vues et la langue, les clics sur des boutons comme télécharger, soutenir, GitHub et partager, les questions de la FAQ ouvertes, jusqu’où vous faites défiler, l’utilisation des démos, et le mot que vous recherchez dans la démo du dictionnaire.',
+                    'Le mur de mots et la démo du dictionnaire chargent des données depuis nos serveurs, et le nombre d’étoiles GitHub vient de GitHub.',
+                    'Votre langue et votre choix de thème clair ou sombre sont mémorisés dans votre navigateur. Ils n’en sortent jamais.',
+                ],
+            },
+            {
+                heading: 'Hébergement et adresse IP',
+                paragraphs: [
+                    'Comme pour tout site ou application en ligne, les services ci-dessus (Cloudflare, Netlify, DigitalOcean et les services de recherche) voient votre adresse IP lorsque votre appareil s’y connecte. Nous ne l’utilisons pas pour vous identifier.',
+                ],
+            },
+            {
+                heading: 'Vos choix et vos droits',
+                items: [
+                    'Nous ne gardons ni compte ni profil : il n’y a donc rien sur vous chez nous à télécharger ou à supprimer.',
+                    'Pour supprimer votre bibliothèque, utilisez More → Delete all data dans l’application, ou désinstallez-la. Sur l’application web, effacer les données du site dans votre navigateur a le même effet.',
+                    'Vous pouvez demander le retrait d’un mot du mur de mots.',
+                    'Vous pouvez toujours poser une question sur vos données, et vous avez le droit de déposer une plainte auprès de l’autorité de protection des données de votre pays.',
+                ],
+            },
+            {
+                heading: 'Modifications',
+                paragraphs: [
+                    'Quand ce que Word Bank envoie change, cette page change aussi et la date en haut est mise à jour. Chaque modification est visible dans le code source public sur GitHub.',
+                ],
+            },
+        ],
+        contactHeading: 'Contact',
+        contactPre: 'Pour toute question ou demande concernant vos données, écrivez à ',
+        contactMid: '. Pour le reste, vous pouvez aussi ouvrir une issue sur ',
+        contactIssuesLink: 'GitHub',
+        contactPost: ' (les issues sont publiques).',
     },
     phone: {
         aria: 'Application Word Bank montrant une liste de lecture avec statuts et nombres de mots',

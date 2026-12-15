@@ -151,6 +151,12 @@ events are wired in `Hero.astro` (download), `Header.astro` (CTA / section / lan
 
 ## Keeping it in sync with the app
 
+**The privacy page** (`/privacy`, `PrivacyPage.astro`, text in `Copy.privacyPage`) lists every
+service the app and site send data to. When either starts calling a new service, or sends
+something new (including a new PostHog event with user-typed text), update its table in all
+three locales and the "Last updated" date. The build stops while `CONTACT_EMAIL` in `content.ts`
+is empty.
+
 This site should reflect what the app actually does (see `../word-bank/AGENTS.md`). When the app
 gains/renames a feature, update `content.ts` (and `DictionaryShowcase`/`PhoneMockup` if visual).
 

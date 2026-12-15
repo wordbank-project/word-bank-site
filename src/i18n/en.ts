@@ -216,6 +216,7 @@ export const en: Copy = {
     footer: {
         tagline: 'Your personal words vault',
         support: 'Support',
+        privacy: 'Privacy',
     },
     supportPage: {
         meta: {
@@ -260,6 +261,137 @@ export const en: Copy = {
             copied: 'Copied!',
         },
         thanks: 'Every contribution — money, code, or a kind word — keeps Word Bank free for everyone. Thank you. ❤️',
+    },
+    privacyPage: {
+        meta: {
+            title: 'Privacy · Word Bank',
+            description:
+                'What Word Bank keeps on your device, what it sends where, and what our servers and this website store.',
+        },
+        heading: 'Privacy',
+        updated: 'Last updated: 13 December 2026',
+        intro: 'Word Bank is made by one developer, not a company. This page explains in plain language what stays on your device, what leaves it, and where it goes.',
+        summary: {
+            heading: 'The short version',
+            items: [
+                'There’s no account, no ads, and nothing is sold.',
+                'Your books, words, sentences, notes, reviews and practice stats are stored only on your device: in the app on Android, or in your browser on the web app. We never receive them.',
+                'Some features send one specific piece of text to a service, for example a word to look up. The table below lists every one.',
+            ],
+        },
+        table: {
+            heading: 'What leaves your device, and where it goes',
+            columns: { feature: 'Feature', sent: 'What’s sent', to: 'To' },
+            rows: [
+                {
+                    feature: 'Searching for a book, book covers',
+                    sent: 'What you type in the search, or a book’s title and author',
+                    to: 'Open Library (Internet Archive)',
+                },
+                {
+                    feature: 'Word definitions and pronunciations',
+                    sent: 'The word and its language',
+                    to: 'Our dictionary server (dict.wordbankapp.com)',
+                },
+                {
+                    feature: 'Suggestions while you type a word',
+                    sent: 'The letters you typed',
+                    to: 'Datamuse for English, our dictionary server for other languages',
+                },
+                {
+                    feature: 'Translating a word (only when you tap it)',
+                    sent: 'The word and the two language codes',
+                    to: 'Google Translate',
+                },
+                {
+                    feature: 'Saving a word',
+                    sent: 'Only the word and its public definition, part of speech and pronunciation. No book, sentence, notes or anything about you.',
+                    to: 'Our word feed, shown publicly on the word wall of this website',
+                },
+                {
+                    feature: 'Example words, books and sentences',
+                    sent: 'A language code',
+                    to: 'Our server, which asks Groq',
+                },
+                {
+                    feature: 'Analyze a sentence',
+                    sent: 'The sentence and the language',
+                    to: 'Our server, then Groq (Cerebras when Groq is busy)',
+                },
+                {
+                    feature: 'Analyze notes',
+                    sent: 'Your notes on that book, its title and author, and the language',
+                    to: 'Our server, then Groq (Cerebras when Groq is busy)',
+                },
+                {
+                    feature: 'App updates (Android)',
+                    sent: 'The app version, the platform and a random ID for this install',
+                    to: 'Expo, which delivers updates',
+                },
+            ],
+            notes: [
+                'Saving a word always adds it to the public word wall. There is no setting to turn this off yet.',
+                'The two Analyze features only run when you press the button. Don’t put names or other personal details in that text.',
+                'The daily practice reminder is scheduled on your phone. Nothing is sent for it.',
+                'Exporting your data creates a file on your device. Where it goes after that is up to you.',
+            ],
+        },
+        sections: [
+            {
+                heading: 'Our servers',
+                paragraphs: [
+                    'The word feed, the AI features and the dictionary run on our own servers at DigitalOcean, reached through Cloudflare. They keep:',
+                ],
+                items: [
+                    'The word feed: each saved word with a count and its public dictionary information, until it is removed.',
+                    'AI answers: in memory only, so a repeated question is answered faster. They are gone when the server restarts.',
+                    'Logs: which address was called, the result and how long it took. No IP addresses and no text you sent. The logs have a fixed maximum size, and old lines are overwritten.',
+                    'Rate limiting: your IP address is counted in memory for one minute, to stop one person from using up the shared limits.',
+                ],
+            },
+            {
+                heading: 'AI providers',
+                paragraphs: [
+                    'The text you choose to analyze is sent to Groq, or to Cerebras when Groq is busy. Both are US companies that run the AI model and handle that text under their own privacy policies: groq.com/privacy-policy and cerebras.ai/privacy-policy. We send no name, account or device information with it.',
+                ],
+            },
+            {
+                heading: 'This website',
+                items: [
+                    'This website and the web app (app.wordbankapp.com) are hosted by Netlify.',
+                    'We use PostHog analytics, on servers in the EU, to see how many people visit and download the app. It sets no cookies and stores nothing in your browser, so there is no cookie banner.',
+                    'It records page views and language, clicks on buttons such as download, support, GitHub and share, which FAQ questions are opened, how far you scroll, how the demos are used, and the word you look up in the dictionary demo.',
+                    'The word wall and the dictionary demo load data from our servers, and the GitHub star count comes from GitHub.',
+                    'Your language and light or dark mode choice are remembered in your browser. They never leave it.',
+                ],
+            },
+            {
+                heading: 'Hosting and your IP address',
+                paragraphs: [
+                    'Like with any website or app that goes online, the services above (Cloudflare, Netlify, DigitalOcean and the lookup services) see your IP address when your device connects to them. We don’t use it to identify you.',
+                ],
+            },
+            {
+                heading: 'Your choices and rights',
+                items: [
+                    'We don’t keep an account or profile, so there is nothing about you on our side to download or delete.',
+                    'To delete your library, use More → Delete all data in the app, or uninstall it. On the web app, clearing the site’s data in your browser does the same.',
+                    'You can ask us to remove a word from the word wall.',
+                    'You can always ask a question about your data, and you have the right to complain to the data protection authority in your country.',
+                ],
+            },
+            {
+                heading: 'Changes',
+                paragraphs: [
+                    'When what Word Bank sends changes, this page changes with it and the date at the top is updated. Every change is visible in the public source code on GitHub.',
+                ],
+            },
+        ],
+        contactHeading: 'Contact',
+        contactPre: 'For questions or requests about your data, email ',
+        contactMid: '. For anything else, you can also open an issue on ',
+        contactIssuesLink: 'GitHub',
+        contactPost: ' (issues are public).',
     },
     phone: {
         aria: 'Word Bank app showing a read list with statuses and word counts',

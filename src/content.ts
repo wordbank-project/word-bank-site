@@ -28,6 +28,11 @@ export const REPO_URL = 'https://github.com/wordbank-project/word-bank';
 // "Only in the mobile app" box. The comma in `label:native,AI` means OR.
 export const ISSUES_URL = `${REPO_URL}/issues?q=is%3Aissue%20is%3Aopen%20label%3Anative%2CAI`;
 
+// Email for private requests about personal data, shown on the privacy page
+// (/privacy). PrivacyPage.astro stops the
+// build while it's empty, so the page can't go live without a contact.
+export const CONTACT_EMAIL = 'test';
+
 // Where the public Android build lives. `/releases/latest` always resolves to
 // the newest release, so this never needs updating when a new beta ships —
 // unlike an Expo per-build URL, which carries a fresh UUID every time. The

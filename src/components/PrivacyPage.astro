@@ -1,0 +1,156 @@
+---
+// The privacy page body, parameterised by locale (mirrors SupportPage.astro).
+// Rendered by src/pages/privacy.astro (en), src/pages/nl/privacy.astro and
+// src/pages/fr/privacy.astro. All text lives in `Copy.privacyPage`; keep it in
+// step with what the app and site actually send.
+import { getCopy, type Lang } from "../i18n";
+import { CONTACT_EMAIL, REPO_URL } from "../content";
+
+import Layout from "../layouts/Layout.astro";
+import Header from "./Header.astro";
+import Section from "./Section.astro";
+import Footer from "./Footer.astro";
+
+interface Props {
+    lang: Lang;
+}
+
+// A privacy page without a working contact isn't one: stop the build until
+// CONTACT_EMAIL in src/content.ts is filled in.
+if (!CONTACT_EMAIL) {
+    throw new Error(
+        "Set CONTACT_EMAIL in src/content.ts before building the privacy page.",
+    );
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const p = t.privacyPage;
+// "The short version" goes above the table, the other sections below it.
+const before = [p.summary];
+const after = p.sections;
+
+const h2Class = "mb-3 mt-12 text-left text-[1.4rem]";
+const listClass = "m-0 mb-4 list-disc space-y-2 pl-5 text-ink-soft";
+---
+
+<Layout
+    lang={lang}
+    subpath="privacy"
+    title={p.meta.title}
+    description={p.meta.description}
+>
+    <a href="#main" class="skip-link">{t.nav.skipToContent}</a>
+    <Header lang={lang} subpath="privacy" />
+    <main id="main">
+        <Section>
+            <article class="mx-auto max-w-[72ch]">
+                <h1 class="mb-2 text-center text-[clamp(2rem,4.5vw,2.8rem)]">
+                    {p.heading}
+                </h1>
+                <p class="mb-8 text-center text-[0.9rem] text-ink-muted">
+                    {p.updated}
+                </p>
+                <p class="text-[1.05rem] text-ink-soft">{p.intro}</p>
+
+                {
+                    before.map((s) => (
+                        <>
+                            <h2 class={h2Class}>{s.heading}</h2>
+                            {s.paragraphs?.map((text) => (
+                                <p class="text-ink-soft">{text}</p>
+                            ))}
+                            {s.items && (
+                                <ul class={listClass}>
+                                    {s.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </>
+                    ))
+                }
+
+                <h2 class={h2Class}>{p.table.heading}</h2>
+                {/* A real table on wide screens; on phones each row becomes a
+                    small card, with the column names repeated as labels. */}
+                <div class="overflow-hidden rounded-[14px] border border-line">
+                    <table class="w-full border-collapse text-left text-[0.93rem]">
+                        <thead class="bg-card max-[720px]:hidden">
+                            <tr>
+                                <th class="p-3 font-semibold">
+                                    {p.table.columns.feature}
+                                </th>
+                                <th class="p-3 font-semibold">
+                                    {p.table.columns.sent}
+                                </th>
+                                <th class="p-3 font-semibold">
+                                    {p.table.columns.to}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {
+                                p.table.rows.map((row) => (
+                                    <tr class="border-t border-line align-top max-[720px]:block max-[720px]:p-3 max-[720px]:first:border-t-0">
+                                        <th
+                                            scope="row"
+                                            class="p-3 font-semibold text-ink max-[720px]:block max-[720px]:p-0 max-[720px]:pb-1"
+                                        >
+                                            {row.feature}
+                                        </th>
+                                        <td class="p-3 text-ink-soft max-[720px]:block max-[720px]:p-0 max-[720px]:pb-1">
+                                            <span class="hidden font-semibold text-ink-muted max-[720px]:inline">
+                                                {p.table.columns.sent}:{" "}
+                                            </span>
+                                            {row.sent}
+                                        </td>
+                                        <td class="p-3 text-ink-soft max-[720px]:block max-[720px]:p-0">
+                                            <span class="hidden font-semibold text-ink-muted max-[720px]:inline">
+                                                {p.table.columns.to}:{" "}
+                                            </span>
+                                            {row.to}
+                                        </td>
+                                    </tr>
+                                ))
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <ul class:list={[listClass, "mt-5"]}>
+                    {p.table.notes.map((note) => <li>{note}</li>)}
+                </ul>
+
+                {
+                    after.map((s) => (
+                        <>
+                            <h2 class={h2Class}>{s.heading}</h2>
+                            {s.paragraphs?.map((text) => (
+                                <p class="text-ink-soft">{text}</p>
+                            ))}
+                            {s.items && (
+                                <ul class={listClass}>
+                                    {s.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </>
+                    ))
+                }
+
+                <h2 class={h2Class}>{p.contactHeading}</h2>
+                <p class="mb-0 text-ink-soft">
+                    {p.contactPre}<a href={`mailto:${CONTACT_EMAIL}`}
+                        >{CONTACT_EMAIL}</a
+                    >{p.contactMid}<a
+                        href={`${REPO_URL}/issues`}
+                        target="_blank"
+                        rel="noopener noreferrer">{p.contactIssuesLink}</a
+                    >{p.contactPost}
+                </p>
+            </article>
+        </Section>
+    </main>
+    <Footer lang={lang} />
+</Layout>

@@ -154,7 +154,33 @@ export interface Copy {
     };
     faq: { heading: string; items: { question: string; answer: string }[] };
     tech: { heading: string; blurbLink: string; blurbRest: string };
-    footer: { tagline: string; support: string };
+    footer: { tagline: string; support: string; privacy: string };
+    // The privacy page (/privacy, PrivacyPage.astro). Keep it in step with what
+    // the app and site actually send: update it whenever a new service is called.
+    privacyPage: {
+        meta: { title: string; description: string };
+        heading: string;
+        updated: string; // "Last updated …" line under the heading
+        intro: string;
+        // The "what leaves your device" table, placed after the first section.
+        table: {
+            heading: string;
+            columns: { feature: string; sent: string; to: string };
+            rows: { feature: string; sent: string; to: string }[];
+            notes: string[]; // short list under the table
+        };
+        // Plain sections: a heading plus paragraphs and/or a bullet list.
+        // `summary` renders before the table, `sections` after it.
+        summary: { heading: string; paragraphs?: string[]; items?: string[] };
+        sections: { heading: string; paragraphs?: string[]; items?: string[] }[];
+        // The contact section. Rendered as: contactPre + email link +
+        // contactMid + GitHub issues link + contactPost.
+        contactHeading: string;
+        contactPre: string;
+        contactMid: string;
+        contactIssuesLink: string;
+        contactPost: string;
+    };
     supportPage: {
         meta: { title: string; description: string };
         heading: string;

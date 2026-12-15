@@ -216,6 +216,7 @@ export const nl: Copy = {
     footer: {
         tagline: 'Jouw persoonlijke woordenkluis',
         support: 'Steun ons',
+        privacy: 'Privacy',
     },
     supportPage: {
         meta: {
@@ -260,6 +261,137 @@ export const nl: Copy = {
             copied: 'Gekopieerd!',
         },
         thanks: 'Elke bijdrage — geld, code of een goed woord — houdt Word Bank gratis voor iedereen. Dank je wel. ❤️',
+    },
+    privacyPage: {
+        meta: {
+            title: 'Privacy · Word Bank',
+            description:
+                'Wat Word Bank op je toestel bewaart, wat het waarheen stuurt, en wat onze servers en deze website bijhouden.',
+        },
+        heading: 'Privacy',
+        updated: 'Laatst bijgewerkt: 13 december 2026',
+        intro: 'Word Bank wordt gemaakt door één ontwikkelaar, niet door een bedrijf. Deze pagina legt in gewone taal uit wat op je toestel blijft, wat het verlaat en waar het naartoe gaat.',
+        summary: {
+            heading: 'Kort samengevat',
+            items: [
+                'Er is geen account, er zijn geen advertenties en er wordt niets verkocht.',
+                'Je boeken, woorden, zinnen, notities, recensies en oefenstatistieken staan alleen op je toestel: in de app op Android, of in je browser bij de webapp. Wij ontvangen ze nooit.',
+                'Sommige functies sturen één bepaald stukje tekst naar een dienst, bijvoorbeeld een woord om op te zoeken. De tabel hieronder toont ze allemaal.',
+            ],
+        },
+        table: {
+            heading: 'Wat je toestel verlaat, en waar het naartoe gaat',
+            columns: { feature: 'Functie', sent: 'Wat er verstuurd wordt', to: 'Naar' },
+            rows: [
+                {
+                    feature: 'Een boek zoeken, boekomslagen',
+                    sent: 'Wat je in de zoekbalk typt, of de titel en auteur van een boek',
+                    to: 'Open Library (Internet Archive)',
+                },
+                {
+                    feature: 'Woordbetekenissen en uitspraak',
+                    sent: 'Het woord en de taal',
+                    to: 'Onze woordenboekserver (dict.wordbankapp.com)',
+                },
+                {
+                    feature: 'Suggesties terwijl je een woord typt',
+                    sent: 'De letters die je typte',
+                    to: 'Datamuse voor Engels, onze woordenboekserver voor andere talen',
+                },
+                {
+                    feature: 'Een woord vertalen (alleen als je erop tikt)',
+                    sent: 'Het woord en de twee taalcodes',
+                    to: 'Google Translate',
+                },
+                {
+                    feature: 'Een woord bewaren',
+                    sent: 'Alleen het woord en de openbare betekenis, woordsoort en uitspraak. Geen boek, zin, notities of iets over jou.',
+                    to: 'Onze woordenfeed, openbaar te zien op de woordenmuur van deze website',
+                },
+                {
+                    feature: 'Voorbeeldwoorden, -boeken en -zinnen',
+                    sent: 'Een taalcode',
+                    to: 'Onze server, die het aan Groq vraagt',
+                },
+                {
+                    feature: 'Een zin analyseren',
+                    sent: 'De zin en de taal',
+                    to: 'Onze server, dan Groq (Cerebras als Groq druk is)',
+                },
+                {
+                    feature: 'Notities analyseren',
+                    sent: 'Je notities bij dat boek, de titel en auteur, en de taal',
+                    to: 'Onze server, dan Groq (Cerebras als Groq druk is)',
+                },
+                {
+                    feature: 'App-updates (Android)',
+                    sent: 'De appversie, het platform en een willekeurige ID voor deze installatie',
+                    to: 'Expo, dat de updates levert',
+                },
+            ],
+            notes: [
+                'Een bewaard woord komt altijd op de openbare woordenmuur. Je kunt dit nog niet uitzetten.',
+                'De twee analysefuncties werken alleen als je op de knop drukt. Zet geen namen of andere persoonlijke gegevens in die tekst.',
+                'De dagelijkse oefenherinnering wordt op je telefoon ingepland. Daarvoor wordt niets verstuurd.',
+                'Je gegevens exporteren maakt een bestand op je toestel. Waar het daarna naartoe gaat, kies je zelf.',
+            ],
+        },
+        sections: [
+            {
+                heading: 'Onze servers',
+                paragraphs: [
+                    'De woordenfeed, de AI-functies en het woordenboek draaien op onze eigen servers bij DigitalOcean, bereikbaar via Cloudflare. Ze bewaren:',
+                ],
+                items: [
+                    'De woordenfeed: elk bewaard woord met een teller en de openbare woordenboekgegevens, tot het verwijderd wordt.',
+                    'AI-antwoorden: alleen in het geheugen, zodat een herhaalde vraag sneller beantwoord wordt. Ze verdwijnen als de server herstart.',
+                    'Logs: welk adres werd aangeroepen, het resultaat en hoe lang het duurde. Geen IP-adressen en geen tekst die je stuurde. De logs hebben een vaste maximale grootte en oude regels worden overschreven.',
+                    'Limieten: je IP-adres wordt één minuut in het geheugen geteld, zodat één persoon niet de gedeelde limieten kan opgebruiken.',
+                ],
+            },
+            {
+                heading: 'AI-diensten',
+                paragraphs: [
+                    'De tekst die je laat analyseren gaat naar Groq, of naar Cerebras als Groq druk is. Beide zijn Amerikaanse bedrijven die het AI-model draaien en die tekst behandelen volgens hun eigen privacybeleid: groq.com/privacy-policy en cerebras.ai/privacy-policy. We sturen er geen naam, account of toestelgegevens bij.',
+                ],
+            },
+            {
+                heading: 'Deze website',
+                items: [
+                    'Deze website en de webapp (app.wordbankapp.com) worden gehost door Netlify.',
+                    'We gebruiken PostHog-analyse, op servers in de EU, om te zien hoeveel mensen langskomen en de app downloaden. Het plaatst geen cookies en bewaart niets in je browser, daarom is er geen cookiebanner.',
+                    'Het registreert paginabezoeken en taal, klikken op knoppen zoals downloaden, steunen, GitHub en delen, welke FAQ-vragen geopend worden, hoe ver je scrolt, hoe de demo’s gebruikt worden, en het woord dat je opzoekt in de woordenboekdemo.',
+                    'De woordenmuur en de woordenboekdemo laden gegevens van onze servers, en het aantal GitHub-sterren komt van GitHub.',
+                    'Je taal en je keuze voor licht of donker worden in je browser onthouden. Ze verlaten je browser nooit.',
+                ],
+            },
+            {
+                heading: 'Hosting en je IP-adres',
+                paragraphs: [
+                    'Zoals bij elke website of app die online gaat, zien de diensten hierboven (Cloudflare, Netlify, DigitalOcean en de opzoekdiensten) je IP-adres wanneer je toestel ermee verbindt. Wij gebruiken het niet om je te identificeren.',
+                ],
+            },
+            {
+                heading: 'Je keuzes en rechten',
+                items: [
+                    'We houden geen account of profiel bij, dus er is bij ons niets over jou om te downloaden of te verwijderen.',
+                    'Je bibliotheek verwijder je via More → Delete all data in de app, of door de app te verwijderen. In de webapp doet het wissen van de sitegegevens in je browser hetzelfde.',
+                    'Je kunt vragen om een woord van de woordenmuur te halen.',
+                    'Je kunt altijd een vraag stellen over je gegevens, en je hebt het recht om een klacht in te dienen bij de gegevensbeschermingsautoriteit in je land.',
+                ],
+            },
+            {
+                heading: 'Wijzigingen',
+                paragraphs: [
+                    'Als verandert wat Word Bank verstuurt, verandert deze pagina mee en wordt de datum bovenaan aangepast. Elke wijziging is te zien in de openbare broncode op GitHub.',
+                ],
+            },
+        ],
+        contactHeading: 'Contact',
+        contactPre: 'Voor vragen of verzoeken over je gegevens mail je naar ',
+        contactMid: '. Voor al het andere kun je ook een issue openen op ',
+        contactIssuesLink: 'GitHub',
+        contactPost: ' (issues zijn openbaar).',
     },
     phone: {
         aria: 'Word Bank-app met een leeslijst met statussen en woordtellingen',

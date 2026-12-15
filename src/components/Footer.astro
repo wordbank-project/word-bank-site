@@ -21,6 +21,12 @@ const year = new Date().getFullYear();
         <span class="inline-flex items-center flex-wrap gap-4">
             <span class="text-[0.9rem] text-ink-muted">{t.footer.tagline}</span>
             <a
+                href={localeRoot(lang) + "privacy"}
+                class="text-[0.9rem] font-semibold text-ink-soft transition-colors hover:text-accent"
+            >
+                {t.footer.privacy}
+            </a>
+            <a
                 href={localeRoot(lang) + "support"}
                 data-ph-event="support_click"
                 data-ph-location="footer"
