@@ -180,7 +180,7 @@ export const nl: Copy = {
             {
                 question: 'Op welke platformen draait Word Bank?',
                 answer:
-                    'Vandaag op Android, als bèta-APK die je rechtstreeks installeert. Een iOS-versie via TestFlight staat als volgende gepland — en een webversie in de browser is onderweg, zodat je Word Bank kunt gebruiken zonder iets te installeren.',
+                    'Op Android, als bèta-APK die je rechtstreeks installeert, en in elke moderne browser via app.wordbankapp.com, zonder iets te installeren. Een iOS-versie via TestFlight staat als volgende gepland.',
             },
             {
                 question: 'Hoeveel kost het?',

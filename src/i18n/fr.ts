@@ -180,7 +180,7 @@ export const fr: Copy = {
             {
                 question: 'Sur quelles plateformes Word Bank fonctionne-t-il ?',
                 answer:
-                    'Sur Android aujourd’hui, sous forme d’APK bêta à installer directement. Une version iOS via TestFlight est prévue ensuite — et une version web arrive, pour utiliser Word Bank sans rien installer.',
+                    'Sur Android, sous forme d’APK bêta à installer directement, et dans tout navigateur moderne sur app.wordbankapp.com, sans rien installer. Une version iOS via TestFlight est prévue ensuite.',
             },
             {
                 question: 'Combien ça coûte ?',
