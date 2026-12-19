@@ -8,8 +8,8 @@ The **language-invariant data** file — anything that isn't translated copy. Ex
 - `IconName` — union of the icon keys `Features.astro`'s `ICONS` map understands.
 - `Feature` type (legacy shape; the actual feature copy now lives per-locale, see below).
 - `REPO_URL` — the GitHub repo, used by the header, tech marquee blurb, and support page.
-- `SupportPlatformId` + `SUPPORT_PLATFORMS` — the four donation platforms (GitHub Sponsors,
-  Liberapay, Ko-fi, Buy Me a Coffee) with their URLs; the per-platform *blurb* text lives in
+- `SupportPlatformId` + `SUPPORT_PLATFORMS` — the donation platforms (Liberapay and Ko-fi)
+  with their URLs; the per-platform *blurb* text lives in
   `Copy.supportPage.platforms` so it can be translated, keyed by the same `id`.
 - `Tech` type + `TECH` array — the technologies listed in the scrolling marquee, each with a name,
   a link to its GitHub repo, and an optional `highlight` flag for visual emphasis.

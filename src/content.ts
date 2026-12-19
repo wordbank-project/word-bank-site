@@ -51,18 +51,14 @@ export const FDROID_URL = 'https://f-droid.org/';
 // the app's own page once iOS ships.
 export const APP_STORE_URL = 'https://www.apple.com/app-store/';
 
-export type SupportPlatformId = 'github' | 'liberapay' | 'kofi' | 'bmac';
+export type SupportPlatformId = 'liberapay' | 'kofi';
 
 // Donation platforms listed on the /support page (per-platform blurbs live in
 // the locale files under `supportPage.platforms`).
-// TODO: confirm the Liberapay / Ko-fi / Buy Me a Coffee handles after registering.
+// TODO: confirm the Liberapay / Ko-fi handles after registering.
 export const SUPPORT_PLATFORMS: { id: SupportPlatformId; name: string; url: string }[] = [
-    // Hidden until the account is set up.
-    // { id: 'github', name: 'GitHub Sponsors', url: 'https://github.com/sponsors/jensrot' },
     { id: 'liberapay', name: 'Liberapay', url: 'https://liberapay.com/jensrot' },
     { id: 'kofi', name: 'Ko-fi', url: 'https://ko-fi.com/jensrot' },
-    // Hidden until the account is set up.
-    // { id: 'bmac', name: 'Buy Me a Coffee', url: 'https://buymeacoffee.com/jensrot' },
 ];
 
 export type Tech = {

@@ -222,17 +222,15 @@ export const nl: Copy = {
         meta: {
             title: 'Steun Word Bank',
             description:
-                'Manieren om Word Bank te steunen — doneer via GitHub Sponsors, Liberapay, Ko-fi of Buy Me a Coffee, of help met een ster, een bugmelding of een aanbeveling.',
+                'Manieren om Word Bank te steunen — doneer via Liberapay of Ko-fi, of help met een ster, een bugmelding of een aanbeveling.',
         },
         heading: 'Steun Word Bank',
         intro: 'Word Bank is gratis, open source en zonder advertenties — en dat blijft zo. Er zit geen bedrijf achter, alleen één ontwikkelaar en een paar servers. Elke donatie gaat naar infrastructuur: de server achter de woordenboek- en woordenfeed-API’s, en het domein daarachter — op dit moment ongeveer $6 per maand en $10 per jaar. De AI-functies draaien voorlopig op gratis tiers; dat is het deel dat het snelst kan groeien.',
         donateHeading: 'Doneren',
         donateSub: 'Kies het platform dat jij prettig vindt — elk beetje helpt.',
         platforms: {
-            github: 'Eenmalige of terugkerende steun via je GitHub-account — zonder kosten.',
             liberapay: 'Terugkerende donaties op een open-sourceplatform — zonder kosten.',
             kofi: 'Een snelle eenmalige fooi — geen account nodig.',
-            bmac: 'Trakteer op een kopje koffie in een paar tikken.',
         },
         otherHeading: 'Andere manieren om te helpen',
         otherSub: 'Geen budget? Dit helpt net zo goed.',
