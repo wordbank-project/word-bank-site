@@ -1,6 +1,6 @@
 ---
 import Section from "./Section.astro";
-import { getCopy, LANGS, type Lang } from "../i18n";
+import { getCopy, DICT_LANGS, type Lang } from "../i18n";
 
 interface Props {
     lang: Lang;
@@ -175,11 +175,11 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 class="mt-8 flex flex-wrap gap-2.5 gap-y-2"
                 aria-label={t.dictionary.chipsAria}
             >
-                {/* One chip per registered site locale (LANGS order) — names come
+                {/* One chip per dictionary language (DICT_LANGS order) — names come
                     from the copy so they're translated per page, and the Record
-                    type keeps every locale file in sync with the registry. */}
+                    type makes every locale file name every dictionary. */}
                 {
-                    LANGS.map((l) => (
+                    DICT_LANGS.map((l) => (
                         <span class="whitespace-nowrap rounded-full border border-accent bg-accent-soft px-3.5 py-1.25 text-[0.85rem] font-semibold text-accent">
                             {t.dictionary.chips.names[l]}
                         </span>

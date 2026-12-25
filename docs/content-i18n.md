@@ -58,7 +58,7 @@ The doc comment at the top spells out the four-step recipe for adding a new lang
 `src/i18n/xx.ts`, register it in the four constants here, create `src/pages/xx/index.astro` and
 `.../support.astro`, add the locale to `astro.config.mjs`'s sitemap config) — follow it verbatim
 when asked to add a language, since skipping the registry step leaves the new file unused, and
-skipping the `Record<Lang, string>` fields (like `dictionary.chips.names`) type-errors on purpose.
+skipping the `Record<Lang, string>` fields type-errors on purpose. `dictionary.chips.names` is a `Record<DictLang, string>` instead: one name per dictionary the server carries (`DICT_LANGS` in `index.ts`), which is a longer list than the site's own languages.
 
 ## `src/i18n/en.ts`, `src/i18n/nl.ts`, `src/i18n/fr.ts`
 Each exports a single `const` object (`en`, `nl`, `fr`) typed as `Copy`, containing the actual UI

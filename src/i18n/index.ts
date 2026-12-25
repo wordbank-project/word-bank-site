@@ -18,6 +18,11 @@ export type Lang = 'en' | 'nl' | 'fr';
 export const LANGS: Lang[] = ['en', 'nl', 'fr'];
 export const DEFAULT_LANG: Lang = 'en';
 
+// The dictionaries our server (dict.wordbankapp.com) carries, in chip order. Separate
+// from LANGS: the site is translated into fewer languages than the dictionary serves.
+export type DictLang = 'en' | 'nl' | 'fr' | 'el';
+export const DICT_LANGS: DictLang[] = ['en', 'nl', 'fr', 'el'];
+
 // Display metadata per locale — drives the language dropdown (native name bold,
 // English name muted below), plus the `og:locale` meta tag.
 export const LANG_META: Record<
@@ -88,9 +93,9 @@ export interface Copy {
         heading: string;
         paragraphs: string[];
         chipsAria: string;
-        // One translated name per registered locale (rendered as the "available
-        // languages" chips, in LANGS order) + the muted "more soon" chip.
-        chips: { names: Record<Lang, string>; more: string };
+        // One translated name per dictionary language (rendered as the "available
+        // languages" chips, in DICT_LANGS order) + the muted "more soon" chip.
+        chips: { names: Record<DictLang, string>; more: string };
         tryLabel: string; // label above the live-lookup input in the demo card
         tryPlaceholder: string;
         tryButton: string;
