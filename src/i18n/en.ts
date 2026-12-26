@@ -267,13 +267,13 @@ export const en: Copy = {
                 'What Word Bank keeps on your device, what it sends where, and what our servers and this website store.',
         },
         heading: 'Privacy',
-        updated: 'Last updated: 13 December 2026',
+        updated: 'Last updated: 26 December 2026',
         intro: 'Word Bank is made by one developer, not a company. This page explains in plain language what stays on your device, what leaves it, and where it goes.',
         summary: {
             heading: 'The short version',
             items: [
                 'There’s no account, no ads, and nothing is sold.',
-                'Your books, words, sentences, notes, reviews and practice stats are stored only on your device: in the app on Android, or in your browser on the web app. We never receive them.',
+                'Your books, words, sentences, notes, reviews and practice stats are stored only on your device: in the app on Android, or in your browser on the web app. We only receive a sentence, notes or a review when you choose to have the AI analyze it.',
                 'Some features send one specific piece of text to a service, for example a word to look up. The table below lists every one.',
             ],
         },
@@ -322,6 +322,11 @@ export const en: Copy = {
                     to: 'Our server, then Groq (Cerebras when Groq is busy)',
                 },
                 {
+                    feature: 'Compare a review with other readers',
+                    sent: 'Your review of that book, its title and author, and the language',
+                    to: 'Our server, then Groq (Cerebras when Groq is busy)',
+                },
+                {
                     feature: 'App updates (Android)',
                     sent: 'The app version, the platform and a random ID for this install',
                     to: 'Expo, which delivers updates',
@@ -329,7 +334,7 @@ export const en: Copy = {
             ],
             notes: [
                 'Saving a word always adds it to the public word wall. There is no setting to turn this off yet.',
-                'The two Analyze features only run when you press the button. Don’t put names or other personal details in that text.',
+                'The three AI analysis features only run when you press the button. Don’t put names or other personal details in that text.',
                 'The daily practice reminder is scheduled on your phone. Nothing is sent for it.',
                 'Exporting your data creates a file on your device. Where it goes after that is up to you.',
             ],

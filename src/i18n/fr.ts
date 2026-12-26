@@ -267,13 +267,13 @@ export const fr: Copy = {
                 'Ce que Word Bank garde sur votre appareil, ce qu’il envoie et où, et ce que nos serveurs et ce site conservent.',
         },
         heading: 'Confidentialité',
-        updated: 'Dernière mise à jour : 13 décembre 2026',
+        updated: 'Dernière mise à jour : 26 décembre 2026',
         intro: 'Word Bank est créé par un seul développeur, pas par une entreprise. Cette page explique simplement ce qui reste sur votre appareil, ce qui en sort et où cela va.',
         summary: {
             heading: 'En bref',
             items: [
                 'Pas de compte, pas de publicité, et rien n’est vendu.',
-                'Vos livres, mots, phrases, notes, critiques et statistiques d’entraînement sont stockés uniquement sur votre appareil : dans l’application sur Android, ou dans votre navigateur pour l’application web. Nous ne les recevons jamais.',
+                'Vos livres, mots, phrases, notes, critiques et statistiques d’entraînement sont stockés uniquement sur votre appareil : dans l’application sur Android, ou dans votre navigateur pour l’application web. Nous ne recevons une phrase, des notes ou une critique que si vous choisissez de les faire analyser par l’IA.',
                 'Certaines fonctions envoient un élément de texte précis à un service, par exemple un mot à rechercher. Le tableau ci-dessous les liste tous.',
             ],
         },
@@ -322,6 +322,11 @@ export const fr: Copy = {
                     to: 'Notre serveur, puis Groq (Cerebras quand Groq est saturé)',
                 },
                 {
+                    feature: 'Comparer une critique avec d’autres lecteurs',
+                    sent: 'Votre critique de ce livre, son titre et son auteur, et la langue',
+                    to: 'Notre serveur, puis Groq (Cerebras quand Groq est saturé)',
+                },
+                {
                     feature: 'Mises à jour de l’application (Android)',
                     sent: 'La version de l’application, la plateforme et un identifiant aléatoire pour cette installation',
                     to: 'Expo, qui fournit les mises à jour',
@@ -329,7 +334,7 @@ export const fr: Copy = {
             ],
             notes: [
                 'Un mot enregistré est toujours ajouté au mur de mots public. Il n’existe pas encore de réglage pour désactiver cela.',
-                'Les deux fonctions d’analyse ne s’exécutent que lorsque vous appuyez sur le bouton. N’y mettez pas de noms ni d’autres données personnelles.',
+                'Les trois fonctions d’analyse par IA ne s’exécutent que lorsque vous appuyez sur le bouton. N’y mettez pas de noms ni d’autres données personnelles.',
                 'Le rappel d’entraînement quotidien est programmé sur votre téléphone. Rien n’est envoyé pour cela.',
                 'Exporter vos données crée un fichier sur votre appareil. Ce que vous en faites ensuite vous appartient.',
             ],

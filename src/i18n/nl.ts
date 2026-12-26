@@ -267,13 +267,13 @@ export const nl: Copy = {
                 'Wat Word Bank op je toestel bewaart, wat het waarheen stuurt, en wat onze servers en deze website bijhouden.',
         },
         heading: 'Privacy',
-        updated: 'Laatst bijgewerkt: 13 december 2026',
+        updated: 'Laatst bijgewerkt: 26 december 2026',
         intro: 'Word Bank wordt gemaakt door één ontwikkelaar, niet door een bedrijf. Deze pagina legt in gewone taal uit wat op je toestel blijft, wat het verlaat en waar het naartoe gaat.',
         summary: {
             heading: 'Kort samengevat',
             items: [
                 'Er is geen account, er zijn geen advertenties en er wordt niets verkocht.',
-                'Je boeken, woorden, zinnen, notities, recensies en oefenstatistieken staan alleen op je toestel: in de app op Android, of in je browser bij de webapp. Wij ontvangen ze nooit.',
+                'Je boeken, woorden, zinnen, notities, recensies en oefenstatistieken staan alleen op je toestel: in de app op Android, of in je browser bij de webapp. We ontvangen een zin, notities of een recensie alleen als je die door de AI laat analyseren.',
                 'Sommige functies sturen één bepaald stukje tekst naar een dienst, bijvoorbeeld een woord om op te zoeken. De tabel hieronder toont ze allemaal.',
             ],
         },
@@ -322,6 +322,11 @@ export const nl: Copy = {
                     to: 'Onze server, dan Groq (Cerebras als Groq druk is)',
                 },
                 {
+                    feature: 'Een recensie vergelijken met andere lezers',
+                    sent: 'Je recensie van dat boek, de titel en auteur, en de taal',
+                    to: 'Onze server, dan Groq (Cerebras als Groq druk is)',
+                },
+                {
                     feature: 'App-updates (Android)',
                     sent: 'De appversie, het platform en een willekeurige ID voor deze installatie',
                     to: 'Expo, dat de updates levert',
@@ -329,7 +334,7 @@ export const nl: Copy = {
             ],
             notes: [
                 'Een bewaard woord komt altijd op de openbare woordenmuur. Je kunt dit nog niet uitzetten.',
-                'De twee analysefuncties werken alleen als je op de knop drukt. Zet geen namen of andere persoonlijke gegevens in die tekst.',
+                'De drie AI-analysefuncties werken alleen als je op de knop drukt. Zet geen namen of andere persoonlijke gegevens in die tekst.',
                 'De dagelijkse oefenherinnering wordt op je telefoon ingepland. Daarvoor wordt niets verstuurd.',
                 'Je gegevens exporteren maakt een bestand op je toestel. Waar het daarna naartoe gaat, kies je zelf.',
             ],
