@@ -106,7 +106,9 @@ function posClass(pos: string): string {
             </div>
 
             <div data-analyze-result class="border-t border-line pt-4">
-                <span class="mb-1 block text-[0.7rem] font-bold uppercase tracking-[0.06em] text-ink-muted">
+                <span
+                    class="mb-1 block text-[0.7rem] font-bold uppercase tracking-[0.06em] text-ink-muted"
+                >
                     {t.practice.analyze.meaningLabel}
                 </span>
                 {
@@ -193,9 +195,9 @@ function posClass(pos: string): string {
                 class="mt-3 text-center text-[0.8rem] text-ink-muted"
                 data-memory-progress
             >
-                {t.practice.memory.progressPre}<span data-memory-index
-                    >1</span
-                >{t.practice.memory.progressOf}<span>{MEMORY_DEMO.length}</span>
+                {t.practice.memory.progressPre}<span data-memory-index>1</span>{
+                    t.practice.memory.progressOf
+                }<span>{MEMORY_DEMO.length}</span>
             </p>
 
             <div class="mt-4 hidden justify-center gap-3" data-memory-rate>
@@ -252,9 +254,7 @@ function posClass(pos: string): string {
     const loading = document.querySelector<HTMLElement>(
         "[data-analyze-loading]",
     );
-    const result = document.querySelector<HTMLElement>(
-        "[data-analyze-result]",
-    );
+    const result = document.querySelector<HTMLElement>("[data-analyze-result]");
     const meanings = Array.from(
         document.querySelectorAll<HTMLElement>("[data-analyze-meaning]"),
     );
@@ -313,17 +313,13 @@ function posClass(pos: string): string {
     const backs = Array.from(
         document.querySelectorAll<HTMLElement>("[data-memory-back]"),
     );
-    const indexOut = document.querySelector<HTMLElement>(
-        "[data-memory-index]",
-    );
+    const indexOut = document.querySelector<HTMLElement>("[data-memory-index]");
     const progress = document.querySelector<HTMLElement>(
         "[data-memory-progress]",
     );
     const rateRow = document.querySelector<HTMLElement>("[data-memory-rate]");
     const rateBtns = Array.from(
-        document.querySelectorAll<HTMLButtonElement>(
-            "[data-memory-rate-btn]",
-        ),
+        document.querySelectorAll<HTMLButtonElement>("[data-memory-rate-btn]"),
     );
     const complete = document.querySelector<HTMLElement>(
         "[data-memory-complete]",
@@ -460,27 +456,29 @@ function posClass(pos: string): string {
     }
 
     const highlightTimers = new Map<HTMLElement, number>();
-    document.querySelectorAll<HTMLAnchorElement>("[data-glow-target]").forEach((link) =>
-        link.addEventListener("click", async () => {
-            const target = document.querySelector<HTMLElement>(
-                `[data-practice-card="${link.dataset.glowTarget}"]`,
-            );
-            if (!target) {
-                return;
-            }
-            await waitForScrollEnd();
-            // Restart the highlight if it's still running from a previous tap.
-            target.classList.remove("is-highlighted");
-            void target.offsetWidth;
-            target.classList.add("is-highlighted");
-            window.clearTimeout(highlightTimers.get(target));
-            highlightTimers.set(
-                target,
-                window.setTimeout(
-                    () => target.classList.remove("is-highlighted"),
-                    HIGHLIGHT_MS,
-                ),
-            );
-        }),
-    );
+    document
+        .querySelectorAll<HTMLAnchorElement>("[data-glow-target]")
+        .forEach((link) =>
+            link.addEventListener("click", async () => {
+                const target = document.querySelector<HTMLElement>(
+                    `[data-practice-card="${link.dataset.glowTarget}"]`,
+                );
+                if (!target) {
+                    return;
+                }
+                await waitForScrollEnd();
+                // Restart the highlight if it's still running from a previous tap.
+                target.classList.remove("is-highlighted");
+                void target.offsetWidth;
+                target.classList.add("is-highlighted");
+                window.clearTimeout(highlightTimers.get(target));
+                highlightTimers.set(
+                    target,
+                    window.setTimeout(
+                        () => target.classList.remove("is-highlighted"),
+                        HIGHLIGHT_MS,
+                    ),
+                );
+            }),
+        );
 </script>

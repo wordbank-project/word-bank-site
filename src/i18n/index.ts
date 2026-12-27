@@ -9,19 +9,19 @@
 //   4. Add the locale to the sitemap config in `astro.config.mjs`.
 // `Record<Lang, string>` fields then give a type error in every other locale file until
 // the new language's name is added there.
-import type { IconName, SupportPlatformId } from '../content';
-import { en } from './en';
-import { nl } from './nl';
-import { fr } from './fr';
+import type { IconName, SupportPlatformId } from "../content";
+import { en } from "./en";
+import { nl } from "./nl";
+import { fr } from "./fr";
 
-export type Lang = 'en' | 'nl' | 'fr';
-export const LANGS: Lang[] = ['en', 'nl', 'fr'];
-export const DEFAULT_LANG: Lang = 'en';
+export type Lang = "en" | "nl" | "fr";
+export const LANGS: Lang[] = ["en", "nl", "fr"];
+export const DEFAULT_LANG: Lang = "en";
 
 // The dictionaries our server (dict.wordbankapp.com) carries, in chip order. Separate
 // from LANGS: the site is translated into fewer languages than the dictionary serves.
-export type DictLang = 'en' | 'nl' | 'fr' | 'el';
-export const DICT_LANGS: DictLang[] = ['en', 'nl', 'fr', 'el'];
+export type DictLang = "en" | "nl" | "fr" | "el";
+export const DICT_LANGS: DictLang[] = ["en", "nl", "fr", "el"];
 
 // Display metadata per locale — drives the language dropdown (native name bold,
 // English name muted below), plus the `og:locale` meta tag.
@@ -29,9 +29,24 @@ export const LANG_META: Record<
     Lang,
     { code: string; native: string; english: string; ogLocale: string }
 > = {
-    en: { code: 'EN', native: 'English', english: 'English', ogLocale: 'en_US' },
-    nl: { code: 'NL', native: 'Nederlands', english: 'Dutch', ogLocale: 'nl_NL' },
-    fr: { code: 'FR', native: 'Français', english: 'French', ogLocale: 'fr_FR' },
+    en: {
+        code: "EN",
+        native: "English",
+        english: "English",
+        ogLocale: "en_US",
+    },
+    nl: {
+        code: "NL",
+        native: "Nederlands",
+        english: "Dutch",
+        ogLocale: "nl_NL",
+    },
+    fr: {
+        code: "FR",
+        native: "Français",
+        english: "French",
+        ogLocale: "fr_FR",
+    },
 };
 
 export interface Copy {
@@ -87,8 +102,16 @@ export interface Copy {
         webPrompt: string; // "Rather not install anything?"
         webCta: string;
     };
-    features: { heading: string; sub: string; items: { icon: IconName; title: string; description: string }[] };
-    howItWorks: { heading: string; sub: string; steps: { title: string; description: string }[] };
+    features: {
+        heading: string;
+        sub: string;
+        items: { icon: IconName; title: string; description: string }[];
+    };
+    howItWorks: {
+        heading: string;
+        sub: string;
+        steps: { title: string; description: string }[];
+    };
     dictionary: {
         heading: string;
         paragraphs: string[];
@@ -167,7 +190,11 @@ export interface Copy {
         // Plain sections: a heading plus paragraphs and/or a bullet list.
         // `summary` renders before the table, `sections` after it.
         summary: { heading: string; paragraphs?: string[]; items?: string[] };
-        sections: { heading: string; paragraphs?: string[]; items?: string[] }[];
+        sections: {
+            heading: string;
+            paragraphs?: string[];
+            items?: string[];
+        }[];
         // The contact section. Rendered as: contactPre + email link +
         // contactMid + GitHub issues link + contactPost.
         contactHeading: string;
@@ -185,10 +212,18 @@ export interface Copy {
         platforms: Record<SupportPlatformId, string>; // one blurb per donation platform
         otherHeading: string;
         otherSub: string;
-        other: Record<'star' | 'issues' | 'share', { title: string; description: string }>;
+        other: Record<
+            "star" | "issues" | "share",
+            { title: string; description: string }
+        >;
         // The social share row inside the "share" card: nav aria label, the
         // prefilled share message, and the copy-link button's two states.
-        shareLinks: { aria: string; message: string; copy: string; copied: string };
+        shareLinks: {
+            aria: string;
+            message: string;
+            copy: string;
+            copied: string;
+        };
         thanks: string;
     };
     phone: {
@@ -257,5 +292,5 @@ export function getCopy(lang: Lang): Copy {
  * @returns `/` for the default language, `/xx/` otherwise.
  */
 export function localeRoot(lang: Lang): string {
-    return lang === DEFAULT_LANG ? '/' : `/${lang}/`;
+    return lang === DEFAULT_LANG ? "/" : `/${lang}/`;
 }

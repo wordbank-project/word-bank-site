@@ -72,10 +72,14 @@ const listClass = "m-0 mb-4 list-disc space-y-2 pl-5 text-ink-soft";
                 }
 
                 <h2 class={h2Class}>{p.table.heading}</h2>
-                {/* A real table on wide screens; on phones each row becomes a
-                    small card, with the column names repeated as labels. */}
+                {
+                    /* A real table on wide screens; on phones each row becomes a
+                    small card, with the column names repeated as labels. */
+                }
                 <div class="overflow-hidden rounded-[14px] border border-line">
-                    <table class="w-full border-collapse text-left text-[0.93rem]">
+                    <table
+                        class="w-full border-collapse text-left text-[0.93rem]"
+                    >
                         <thead class="bg-card max-[720px]:hidden">
                             <tr>
                                 <th class="p-3 font-semibold">

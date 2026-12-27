@@ -4,7 +4,14 @@ import "../styles/global.css";
 // with unicode-range, font-display: swap). Mapped to --font-display in
 // global.css; body text stays on the system sans stack.
 import "@fontsource-variable/fraunces";
-import { DEFAULT_LANG, LANGS, LANG_META, getCopy, localeRoot, type Lang } from "../i18n";
+import {
+    DEFAULT_LANG,
+    LANGS,
+    LANG_META,
+    getCopy,
+    localeRoot,
+    type Lang,
+} from "../i18n";
 
 interface Props {
     lang?: Lang;
@@ -32,8 +39,13 @@ const alternates = LANGS.map((l) => ({
     lang: l,
     href: new URL(localeRoot(l) + subpath, Astro.site ?? Astro.url).href,
 }));
-const defaultUrl = new URL(localeRoot(DEFAULT_LANG) + subpath, Astro.site ?? Astro.url).href;
-const localeRoots = Object.fromEntries(LANGS.map((l) => [l, localeRoot(l) + subpath]));
+const defaultUrl = new URL(
+    localeRoot(DEFAULT_LANG) + subpath,
+    Astro.site ?? Astro.url,
+).href;
+const localeRoots = Object.fromEntries(
+    LANGS.map((l) => [l, localeRoot(l) + subpath]),
+);
 
 // Structured data (JSON-LD) so search engines show rich results: the app
 // itself plus the FAQ (Google can render FAQ items directly in the listing).
@@ -75,7 +87,11 @@ const faqSchema = subpath
         <link rel="canonical" href={canonical} />
         <link rel="sitemap" href="/sitemap-index.xml" />
         <!-- Locale alternates so search engines pair every language version. -->
-        {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+        {
+            alternates.map((a) => (
+                <link rel="alternate" hreflang={a.lang} href={a.href} />
+            ))
+        }
         <link rel="alternate" hreflang="x-default" href={defaultUrl} />
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />

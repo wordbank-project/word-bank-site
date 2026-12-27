@@ -105,10 +105,14 @@
        them here gives the font-sans/font-serif/font-mono utilities. The
        display face (headlines, dictionary headwords) is Fraunces, a warm
        serif fitting the reading theme — self-hosted, imported in Layout.astro. */
-    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-serif: Georgia, 'Times New Roman', serif;
-    --font-mono: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-    --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    --font-sans:
+        system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-mono:
+        SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+        "Courier New", monospace;
+    --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
 }
 
 /* ------------------------------------------------------------------ */
@@ -139,7 +143,6 @@ body {
    unlayered silently killed every `m-0` / `mb-*` written on a <p> or heading
    in the markup. Keep new element-level defaults inside this layer. */
 @layer base {
-
     h1,
     h2,
     h3 {
@@ -209,7 +212,9 @@ body {
 .reveal {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
 }
 
 .reveal.revealed {
@@ -222,11 +227,11 @@ body {
    revealed. An animation (not a transition) so it never fights the cards'
    hover transitions. Delays cap at the 8th child — later items animate
    together. */
-.reveal [data-stagger]>* {
+.reveal [data-stagger] > * {
     opacity: 0;
 }
 
-.reveal.revealed [data-stagger]>* {
+.reveal.revealed [data-stagger] > * {
     animation: stagger-in 0.55s ease both;
 }
 
@@ -242,31 +247,31 @@ body {
     }
 }
 
-.reveal.revealed [data-stagger]>*:nth-child(2) {
+.reveal.revealed [data-stagger] > *:nth-child(2) {
     animation-delay: 80ms;
 }
 
-.reveal.revealed [data-stagger]>*:nth-child(3) {
+.reveal.revealed [data-stagger] > *:nth-child(3) {
     animation-delay: 160ms;
 }
 
-.reveal.revealed [data-stagger]>*:nth-child(4) {
+.reveal.revealed [data-stagger] > *:nth-child(4) {
     animation-delay: 240ms;
 }
 
-.reveal.revealed [data-stagger]>*:nth-child(5) {
+.reveal.revealed [data-stagger] > *:nth-child(5) {
     animation-delay: 320ms;
 }
 
-.reveal.revealed [data-stagger]>*:nth-child(6) {
+.reveal.revealed [data-stagger] > *:nth-child(6) {
     animation-delay: 400ms;
 }
 
-.reveal.revealed [data-stagger]>*:nth-child(7) {
+.reveal.revealed [data-stagger] > *:nth-child(7) {
     animation-delay: 480ms;
 }
 
-.reveal.revealed [data-stagger]>*:nth-child(n+8) {
+.reveal.revealed [data-stagger] > *:nth-child(n + 8) {
     animation-delay: 560ms;
 }
 
@@ -276,8 +281,8 @@ body {
     }
 
     .reveal,
-    .reveal [data-stagger]>*,
-    .reveal.revealed [data-stagger]>* {
+    .reveal [data-stagger] > *,
+    .reveal.revealed [data-stagger] > * {
         opacity: 1;
         transform: none;
         transition: none;
@@ -483,26 +488,32 @@ body {
    right in both themes; painted before the floating-words layer, so words and
    copy stay on top. */
 .hero::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     background:
-        radial-gradient(56rem 34rem at 82% 12%,
+        radial-gradient(
+            56rem 34rem at 82% 12%,
             color-mix(in srgb, var(--accent) 13%, transparent),
-            transparent 70%),
-        radial-gradient(44rem 30rem at 4% 92%,
+            transparent 70%
+        ),
+        radial-gradient(
+            44rem 30rem at 4% 92%,
             color-mix(in srgb, var(--accent) 8%, transparent),
-            transparent 70%);
+            transparent 70%
+        );
 }
 
 /* Gradient headline accent ("vocabulary you keep") — accent blue running into
    a brighter cyan-leaning tint, clipped to the text. */
 .text-gradient-accent {
-    background: linear-gradient(94deg,
-            var(--accent-strong),
-            var(--accent) 45%,
-            color-mix(in srgb, var(--accent) 55%, #22d3ee));
+    background: linear-gradient(
+        94deg,
+        var(--accent-strong),
+        var(--accent) 45%,
+        color-mix(in srgb, var(--accent) 55%, #22d3ee)
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -517,10 +528,12 @@ body {
    the clipped background stops reaching it and the word renders invisible. */
 .text-gradient-accent a {
     position: relative;
-    background: linear-gradient(94deg,
-            var(--accent-strong),
-            var(--accent) 45%,
-            color-mix(in srgb, var(--accent) 55%, #22d3ee));
+    background: linear-gradient(
+        94deg,
+        var(--accent-strong),
+        var(--accent) 45%,
+        color-mix(in srgb, var(--accent) 55%, #22d3ee)
+    );
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -529,19 +542,22 @@ body {
     text-decoration-thickness: 0.06em;
     text-underline-offset: 0.14em;
     /* Crossfade gradient → solid fill (and back) instead of snapping. */
-    transition: -webkit-text-fill-color 0.25s ease,
+    transition:
+        -webkit-text-fill-color 0.25s ease,
         text-decoration-color 0.25s ease;
 }
 
 .text-gradient-accent a::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: -0.25em -0.35em;
     z-index: -1;
     border-radius: 999px;
-    background: radial-gradient(closest-side,
-            color-mix(in srgb, var(--accent) 22%, transparent),
-            transparent);
+    background: radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--accent) 22%, transparent),
+        transparent
+    );
     pointer-events: none;
     animation: hero-link-glow 3.4s ease-in-out infinite;
     /* Hover removes the animation; this eases from the current pulse
@@ -550,7 +566,6 @@ body {
 }
 
 @keyframes hero-link-glow {
-
     0%,
     100% {
         opacity: 0.35;
@@ -575,7 +590,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     /* Static halo — the affordance stays, the motion goes. */
     .text-gradient-accent a::before {
         animation: none;
@@ -588,7 +602,7 @@ body {
    gated by prefers-reduced-motion. Excludes the floating-words layer, which has
    its own animation. */
 @media (prefers-reduced-motion: no-preference) {
-    .hero> :not(.floating-words) {
+    .hero > :not(.floating-words) {
         animation: hero-in 0.6s ease both;
     }
 }
@@ -620,7 +634,8 @@ body {
     white-space: nowrap;
     user-select: none;
     opacity: 0;
-    animation: float-drift var(--duration, 16s) ease-in-out var(--delay, 0s) infinite;
+    animation: float-drift var(--duration, 16s) ease-in-out var(--delay, 0s)
+        infinite;
 }
 
 @keyframes float-drift {
@@ -693,7 +708,9 @@ body {
     padding: 4px 2px;
     white-space: nowrap;
     cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .phone-pill:hover:not(.selected) {
@@ -886,7 +903,9 @@ body {
     flex-direction: column;
     background: var(--bg);
     transform: translateX(105%);
-    transition: transform 0.45s cubic-bezier(0.22, 0.9, 0.3, 1), opacity 0.45s ease;
+    transition:
+        transform 0.45s cubic-bezier(0.22, 0.9, 0.3, 1),
+        opacity 0.45s ease;
 }
 
 .phone-view.is-active {
@@ -930,7 +949,7 @@ body {
 
 /* Placeholder hides while typing and stays hidden once text exists. */
 .phone-field.is-typing .phone-field-ph,
-.phone-field [data-type]:not(:empty)~.phone-field-ph {
+.phone-field [data-type]:not(:empty) ~ .phone-field-ph {
     display: none;
 }
 
@@ -957,7 +976,9 @@ body {
 .phone-anim {
     opacity: 0;
     transform: translateY(6px);
-    transition: opacity 0.35s ease, transform 0.35s ease;
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
 }
 
 .phone-anim.is-shown {
@@ -997,14 +1018,15 @@ body {
     border-radius: 6px;
     padding: 0 10px;
     cursor: default;
-    transition: background 0.15s ease, transform 0.15s ease;
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
 }
 
 .phone-add-btn.is-pressed {
     background: var(--accent-strong);
     transform: scale(0.94);
 }
-
 
 /* Word card (mirrors the app's word card, tiny). */
 .phone-word-card {
@@ -1016,8 +1038,11 @@ body {
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--card);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease,
-        opacity 0.35s ease, transform 0.35s ease;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        opacity 0.35s ease,
+        transform 0.35s ease;
 }
 
 .phone-word-card.is-saved {
@@ -1080,7 +1105,10 @@ body {
        safe over-estimate of a row's height so the transition still animates. */
     max-height: 80px;
     overflow: hidden;
-    transition: opacity 0.3s ease, max-height 0.3s ease, padding 0.3s ease;
+    transition:
+        opacity 0.3s ease,
+        max-height 0.3s ease,
+        padding 0.3s ease;
 }
 
 .phone-word-row.is-filtered-out {
@@ -1129,7 +1157,9 @@ body {
     border-radius: 999px;
     cursor: pointer;
     animation: phone-replay-in 0.3s ease both;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    transition:
+        color 0.15s ease,
+        border-color 0.15s ease;
 }
 
 .phone-replay:hover {
@@ -1151,7 +1181,6 @@ body {
 /* Reduced motion: the story still plays, but motion-free — kill every phone
    transition so view changes and the filter collapse are instant cuts. */
 @media (prefers-reduced-motion: reduce) {
-
     .phone-view,
     .phone-anim,
     .phone-word-card,
@@ -1206,7 +1235,7 @@ body {
 }
 
 .faq-item summary::after {
-    content: '+';
+    content: "+";
     position: absolute;
     right: 0;
     top: 50%;
@@ -1282,8 +1311,20 @@ body {
     display: flex;
     align-items: center;
     height: 10vh;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+    );
+    mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+    );
 }
 
 .marquee-track {
@@ -1338,7 +1379,7 @@ body {
     }
 
     /* Ensure direct children (the tag buttons) don't shrink */
-    .marquee-track>* {
+    .marquee-track > * {
         flex-shrink: 0 !important;
     }
 }
@@ -1360,7 +1401,10 @@ body {
     text-decoration: none;
     cursor: pointer;
     box-shadow: var(--shadow);
-    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .tech-chip:hover {
@@ -1387,7 +1431,6 @@ body {
    (768–834) get the clean menu instead of a cramped/wrapping inline nav.
    Laptops/desktops (≥901) and iPad landscape keep the inline nav. */
 @media (max-width: 900px) {
-
     .nav-toggle {
         display: block;
     }
@@ -1400,7 +1443,9 @@ body {
         visibility: hidden;
         opacity: 0;
         transform: translateY(-8px);
-        transition: opacity 0.25s ease, transform 0.25s ease,
+        transition:
+            opacity 0.25s ease,
+            transform 0.25s ease,
             visibility 0s linear 0.25s;
         /* flip hidden only after the fade-out */
         position: absolute;
@@ -1420,7 +1465,9 @@ body {
         opacity: 1;
         transform: translateY(0);
         /* visible immediately on open, so only the fade/slide animates */
-        transition: opacity 0.25s ease, transform 0.25s ease;
+        transition:
+            opacity 0.25s ease,
+            transform 0.25s ease;
     }
 
     .nav-links a {
@@ -1437,7 +1484,6 @@ body {
 /* Reduced motion: the mobile menu snaps open/closed instead of sliding.
    (Placed after the 900px block so it wins the cascade at equal specificity.) */
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
-
     .nav-links,
     .nav-links.open {
         transition: none;
@@ -1470,7 +1516,7 @@ body {
         margin-right: 0;
     }
 
-    .marquee-track .tech-chip[aria-hidden='true'] {
+    .marquee-track .tech-chip[aria-hidden="true"] {
         display: none;
     }
 }

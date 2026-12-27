@@ -175,9 +175,11 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 class="mt-8 flex flex-wrap gap-2.5 gap-y-2"
                 aria-label={t.dictionary.chipsAria}
             >
-                {/* One chip per dictionary language (DICT_LANGS order) — names come
+                {
+                    /* One chip per dictionary language (DICT_LANGS order) — names come
                     from the copy so they're translated per page, and the Record
-                    type makes every locale file name every dictionary. */}
+                    type makes every locale file name every dictionary. */
+                }
                 {
                     DICT_LANGS.map((l) => (
                         <span class="whitespace-nowrap rounded-full border border-accent bg-accent-soft px-3.5 py-1.25 text-[0.85rem] font-semibold text-accent">
@@ -232,7 +234,8 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                     hidden
                     class="mt-1.5 text-[0.8rem] text-ink-muted"
                 >
-                    {t.dictionary.tryTipPre}<strong class="font-semibold text-ink-soft"
+                    {t.dictionary.tryTipPre}<strong
+                        class="font-semibold text-ink-soft"
                         >{t.dictionary.tryButton}</strong
                     >{t.dictionary.tryTipPost}
                 </p>
@@ -760,9 +763,9 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 const flat: Item[] = [];
                 for (const definition of definitions) {
                     for (const sense of definition?.senses ?? []) {
-                        const gloss = (
-                            sense?.glosses ?? sense?.raw_glosses ?? []
-                        )[0];
+                        const gloss = (sense?.glosses ??
+                            sense?.raw_glosses ??
+                            [])[0];
                         if (gloss) {
                             flat.push({
                                 pos: String(
@@ -820,7 +823,9 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 // shown in the field so it's clear what was searched.
                 const typed = input.value.trim();
                 const q =
-                    typed || placeholderWord || (form.dataset.exampleWord ?? "");
+                    typed ||
+                    placeholderWord ||
+                    (form.dataset.exampleWord ?? "");
                 if (!q || busy) return;
 
                 // Bundled locally (see TRY_WORDS in content.ts) — resolve

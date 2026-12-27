@@ -28,13 +28,23 @@ const iconClass = "w-[18px] h-[18px]";
             <Logo withWordmark />
         </a>
 
-        {/* The controls (language, GitHub, theme, ☰) sit tight together; the
+        {
+            /* The controls (language, GitHub, theme, ☰) sit tight together; the
             nav links keep a wider gap to them via their own margin (the links
             are an absolute dropdown below 900px, so the margin only applies on
-            desktop). */}
+            desktop). */
+        }
         <div class="flex items-center gap-2">
-            <nav class="nav-links min-[901px]:mr-2" aria-label="Main" data-nav-links>
-                {t.nav.links.map(({ href, label }) => <a href={subpath ? `${home}${href}` : href}>{label}</a>)}
+            <nav
+                class="nav-links min-[901px]:mr-2"
+                aria-label="Main"
+                data-nav-links
+            >
+                {
+                    t.nav.links.map(({ href, label }) => (
+                        <a href={subpath ? `${home}${href}` : href}>{label}</a>
+                    ))
+                }
                 <a
                     href={subpath ? `${home}#get-the-app` : "#get-the-app"}
                     class="button button-small whitespace-nowrap"
@@ -54,11 +64,17 @@ const iconClass = "w-[18px] h-[18px]";
                     aria-expanded="false"
                     data-lang-trigger
                 >
-                    {/* Full native name on wide screens; the compact code below
+                    {
+                        /* Full native name on wide screens; the compact code below
                         1100px, where the full nav row (long in nl/fr) would
-                        otherwise squeeze the CTA onto two lines. */}
-                    <span class="max-[1100px]:hidden">{LANG_META[lang].native}</span>
-                    <span class="hidden max-[1100px]:inline">{LANG_META[lang].code}</span>
+                        otherwise squeeze the CTA onto two lines. */
+                    }
+                    <span class="max-[1100px]:hidden"
+                        >{LANG_META[lang].native}</span
+                    >
+                    <span class="hidden max-[1100px]:inline"
+                        >{LANG_META[lang].code}</span
+                    >
                     <svg
                         class="h-3.5 w-3.5 transition-transform"
                         data-lang-chevron
@@ -74,8 +90,10 @@ const iconClass = "w-[18px] h-[18px]";
                     </svg>
                 </button>
 
-                {/* Desktop: popover anchored to the pill. Mobile (≤720px): a
-                    fixed, centered sheet just below the 64px header bar. */}
+                {
+                    /* Desktop: popover anchored to the pill. Mobile (≤720px): a
+                    fixed, centered sheet just below the 64px header bar. */
+                }
                 <div
                     class="hidden absolute right-0 top-[calc(100%+8px)] z-50 w-64 rounded-xl border border-line bg-surface p-2 shadow-(--shadow) max-[720px]:fixed max-[720px]:inset-x-4 max-[720px]:top-18 max-[720px]:w-auto"
                     data-lang-panel
@@ -103,33 +121,53 @@ const iconClass = "w-[18px] h-[18px]";
                         />
                     </div>
 
-                    <div class="max-h-72 overflow-y-auto" role="listbox" aria-label={t.nav.language.label}>
-                        {LANGS.map((l) => {
-                            const meta = LANG_META[l];
-                            return (
-                                <a
-                                    href={localeRoot(l) + subpath}
-                                    hreflang={l}
-                                    role="option"
-                                    aria-selected={l === lang}
-                                    aria-current={l === lang ? "true" : undefined}
-                                    class="flex items-center justify-between gap-2 rounded-lg px-3 py-2 no-underline transition-colors hover:bg-surface-soft"
-                                    data-lang-link
-                                    data-base={localeRoot(l) + subpath}
-                                    data-lang={l}
-                                    data-filter={`${meta.native} ${meta.english} ${meta.code}`.toLowerCase()}
-                                >
-                                    <span class="flex flex-col">
-                                        <span class="text-[0.95rem] font-semibold text-ink">{meta.native}</span>
-                                        {meta.english !== meta.native && (
-                                            <span class="text-[0.8rem] text-ink-muted">{meta.english}</span>
+                    <div
+                        class="max-h-72 overflow-y-auto"
+                        role="listbox"
+                        aria-label={t.nav.language.label}
+                    >
+                        {
+                            LANGS.map((l) => {
+                                const meta = LANG_META[l];
+                                return (
+                                    <a
+                                        href={localeRoot(l) + subpath}
+                                        hreflang={l}
+                                        role="option"
+                                        aria-selected={l === lang}
+                                        aria-current={
+                                            l === lang ? "true" : undefined
+                                        }
+                                        class="flex items-center justify-between gap-2 rounded-lg px-3 py-2 no-underline transition-colors hover:bg-surface-soft"
+                                        data-lang-link
+                                        data-base={localeRoot(l) + subpath}
+                                        data-lang={l}
+                                        data-filter={`${meta.native} ${meta.english} ${meta.code}`.toLowerCase()}
+                                    >
+                                        <span class="flex flex-col">
+                                            <span class="text-[0.95rem] font-semibold text-ink">
+                                                {meta.native}
+                                            </span>
+                                            {meta.english !== meta.native && (
+                                                <span class="text-[0.8rem] text-ink-muted">
+                                                    {meta.english}
+                                                </span>
+                                            )}
+                                        </span>
+                                        {l === lang && (
+                                            <span class="text-sm font-bold text-accent">
+                                                ✓
+                                            </span>
                                         )}
-                                    </span>
-                                    {l === lang && <span class="text-sm font-bold text-accent">✓</span>}
-                                </a>
-                            );
-                        })}
-                        <p class="px-3 py-2 text-[0.9rem] text-ink-muted" data-lang-empty hidden>
+                                    </a>
+                                );
+                            })
+                        }
+                        <p
+                            class="px-3 py-2 text-[0.9rem] text-ink-muted"
+                            data-lang-empty
+                            hidden
+                        >
                             {t.nav.language.noResults}
                         </p>
                     </div>
@@ -294,7 +332,8 @@ const iconClass = "w-[18px] h-[18px]";
                     to: l.dataset.lang,
                 });
                 try {
-                    if (l.dataset.lang) localStorage.setItem("lang", l.dataset.lang);
+                    if (l.dataset.lang)
+                        localStorage.setItem("lang", l.dataset.lang);
                 } catch {
                     /* ignore */
                 }
@@ -303,12 +342,19 @@ const iconClass = "w-[18px] h-[18px]";
     }
 
     // --- Language dropdown: open/close, search filter, outside-click/Esc ------
-    const dropdown = document.querySelector<HTMLElement>("[data-lang-dropdown]");
+    const dropdown = document.querySelector<HTMLElement>(
+        "[data-lang-dropdown]",
+    );
     if (dropdown) {
-        const trigger = dropdown.querySelector<HTMLButtonElement>("[data-lang-trigger]")!;
+        const trigger = dropdown.querySelector<HTMLButtonElement>(
+            "[data-lang-trigger]",
+        )!;
         const panel = dropdown.querySelector<HTMLElement>("[data-lang-panel]")!;
-        const search = dropdown.querySelector<HTMLInputElement>("[data-lang-search]")!;
-        const chevron = dropdown.querySelector<SVGElement>("[data-lang-chevron]");
+        const search =
+            dropdown.querySelector<HTMLInputElement>("[data-lang-search]")!;
+        const chevron = dropdown.querySelector<SVGElement>(
+            "[data-lang-chevron]",
+        );
         const rows = Array.from(
             dropdown.querySelectorAll<HTMLAnchorElement>("[data-lang-link]"),
         );
@@ -340,7 +386,8 @@ const iconClass = "w-[18px] h-[18px]";
         trigger.addEventListener("click", () => setOpen(!isOpen()));
         search.addEventListener("input", applyFilter);
         document.addEventListener("click", (e) => {
-            if (isOpen() && !dropdown.contains(e.target as Node)) setOpen(false);
+            if (isOpen() && !dropdown.contains(e.target as Node))
+                setOpen(false);
         });
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape" && isOpen()) {
@@ -414,12 +461,19 @@ const iconClass = "w-[18px] h-[18px]";
             el.addEventListener("click", (e) => {
                 e.preventDefault();
                 closeMenu();
-                window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+                window.scrollTo({
+                    top: 0,
+                    behavior: reduceMotion ? "auto" : "smooth",
+                });
                 // Drop the section hash so the URL reflects the top of the page
                 // (just / or /nl/) — otherwise switching language would jump back
                 // to the last-visited section.
                 if (location.hash) {
-                    history.replaceState(null, "", location.pathname + location.search);
+                    history.replaceState(
+                        null,
+                        "",
+                        location.pathname + location.search,
+                    );
                     syncLangHref();
                 }
             }),

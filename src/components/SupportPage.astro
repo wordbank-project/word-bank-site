@@ -95,8 +95,10 @@ const cardClass =
 
             <h2>{s.donateHeading}</h2>
             <p class="section-sub">{s.donateSub}</p>
-            {/* mb-20 (80px) between groups — clearly wider than the 48px
-                `.section-sub` gap inside a group, so the grouping reads. */}
+            {
+                /* mb-20 (80px) between groups — clearly wider than the 48px
+                `.section-sub` gap inside a group, so the grouping reads. */
+            }
             <div class="mb-20 grid grid-cols-2 gap-5.5 max-[720px]:grid-cols-1">
                 {
                     SUPPORT_PLATFORMS.map((p) => (

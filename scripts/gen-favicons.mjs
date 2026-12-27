@@ -8,14 +8,14 @@
 //                                changes, so Discord etc. fetch the new one
 //
 // `sharp` comes in through Astro/Netlify, so it isn't a declared dependency.
-import sharp from 'sharp';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import sharp from "sharp";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
-const ACCENT = '#208AEF';
-const INK = '#11181c';
-const root = fileURLToPath(new URL('..', import.meta.url));
-const svg = readFileSync(root + 'public/favicon.svg');
+const ACCENT = "#208AEF";
+const INK = "#11181c";
+const root = fileURLToPath(new URL("..", import.meta.url));
+const svg = readFileSync(root + "public/favicon.svg");
 
 // The white open book, in 220-space (same paths as favicon.svg) — reused by the
 // OG card so the mark stays identical across assets.
@@ -32,13 +32,13 @@ const BOOK = `
 await sharp(svg, { density: 512 })
     .resize(512, 512)
     .png()
-    .toFile(root + 'public/favicon.png');
+    .toFile(root + "public/favicon.png");
 
 await sharp(svg, { density: 512 })
     .resize(180, 180)
     .flatten({ background: ACCENT })
     .png()
-    .toFile(root + 'public/apple-touch-icon.png');
+    .toFile(root + "public/apple-touch-icon.png");
 
 // Social share card (1200x630): rounded accent mark on the left + two-tone
 // "Word Bank" wordmark and a short tagline, on white. Centred as a unit.
@@ -56,8 +56,10 @@ const ogCard = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630
 
 await sharp(Buffer.from(ogCard))
     .resize(1200, 630)
-    .flatten({ background: '#ffffff' })
+    .flatten({ background: "#ffffff" })
     .png()
-    .toFile(root + 'public/og-image.png');
+    .toFile(root + "public/og-image.png");
 
-console.log('Generated public/favicon.png, apple-touch-icon.png, og-image.png from the brand mark');
+console.log(
+    "Generated public/favicon.png, apple-touch-icon.png, og-image.png from the brand mark",
+);

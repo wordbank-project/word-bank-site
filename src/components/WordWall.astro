@@ -73,17 +73,18 @@ function posClass(pos: string): string {
                 <span class="truncate text-[1rem] font-bold text-ink"
                     >{t.wordWall.title}</span
                 >
-                {/* "Showing the N most-saved of TOTAL words": the list is capped,
+                {
+                    /* "Showing the N most-saved of TOTAL words": the list is capped,
                     so this says it's a subset. Hidden until the live rows and
                     their totalCount arrive, so the curated fallback never shows
-                    a number. */}
+                    a number. */
+                }
                 <span
                     data-ww-count
                     data-template-subset={t.wordWall.countSubset}
                     data-template-all={t.wordWall.countAll}
                     hidden
-                    class="text-[0.8rem] text-ink-muted"
-                ></span>
+                    class="text-[0.8rem] text-ink-muted"></span>
             </span>
             <button
                 data-ww-close
@@ -241,7 +242,9 @@ function posClass(pos: string): string {
         // Under the title: how many of the total saved words the list shows.
         // Filled in only once both the live rows and the total are known.
         const countLine = modal.querySelector<HTMLElement>("[data-ww-count]");
-        const numberFormat = new Intl.NumberFormat(document.documentElement.lang);
+        const numberFormat = new Intl.NumberFormat(
+            document.documentElement.lang,
+        );
         let liveShown: number | null = null;
         let totalCount: number | null = null;
         const renderCount = () => {
@@ -268,7 +271,9 @@ function posClass(pos: string): string {
             fetch(`${base}/words?order=top&limit=120&includeTotal=true`)
                 .then((r) => (r.ok ? r.json() : null))
                 .then((data) => {
-                    const words = Array.isArray(data?.words) ? data.words : null;
+                    const words = Array.isArray(data?.words)
+                        ? data.words
+                        : null;
                     if (!words || !renderRows(words as FeedWord[])) {
                         return;
                     }

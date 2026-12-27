@@ -67,11 +67,15 @@ const t = getCopy(lang);
                 {t.download.buttonNote}
             </p>
 
-            {/* The no-install alternative sits right under the APK button (as
+            {
+                /* The no-install alternative sits right under the APK button (as
                 a visibly secondary outlined button) so visitors see both
-                choices at once instead of finding it at the bottom of the card. */}
+                choices at once instead of finding it at the bottom of the card. */
+            }
             <div class="mb-6">
-                <div class="mb-3 flex items-center gap-3 text-[0.8rem] text-ink-muted">
+                <div
+                    class="mb-3 flex items-center gap-3 text-[0.8rem] text-ink-muted"
+                >
                     <span aria-hidden="true" class="h-px flex-1 bg-line"></span>
                     {t.download.webPrompt}
                     <span aria-hidden="true" class="h-px flex-1 bg-line"></span>
@@ -96,7 +100,9 @@ const t = getCopy(lang);
                         aria-hidden="true"
                     >
                         <circle cx="12" cy="12" r="9"></circle>
-                        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+                        <path
+                            d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"
+                        ></path>
                     </svg>
                     {t.download.webCta}
                     <svg
