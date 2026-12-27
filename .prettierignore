@@ -1,0 +1,6 @@
+dist/
+.astro/
+.netlify/
+public/
+package-lock.json
+*.md
