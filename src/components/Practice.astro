@@ -48,20 +48,13 @@ function posClass(pos: string): string {
 
     <div class="grid grid-cols-2 gap-8 max-[860px]:grid-cols-1" data-stagger>
         {/* ---- Analyze a sentence ---- */}
-        <article
-            class="relative rounded-[14px] border border-line bg-card p-6.5"
-            data-practice-card="analyze"
-        >
+        <article class="relative rounded-[14px] border border-line bg-card p-6.5" data-practice-card="analyze">
             <h3 class="mb-2 text-[1.05rem]">{t.practice.analyze.heading}</h3>
             <p class="mb-5 text-[0.93rem] text-ink-muted">
                 {t.practice.analyze.intro}
             </p>
 
-            <div
-                class="mb-4 flex flex-col gap-2"
-                role="group"
-                aria-label={t.practice.analyze.chipsAria}
-            >
+            <div class="mb-4 flex flex-col gap-2" role="group" aria-label={t.practice.analyze.chipsAria}>
                 {
                     /* The filled background and trailing ✓/› make these read as
                     buttons, also on touch, where there's no hover state. Same look
@@ -97,28 +90,17 @@ function posClass(pos: string): string {
                 }
             </div>
 
-            <div
-                data-analyze-loading
-                hidden
-                class="text-[0.85rem] italic text-ink-muted"
-            >
+            <div data-analyze-loading hidden class="text-[0.85rem] italic text-ink-muted">
                 {t.practice.analyze.loading}
             </div>
 
             <div data-analyze-result class="border-t border-line pt-4">
-                <span
-                    class="mb-1 block text-[0.7rem] font-bold uppercase tracking-[0.06em] text-ink-muted"
-                >
+                <span class="mb-1 block text-[0.7rem] font-bold uppercase tracking-[0.06em] text-ink-muted">
                     {t.practice.analyze.meaningLabel}
                 </span>
                 {
                     ANALYZE_EXAMPLES.map((_, i) => (
-                        <p
-                            data-analyze-meaning
-                            data-index={i}
-                            hidden={i !== 0}
-                            class="m-0 text-[0.9rem] text-ink-soft"
-                        >
+                        <p data-analyze-meaning data-index={i} hidden={i !== 0} class="m-0 text-[0.9rem] text-ink-soft">
                             {t.practice.analyze.meanings[i]}
                         </p>
                     ))
@@ -127,10 +109,7 @@ function posClass(pos: string): string {
         </article>
 
         {/* ---- Memory ---- */}
-        <article
-            class="relative rounded-[14px] border border-line bg-card p-6.5"
-            data-practice-card="memory"
-        >
+        <article class="relative rounded-[14px] border border-line bg-card p-6.5" data-practice-card="memory">
             <h3 class="mb-2 text-[1.05rem]">{t.practice.memory.heading}</h3>
             <p class="mb-5 text-[0.93rem] text-ink-muted">
                 {t.practice.memory.intro}
@@ -154,15 +133,9 @@ function posClass(pos: string): string {
                                     data-index={i}
                                     hidden={i !== 0}
                                 >
-                                    <span class="font-display text-[1.6rem] font-bold">
-                                        {card.word}
-                                    </span>
-                                    <span class="font-mono text-[0.9rem] text-ink-muted">
-                                        {card.ipa}
-                                    </span>
-                                    <span class="mt-4 text-[0.8rem] text-ink-muted">
-                                        {t.practice.memory.flipHint}
-                                    </span>
+                                    <span class="font-display text-[1.6rem] font-bold">{card.word}</span>
+                                    <span class="font-mono text-[0.9rem] text-ink-muted">{card.ipa}</span>
+                                    <span class="mt-4 text-[0.8rem] text-ink-muted">{t.practice.memory.flipHint}</span>
                                 </div>
                                 <div
                                     class="flip-card-face flip-card-face-back flex flex-col items-center justify-center overflow-y-auto rounded-[14px] border border-accent bg-surface p-6.5 text-center"
@@ -178,9 +151,7 @@ function posClass(pos: string): string {
                                     >
                                         {card.pos}
                                     </span>
-                                    <p class="mb-2 text-[0.95rem] text-ink">
-                                        {t.practice.memory.cards[i].definition}
-                                    </p>
+                                    <p class="mb-2 text-[0.95rem] text-ink">{t.practice.memory.cards[i].definition}</p>
                                     <p class="m-0 text-[0.9rem] italic text-ink-soft">
                                         “{t.practice.memory.cards[i].example}”
                                     </p>
@@ -191,13 +162,10 @@ function posClass(pos: string): string {
                 </div>
             </div>
 
-            <p
-                class="mt-3 text-center text-[0.8rem] text-ink-muted"
-                data-memory-progress
-            >
-                {t.practice.memory.progressPre}<span data-memory-index>1</span>{
-                    t.practice.memory.progressOf
-                }<span>{MEMORY_DEMO.length}</span>
+            <p class="mt-3 text-center text-[0.8rem] text-ink-muted" data-memory-progress>
+                {t.practice.memory.progressPre}<span data-memory-index>1</span>{t.practice.memory.progressOf}<span
+                    >{MEMORY_DEMO.length}</span
+                >
             </p>
 
             <div class="mt-4 hidden justify-center gap-3" data-memory-rate>
@@ -209,27 +177,19 @@ function posClass(pos: string): string {
                 >
                     {t.practice.memory.stillLearning}
                 </button>
-                <button
-                    type="button"
-                    class="button button-small"
-                    data-memory-rate-btn
-                    data-rating="knew"
-                >
+                <button type="button" class="button button-small" data-memory-rate-btn data-rating="knew">
                     {t.practice.memory.knewIt}
                 </button>
             </div>
 
-            <div
-                class="hidden flex-col items-center gap-3 py-6 text-center"
-                data-memory-complete
-            >
+            <div class="hidden flex-col items-center gap-3 py-6 text-center" data-memory-complete>
                 <p class="m-0 text-[1.05rem] font-semibold">
                     {t.practice.memory.roundCompleteHeading}
                 </p>
                 <p class="m-0 text-ink-soft">
-                    {t.practice.memory.roundResultPre}<span
-                        data-memory-knew-count>0</span
-                    >/{MEMORY_DEMO.length}{t.practice.memory.roundResultPost}
+                    {t.practice.memory.roundResultPre}<span data-memory-knew-count>0</span>/{MEMORY_DEMO.length}{
+                        t.practice.memory.roundResultPost
+                    }
                 </p>
                 <button
                     type="button"
@@ -248,19 +208,11 @@ function posClass(pos: string): string {
     import { track } from "../lib/analytics";
 
     // ---- Analyze a sentence: pick a chip, see the AI's meaning ----------
-    const chips = Array.from(
-        document.querySelectorAll<HTMLButtonElement>("[data-analyze-chip]"),
-    );
-    const loading = document.querySelector<HTMLElement>(
-        "[data-analyze-loading]",
-    );
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-analyze-chip]"));
+    const loading = document.querySelector<HTMLElement>("[data-analyze-loading]");
     const result = document.querySelector<HTMLElement>("[data-analyze-result]");
-    const meanings = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-analyze-meaning]"),
-    );
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const meanings = Array.from(document.querySelectorAll<HTMLElement>("[data-analyze-meaning]"));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (chips.length > 0 && loading && result) {
         let activeIndex = 0;
@@ -286,7 +238,9 @@ function posClass(pos: string): string {
                     c.classList.toggle("text-ink-soft", !active);
                     c.setAttribute("aria-pressed", String(active));
                     const glyph = c.querySelector("[data-chip-glyph]");
-                    if (glyph) glyph.textContent = active ? "✓" : "›";
+                    if (glyph) {
+                        glyph.textContent = active ? "✓" : "›";
+                    }
                 });
                 result.hidden = true;
                 loading.hidden = false;
@@ -307,40 +261,18 @@ function posClass(pos: string): string {
 
     // ---- Memory: tap to flip, rate, advance through the deck ------------
     const card = document.querySelector<HTMLElement>("[data-memory-card]");
-    const fronts = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-memory-front]"),
-    );
-    const backs = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-memory-back]"),
-    );
+    const fronts = Array.from(document.querySelectorAll<HTMLElement>("[data-memory-front]"));
+    const backs = Array.from(document.querySelectorAll<HTMLElement>("[data-memory-back]"));
     const indexOut = document.querySelector<HTMLElement>("[data-memory-index]");
-    const progress = document.querySelector<HTMLElement>(
-        "[data-memory-progress]",
-    );
+    const progress = document.querySelector<HTMLElement>("[data-memory-progress]");
     const rateRow = document.querySelector<HTMLElement>("[data-memory-rate]");
-    const rateBtns = Array.from(
-        document.querySelectorAll<HTMLButtonElement>("[data-memory-rate-btn]"),
-    );
-    const complete = document.querySelector<HTMLElement>(
-        "[data-memory-complete]",
-    );
-    const knewCountOut = document.querySelector<HTMLElement>(
-        "[data-memory-knew-count]",
-    );
-    const restartBtn = document.querySelector<HTMLButtonElement>(
-        "[data-memory-restart]",
-    );
+    const rateBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-memory-rate-btn]"));
+    const complete = document.querySelector<HTMLElement>("[data-memory-complete]");
+    const knewCountOut = document.querySelector<HTMLElement>("[data-memory-knew-count]");
+    const restartBtn = document.querySelector<HTMLButtonElement>("[data-memory-restart]");
     const total = fronts.length;
 
-    if (
-        card &&
-        total > 0 &&
-        indexOut &&
-        progress &&
-        rateRow &&
-        complete &&
-        knewCountOut
-    ) {
+    if (card && total > 0 && indexOut && progress && rateRow && complete && knewCountOut) {
         let index = 0;
         let flipped = false;
         let knewCount = 0;
@@ -456,29 +388,22 @@ function posClass(pos: string): string {
     }
 
     const highlightTimers = new Map<HTMLElement, number>();
-    document
-        .querySelectorAll<HTMLAnchorElement>("[data-glow-target]")
-        .forEach((link) =>
-            link.addEventListener("click", async () => {
-                const target = document.querySelector<HTMLElement>(
-                    `[data-practice-card="${link.dataset.glowTarget}"]`,
-                );
-                if (!target) {
-                    return;
-                }
-                await waitForScrollEnd();
-                // Restart the highlight if it's still running from a previous tap.
-                target.classList.remove("is-highlighted");
-                void target.offsetWidth;
-                target.classList.add("is-highlighted");
-                window.clearTimeout(highlightTimers.get(target));
-                highlightTimers.set(
-                    target,
-                    window.setTimeout(
-                        () => target.classList.remove("is-highlighted"),
-                        HIGHLIGHT_MS,
-                    ),
-                );
-            }),
-        );
+    document.querySelectorAll<HTMLAnchorElement>("[data-glow-target]").forEach((link) =>
+        link.addEventListener("click", async () => {
+            const target = document.querySelector<HTMLElement>(`[data-practice-card="${link.dataset.glowTarget}"]`);
+            if (!target) {
+                return;
+            }
+            await waitForScrollEnd();
+            // Restart the highlight if it's still running from a previous tap.
+            target.classList.remove("is-highlighted");
+            void target.offsetWidth;
+            target.classList.add("is-highlighted");
+            window.clearTimeout(highlightTimers.get(target));
+            highlightTimers.set(
+                target,
+                window.setTimeout(() => target.classList.remove("is-highlighted"), HIGHLIGHT_MS),
+            );
+        }),
+    );
 </script>

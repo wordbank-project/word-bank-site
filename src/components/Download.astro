@@ -1,13 +1,7 @@
 ---
 import Section from "./Section.astro";
 import { getCopy, type Lang } from "../i18n";
-import {
-    ANDROID_RELEASE_URL,
-    APP_STORE_URL,
-    FDROID_URL,
-    ISSUES_URL,
-    WEB_APP_URL,
-} from "../content";
+import { ANDROID_RELEASE_URL, APP_STORE_URL, FDROID_URL, ISSUES_URL, WEB_APP_URL } from "../content";
 
 interface Props {
     lang: Lang;
@@ -37,13 +31,7 @@ const t = getCopy(lang);
                 instead of inheriting the card background. */
             }
             <div class="rounded-[10px] bg-white p-3">
-                <img
-                    src="/qr-android.svg"
-                    alt={t.download.qrAlt}
-                    width="148"
-                    height="148"
-                    class="block size-37"
-                />
+                <img src="/qr-android.svg" alt={t.download.qrAlt} width="148" height="148" class="block size-37" />
             </div>
             <span class="text-[0.8rem] text-ink-muted">
                 {t.download.scanHint}
@@ -73,9 +61,7 @@ const t = getCopy(lang);
                 choices at once instead of finding it at the bottom of the card. */
             }
             <div class="mb-6">
-                <div
-                    class="mb-3 flex items-center gap-3 text-[0.8rem] text-ink-muted"
-                >
+                <div class="mb-3 flex items-center gap-3 text-[0.8rem] text-ink-muted">
                     <span aria-hidden="true" class="h-px flex-1 bg-line"></span>
                     {t.download.webPrompt}
                     <span aria-hidden="true" class="h-px flex-1 bg-line"></span>
@@ -100,9 +86,7 @@ const t = getCopy(lang);
                         aria-hidden="true"
                     >
                         <circle cx="12" cy="12" r="9"></circle>
-                        <path
-                            d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"
-                        ></path>
+                        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
                     </svg>
                     {t.download.webCta}
                     <svg
@@ -140,23 +124,19 @@ const t = getCopy(lang);
                             target="_blank"
                             rel="noopener noreferrer"
                             data-ph-event="app_store_click"
-                            data-ph-location="download_section"
-                            >{t.download.iosLink}</a
+                            data-ph-location="download_section">{t.download.iosLink}</a
                         >{t.download.fdroidPre}<a
                             href={FDROID_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             data-ph-event="fdroid_click"
-                            data-ph-location="download_section"
-                            >{t.download.fdroidLink}</a
+                            data-ph-location="download_section">{t.download.fdroidLink}</a
                         >{t.download.fdroidPost}
                     </span>
                 </li>
             </ul>
 
-            <p
-                class="mt-4 mb-0 rounded-[10px] bg-accent-soft px-3.5 py-2.5 text-[0.88rem] text-ink"
-            >
+            <p class="mt-4 mb-0 rounded-[10px] bg-accent-soft px-3.5 py-2.5 text-[0.88rem] text-ink">
                 <strong class="mb-2 block">{t.download.nativeOnlyLabel}</strong>
                 <span class="block">{t.download.nativeOnly}</span>
                 <span class="block">{t.download.nativeOnlySoon}</span>
@@ -166,8 +146,7 @@ const t = getCopy(lang);
                     target="_blank"
                     rel="noopener noreferrer"
                     data-ph-event="issues_click"
-                    data-ph-location="download_section"
-                    >{t.download.nativeOnlyIssues}</a
+                    data-ph-location="download_section">{t.download.nativeOnlyIssues}</a
                 >
             </p>
         </div>

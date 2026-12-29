@@ -37,19 +37,11 @@ const badges = t.hero.badges.split("·").map((b) => b.trim());
                 data-ph-location="hero_star"
                 class="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-accent-soft px-3.5 py-1.5 text-[0.85rem] font-semibold text-accent no-underline transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-                <svg
-                    class="h-4 w-4 shrink-0"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                >
-                    <path
-                        d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
                     ></path>
                 </svg>
-                {
-                    /* Phones get the short text, so the pill stays on one line. */
-                }
+                {/* Phones get the short text, so the pill stays on one line. */}
                 <span class="max-[560px]:hidden">{t.hero.starPill}</span>
                 <span class="min-[560px]:hidden">{t.hero.starPillShort}</span>
                 <span
@@ -60,9 +52,7 @@ const badges = t.hero.badges.split("·").map((b) => b.trim());
             </a>
             <h1 class="text-[clamp(2rem,5vw,3.1rem)]">
                 {t.hero.headlinePre}<span class="text-gradient-accent"
-                    ><a href="#dictionary">{t.hero.headlineLink}</a>{
-                        t.hero.headlinePost
-                    }</span
+                    ><a href="#dictionary">{t.hero.headlineLink}</a>{t.hero.headlinePost}</span
                 >
             </h1>
             <p class="max-w-130 text-[1.1rem] text-ink-soft">
@@ -100,9 +90,7 @@ const badges = t.hero.badges.split("·").map((b) => b.trim());
                     {t.hero.downloadAndroid}
                     <small>{t.hero.androidBeta}</small>
                 </a>
-                <span class="button button-ghost" aria-disabled="true"
-                    >{t.hero.iosSoon}</span
-                >
+                <span class="button button-ghost" aria-disabled="true">{t.hero.iosSoon}</span>
                 <a
                     class="button"
                     href={WEB_APP_URL}

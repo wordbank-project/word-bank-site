@@ -60,6 +60,4 @@ await sharp(Buffer.from(ogCard))
     .png()
     .toFile(root + "public/og-image.png");
 
-console.log(
-    "Generated public/favicon.png, apple-touch-icon.png, og-image.png from the brand mark",
-);
+console.log("Generated public/favicon.png, apple-touch-icon.png, og-image.png from the brand mark");

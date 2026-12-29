@@ -64,8 +64,7 @@ export const fr: Copy = {
         fdroidPost: " est prévue.",
         nativeOnlyLabel: "Uniquement dans l’application mobile",
         nativeOnly: "Des rappels quotidiens pour réviser vos mots Mémoire.",
-        nativeOnlySoon:
-            "D’autres fonctionnalités réservées à l’application installée arrivent.",
+        nativeOnlySoon: "D’autres fonctionnalités réservées à l’application installée arrivent.",
         nativeOnlyIssues: "Voir les tickets",
         webPrompt: "Vous préférez ne rien installer ?",
         webCta: "Ouvrir l'app web",
@@ -89,8 +88,7 @@ export const fr: Copy = {
             {
                 icon: "pencil",
                 title: "Retenez les mots durablement",
-                description:
-                    "Enregistrez chaque mot avec la phrase où vous l’avez trouvé et vos propres notes.",
+                description: "Enregistrez chaque mot avec la phrase où vous l’avez trouvé et vos propres notes.",
             },
         ],
     },
@@ -177,26 +175,20 @@ export const fr: Copy = {
             flipHint: "Touchez pour révéler",
             cards: [
                 {
-                    definition:
-                        "Qui émet de la lumière ; brillant ou lumineux.",
+                    definition: "Qui émet de la lumière ; brillant ou lumineux.",
                     example: "Le lac devenait lumineux sous la pleine lune.",
                 },
                 {
-                    definition:
-                        "Marcher sans destination précise, souvent juste pour le plaisir.",
-                    example:
-                        "Nous avons passé l’après-midi à flâner dans la vieille ville.",
+                    definition: "Marcher sans destination précise, souvent juste pour le plaisir.",
+                    example: "Nous avons passé l’après-midi à flâner dans la vieille ville.",
                 },
                 {
-                    definition:
-                        "Le point où quelque chose commence ou change ; un seuil ou une entrée.",
+                    definition: "Le point où quelque chose commence ou change ; un seuil ou une entrée.",
                     example: "Elle s’arrêta sur le seuil, hésitant à frapper.",
                 },
                 {
-                    definition:
-                        "D’une manière rapide, énergique et déterminée.",
-                    example:
-                        "Il marchait d’un pas vif pour attraper le dernier train.",
+                    definition: "D’une manière rapide, énergique et déterminée.",
+                    example: "Il marchait d’un pas vif pour attraper le dernier train.",
                 },
             ],
             stillLearning: "Encore en apprentissage",
@@ -229,8 +221,7 @@ export const fr: Copy = {
                 answer: "Entièrement sur votre appareil. Pas de compte ni de serveur qui détient votre liste de lecture — l’application fonctionne hors ligne et vos mots restent à vous.",
             },
             {
-                question:
-                    "Puis-je parcourir tous les mots que j’ai enregistrés ?",
+                question: "Puis-je parcourir tous les mots que j’ai enregistrés ?",
                 answer: "Oui. La liste de mots rassemble chaque mot de chaque livre au même endroit. Cherchez, filtrez par nature de mot et triez de A à Z, par livre ou par ajout récent — touchez un mot pour revenir au livre d’où il vient.",
             },
             {
@@ -258,11 +249,9 @@ export const fr: Copy = {
         heading: "Soutenir Word Bank",
         intro: "Word Bank est gratuit, open source et sans publicité — et cela ne changera pas. Il n’y a pas d’entreprise derrière, juste un développeur et quelques serveurs. Chaque don va à l’infrastructure : le serveur qui fait tourner les API de dictionnaire et de flux de mots, et le domaine associé — actuellement environ 6 $ par mois et 10 $ par an. Les fonctionnalités d’IA tournent pour l’instant sur des offres gratuites ; c’est la partie la plus susceptible d’augmenter.",
         donateHeading: "Faire un don",
-        donateSub:
-            "Choisissez la plateforme que vous préférez — chaque geste compte.",
+        donateSub: "Choisissez la plateforme que vous préférez — chaque geste compte.",
         platforms: {
-            liberapay:
-                "Des dons récurrents sur une plateforme open source — sans frais.",
+            liberapay: "Des dons récurrents sur une plateforme open source — sans frais.",
             kofi: "Un petit pourboire ponctuel — sans compte.",
         },
         otherHeading: "D’autres façons d’aider",
@@ -270,8 +259,7 @@ export const fr: Copy = {
         other: {
             star: {
                 title: "Mettez une étoile au projet sur GitHub",
-                description:
-                    "Une étoile rend Word Bank plus visible et nous montre qu’il compte pour vous.",
+                description: "Une étoile rend Word Bank plus visible et nous montre qu’il compte pour vous.",
             },
             issues: {
                 title: "Signalez des bugs & partagez vos idées",
@@ -280,8 +268,7 @@ export const fr: Copy = {
             },
             share: {
                 title: "Parlez-en à un autre lecteur",
-                description:
-                    "Word Bank grandit par le bouche-à-oreille — partagez-le avec quelqu’un qui aime lire.",
+                description: "Word Bank grandit par le bouche-à-oreille — partagez-le avec quelqu’un qui aime lire.",
             },
         },
         shareLinks: {
@@ -334,8 +321,7 @@ export const fr: Copy = {
                     to: "Datamuse pour l’anglais, notre serveur de dictionnaire pour les autres langues",
                 },
                 {
-                    feature:
-                        "Traduire un mot (seulement quand vous le touchez)",
+                    feature: "Traduire un mot (seulement quand vous le touchez)",
                     sent: "Le mot et les deux codes de langue",
                     to: "Google Traduction",
                 },
@@ -429,8 +415,7 @@ export const fr: Copy = {
             },
         ],
         contactHeading: "Contact",
-        contactPre:
-            "Pour toute question ou demande concernant vos données, écrivez à ",
+        contactPre: "Pour toute question ou demande concernant vos données, écrivez à ",
         contactMid: ". Pour le reste, vous pouvez aussi ouvrir une issue sur ",
         contactIssuesLink: "GitHub",
         contactPost: " (les issues sont publiques).",
@@ -460,8 +445,7 @@ export const fr: Copy = {
             addPlaceholder: "Ajoutez un mot...",
             addButton: "Ajouter",
             pos: "nom",
-            definition:
-                "Accepter deux croyances contradictoires comme vraies à la fois.",
+            definition: "Accepter deux croyances contradictoires comme vraies à la fois.",
             sentenceLabel: "Phrase",
             sentence: "« Savoir et ne pas savoir… c’est le doublethink. »",
             noteLabel: "Notes",

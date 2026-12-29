@@ -18,6 +18,8 @@ npm run dev            # dev server (hot reload)
 npm run build          # static build → dist/
 npm run preview        # serve the built dist/
 npm run check          # astro check (type-checks .astro + TS)
+npm run lint           # ESLint
+npm run format         # format the code with Prettier
 npm run gen:favicons   # regenerate favicons/og-image from public/favicon.svg
 ```
 

@@ -33,30 +33,17 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
                 <section class="phone-view" data-view="search">
                     <div class="phone-header">{t.phone.tabs.search}</div>
                     <div class="phone-field mx-2.5" data-field="query">
-                        <span data-type="query" data-text={PHONE_DEMO.query}
-                        ></span>
-                        <span class="phone-field-ph"
-                            >{demo.searchPlaceholder}</span
-                        >
+                        <span data-type="query" data-text={PHONE_DEMO.query}></span>
+                        <span class="phone-field-ph">{demo.searchPlaceholder}</span>
                     </div>
                     <div class="phone-list">
                         {
                             PHONE_DEMO.results.map((r, i) => (
-                                <div
-                                    class="phone-row phone-anim"
-                                    data-result={i === 0 ? "target" : ""}
-                                >
-                                    <span
-                                        class="phone-cover"
-                                        style={`background-color:${r.coverColor}`}
-                                    />
+                                <div class="phone-row phone-anim" data-result={i === 0 ? "target" : ""}>
+                                    <span class="phone-cover" style={`background-color:${r.coverColor}`} />
                                     <span class="phone-row-info">
-                                        <span class="phone-row-title">
-                                            {r.title}
-                                        </span>
-                                        <span class="phone-row-author">
-                                            {r.author}
-                                        </span>
+                                        <span class="phone-row-title">{r.title}</span>
+                                        <span class="phone-row-author">{r.author}</span>
                                     </span>
                                 </div>
                             ))
@@ -67,67 +54,37 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
                 {/* ---- View 2: Book (1984) ---- */}
                 <section class="phone-view" data-view="book">
                     <div class="phone-row phone-book-head">
-                        <span
-                            class="phone-cover"
-                            style={`background-color:${book.coverColor}`}
-                        ></span>
+                        <span class="phone-cover" style={`background-color:${book.coverColor}`}></span>
                         <span class="phone-row-info">
                             <span class="phone-row-title">{book.title}</span>
                             <span class="phone-row-author">{book.author}</span>
-                            <span class="phone-status phone-status-reading"
-                                >{t.statusLabels.reading}</span
-                            >
+                            <span class="phone-status phone-status-reading">{t.statusLabels.reading}</span>
                         </span>
                         <span class="phone-badge">
-                            <span class="phone-badge-count"
-                                >{book.wordCount}</span
-                            >
-                            <span class="phone-badge-label"
-                                >{t.phone.wordPlural}</span
-                            >
+                            <span class="phone-badge-count">{book.wordCount}</span>
+                            <span class="phone-badge-label">{t.phone.wordPlural}</span>
                         </span>
                     </div>
                     <div class="phone-addrow">
                         <div class="phone-field" data-field="word">
-                            <span data-type="word" data-text={PHONE_DEMO.word}
-                            ></span>
-                            <span class="phone-field-ph"
-                                >{demo.addPlaceholder}</span
-                            >
+                            <span data-type="word" data-text={PHONE_DEMO.word}></span>
+                            <span class="phone-field-ph">{demo.addPlaceholder}</span>
                         </div>
-                        <button
-                            type="button"
-                            class="phone-add-btn"
-                            data-add-btn
-                            tabindex="-1">{demo.addButton}</button
-                        >
+                        <button type="button" class="phone-add-btn" data-add-btn tabindex="-1">{demo.addButton}</button>
                     </div>
                     <div class="phone-word-card phone-anim" data-word-card>
                         <span class="phone-word-head">
-                            <span class="phone-word-title"
-                                >{PHONE_DEMO.word}</span
-                            >
+                            <span class="phone-word-title">{PHONE_DEMO.word}</span>
                             <span class="phone-word-ipa">{PHONE_DEMO.ipa}</span>
                         </span>
-                        <span class="phone-word-pos text-pos-noun"
-                            >{demo.pos}</span
-                        >
+                        <span class="phone-word-pos text-pos-noun">{demo.pos}</span>
                         <span class="phone-word-def">{demo.definition}</span>
-                        <span class="phone-word-label"
-                            >{demo.sentenceLabel}</span
-                        >
-                        <span
-                            class="phone-field phone-field-inline"
-                            data-field="sentence"
-                        >
-                            <span data-type="sentence" data-text={demo.sentence}
-                            ></span>
+                        <span class="phone-word-label">{demo.sentenceLabel}</span>
+                        <span class="phone-field phone-field-inline" data-field="sentence">
+                            <span data-type="sentence" data-text={demo.sentence}></span>
                         </span>
                         <span class="phone-word-label">{demo.noteLabel}</span>
-                        <span
-                            class="phone-field phone-field-inline"
-                            data-field="note"
-                        >
+                        <span class="phone-field phone-field-inline" data-field="note">
                             <span data-type="note" data-text={demo.note}></span>
                         </span>
                     </div>
@@ -140,41 +97,32 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
                 <section class="phone-view" data-view="words">
                     <div class="phone-header">{t.phone.tabs.words}</div>
 
-                    {
-                        /* Decorative search bar — the app's Words List has one above the filters. */
-                    }
+                    {/* Decorative search bar — the app's Words List has one above the filters. */}
                     <div class="phone-field mx-2.5 mt-1 mb-2">
                         <span class="phone-field-ph">{t.phone.wordSearch}</span>
                     </div>
 
                     <div class="phone-filters" data-word-filters>
-                        <button
-                            type="button"
-                            data-word-filter="all"
-                            aria-pressed="true"
-                            class="phone-pill selected"
+                        <button type="button" data-word-filter="all" aria-pressed="true" class="phone-pill selected"
                             >{t.phone.filters.all}</button
                         >
                         <button
                             type="button"
                             data-word-filter="noun"
                             aria-pressed="false"
-                            class="phone-pill text-pos-noun"
-                            >{t.phone.wordPos.noun}</button
+                            class="phone-pill text-pos-noun">{t.phone.wordPos.noun}</button
                         >
                         <button
                             type="button"
                             data-word-filter="verb"
                             aria-pressed="false"
-                            class="phone-pill text-pos-verb"
-                            >{t.phone.wordPos.verb}</button
+                            class="phone-pill text-pos-verb">{t.phone.wordPos.verb}</button
                         >
                         <button
                             type="button"
                             data-word-filter="adjective"
                             aria-pressed="false"
-                            class="phone-pill text-pos-adjective"
-                            >{t.phone.wordPos.adjective}</button
+                            class="phone-pill text-pos-adjective">{t.phone.wordPos.adjective}</button
                         >
                     </div>
 
@@ -185,44 +133,27 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
                             data-word-row
                             data-word-pos={PHONE_DEMO.pos}
                         >
-                            <span class="phone-word-title"
-                                >{PHONE_DEMO.word}</span
-                            >
+                            <span class="phone-word-title">{PHONE_DEMO.word}</span>
                             <span class="phone-word-ipa">{PHONE_DEMO.ipa}</span>
-                            <span
-                                class={`phone-word-pos text-pos-${PHONE_DEMO.pos}`}
+                            <span class={`phone-word-pos text-pos-${PHONE_DEMO.pos}`}
                                 >{t.phone.wordPos[PHONE_DEMO.pos]}</span
                             >
                             <span class="phone-word-from">{book.title}</span>
                         </div>
                         {
                             PHONE_DEMO.existingWords.map((w) => (
-                                <div
-                                    class="phone-word-row"
-                                    data-word-row
-                                    data-word-pos={w.pos}
-                                >
-                                    <span class="phone-word-title">
-                                        {w.word}
-                                    </span>
+                                <div class="phone-word-row" data-word-row data-word-pos={w.pos}>
+                                    <span class="phone-word-title">{w.word}</span>
                                     <span class="phone-word-ipa">{w.ipa}</span>
-                                    <span
-                                        class={`phone-word-pos text-pos-${w.pos}`}
-                                    >
-                                        {t.phone.wordPos[w.pos]}
-                                    </span>
-                                    <span class="phone-word-from">
-                                        {book.title}
-                                    </span>
+                                    <span class={`phone-word-pos text-pos-${w.pos}`}>{t.phone.wordPos[w.pos]}</span>
+                                    <span class="phone-word-from">{book.title}</span>
                                 </div>
                             ))
                         }
                     </div>
                 </section>
 
-                {
-                    /* ---- View 4: Read List (the original static mockup; default) ---- */
-                }
+                {/* ---- View 4: Read List (the original static mockup; default) ---- */}
                 <section class="phone-view is-active" data-view="readlist">
                     <div class="phone-header">{t.phone.library}</div>
 
@@ -233,10 +164,7 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
                                     type="button"
                                     data-phone-filter={value}
                                     aria-pressed={value === "all"}
-                                    class:list={[
-                                        "phone-pill",
-                                        { selected: value === "all" },
-                                    ]}
+                                    class:list={["phone-pill", { selected: value === "all" }]}
                                 >
                                     {label}
                                 </button>
@@ -248,36 +176,20 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
                         {
                             MOCK_BOOKS.map((b, i) => (
                                 <div class="phone-row" data-status={b.status}>
-                                    <span
-                                        class="phone-cover"
-                                        style={`background-color:${b.coverColor}`}
-                                    />
+                                    <span class="phone-cover" style={`background-color:${b.coverColor}`} />
                                     <span class="phone-row-info">
-                                        <span class="phone-row-title">
-                                            {b.title}
-                                        </span>
-                                        <span class="phone-row-author">
-                                            {b.author}
-                                        </span>
-                                        <span
-                                            class={`phone-status phone-status-${b.status}`}
-                                        >
+                                        <span class="phone-row-title">{b.title}</span>
+                                        <span class="phone-row-author">{b.author}</span>
+                                        <span class={`phone-status phone-status-${b.status}`}>
                                             {t.statusLabels[b.status]}
                                         </span>
                                     </span>
                                     <span class="phone-badge">
-                                        <span
-                                            class="phone-badge-count"
-                                            data-demo-badge={
-                                                i === 0 ? "" : undefined
-                                            }
-                                        >
+                                        <span class="phone-badge-count" data-demo-badge={i === 0 ? "" : undefined}>
                                             {b.wordCount}
                                         </span>
                                         <span class="phone-badge-label">
-                                            {b.wordCount === 1
-                                                ? t.phone.wordSingular
-                                                : t.phone.wordPlural}
+                                            {b.wordCount === 1 ? t.phone.wordSingular : t.phone.wordPlural}
                                         </span>
                                     </span>
                                 </div>
@@ -295,20 +207,14 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
             <div class="phone-tabbar" data-tabbar>
                 <span data-tab="search">{t.phone.tabs.search}</span>
                 <span data-tab="words">{t.phone.tabs.words}</span>
-                <span class="active" data-tab="readlist"
-                    >{t.phone.tabs.library}</span
-                >
+                <span class="active" data-tab="readlist">{t.phone.tabs.library}</span>
                 {
                     /* Memory and More have no view in this demo, so they jump to
                        the Practice section, where Practice.astro outlines the
                        matching card: Memory → Memory, More → Analyze a sentence. */
                 }
-                <a href="#practice" data-tab="memory" data-glow-target="memory"
-                    >{t.phone.tabs.memory}</a
-                >
-                <a href="#practice" data-tab="more" data-glow-target="analyze"
-                    >{t.phone.tabs.more}</a
-                >
+                <a href="#practice" data-tab="memory" data-glow-target="memory">{t.phone.tabs.memory}</a>
+                <a href="#practice" data-tab="more" data-glow-target="analyze">{t.phone.tabs.more}</a>
             </div>
         </div>
     </div>
@@ -324,12 +230,8 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
     // shows fewer books.)
     const filters = document.querySelector<HTMLElement>("[data-phone-filters]");
     if (filters) {
-        const pills = Array.from(
-            filters.querySelectorAll<HTMLButtonElement>("[data-phone-filter]"),
-        );
-        const rows = Array.from(
-            document.querySelectorAll<HTMLElement>(".phone-row[data-status]"),
-        );
+        const pills = Array.from(filters.querySelectorAll<HTMLButtonElement>("[data-phone-filter]"));
+        const rows = Array.from(document.querySelectorAll<HTMLElement>(".phone-row[data-status]"));
         pills.forEach((pill) =>
             pill.addEventListener("click", () => {
                 const value = pill.dataset.phoneFilter;
@@ -338,12 +240,7 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
                     p.classList.toggle("selected", selected);
                     p.setAttribute("aria-pressed", String(selected));
                 });
-                rows.forEach((row) =>
-                    row.toggleAttribute(
-                        "hidden",
-                        value !== "all" && row.dataset.status !== value,
-                    ),
-                );
+                rows.forEach((row) => row.toggleAttribute("hidden", value !== "all" && row.dataset.status !== value));
             }),
         );
     }
@@ -360,9 +257,7 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
 
     const wrap = document.querySelector<HTMLElement>(".phone-wrap");
     const stage = wrap?.querySelector<HTMLElement>("[data-stage]");
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (wrap && stage) {
         const ORDER = ["search", "book", "words", "readlist"] as const;
@@ -373,12 +268,8 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
             words: "words",
             readlist: "readlist",
         };
-        const views = ORDER.map((name) =>
-            stage.querySelector<HTMLElement>(`[data-view="${name}"]`)!,
-        );
-        const tabs = Array.from(
-            document.querySelectorAll<HTMLElement>("[data-tabbar] [data-tab]"),
-        );
+        const views = ORDER.map((name) => stage.querySelector<HTMLElement>(`[data-view="${name}"]`)!);
+        const tabs = Array.from(document.querySelectorAll<HTMLElement>("[data-tabbar] [data-tab]"));
         const replay = wrap.querySelector<HTMLButtonElement>("[data-replay]")!;
         const badge = wrap.querySelector<HTMLElement>("[data-demo-badge]");
         const baseCount = badge?.textContent?.trim() ?? "12";
@@ -389,19 +280,13 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
                 v.classList.toggle("is-active", idx === target);
                 v.classList.toggle("is-left", idx < target);
             });
-            tabs.forEach((tab) =>
-                tab.classList.toggle(
-                    "active",
-                    tab.dataset.tab === TAB_FOR[name],
-                ),
-            );
+            tabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.tab === TAB_FOR[name]));
         }
 
         // --- Step queue ----------------------------------------------------
         type Step = { delay: number; run?: () => void };
         const steps: Step[] = [];
-        const add = (delay: number, run?: () => void) =>
-            steps.push({ delay, run });
+        const add = (delay: number, run?: () => void) => steps.push({ delay, run });
 
         // Types `data-text` into a [data-type] span, one char per step, with a
         // caret while typing (`.is-typing` on the surrounding .phone-field also
@@ -425,24 +310,17 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
             add(250, () => field.classList.remove("is-typing"));
         }
 
-        const q = <T extends HTMLElement>(sel: string) =>
-            wrap.querySelector<T>(sel)!;
+        const q = <T extends HTMLElement>(sel: string) => wrap.querySelector<T>(sel)!;
         const queryField = q('[data-field="query"]');
         const wordField = q('[data-field="word"]');
         const sentenceField = q('[data-field="sentence"]');
         const noteField = q('[data-field="note"]');
-        const results = Array.from(
-            wrap.querySelectorAll<HTMLElement>("[data-result]"),
-        );
+        const results = Array.from(wrap.querySelectorAll<HTMLElement>("[data-result]"));
         const addBtn = q("[data-add-btn]");
         const wordCard = q("[data-word-card]");
         const newWordRow = q("[data-new-word]");
-        const wordFilters = Array.from(
-            wrap.querySelectorAll<HTMLElement>("[data-word-filter]"),
-        );
-        const wordRows = Array.from(
-            wrap.querySelectorAll<HTMLElement>("[data-word-row]"),
-        );
+        const wordFilters = Array.from(wrap.querySelectorAll<HTMLElement>("[data-word-filter]"));
+        const wordRows = Array.from(wrap.querySelectorAll<HTMLElement>("[data-word-row]"));
 
         // Tap a part-of-speech chip: mark it selected and collapse the rows that
         // don't match ("all" clears the filter). Drives the Words List filter demo.
@@ -528,23 +406,24 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
         }
 
         function play(): void {
-            if (playing || finished || index >= steps.length) return;
+            if (playing || finished || index >= steps.length) {
+                return;
+            }
             playing = true;
             scheduleNext(remaining ?? steps[index].delay);
             remaining = null;
         }
 
         function pause(): void {
-            if (!playing) return;
+            if (!playing) {
+                return;
+            }
             playing = false;
             pauses += 1;
             if (timer !== null) {
                 clearTimeout(timer);
                 timer = null;
-                remaining = Math.max(
-                    0,
-                    steps[index].delay - (Date.now() - scheduledAt),
-                );
+                remaining = Math.max(0, steps[index].delay - (Date.now() - scheduledAt));
             }
         }
 
@@ -554,15 +433,9 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
             remaining = null;
             finished = false;
             replay.hidden = true;
-            wrap!
-                .querySelectorAll<HTMLElement>("[data-type]")
-                .forEach((s) => (s.textContent = ""));
-            [queryField, wordField, sentenceField, noteField].forEach((f) =>
-                f.classList.remove("is-typing"),
-            );
-            results.forEach((r) =>
-                r.classList.remove("is-shown", "is-pressed"),
-            );
+            wrap!.querySelectorAll<HTMLElement>("[data-type]").forEach((s) => (s.textContent = ""));
+            [queryField, wordField, sentenceField, noteField].forEach((f) => f.classList.remove("is-typing"));
+            results.forEach((r) => r.classList.remove("is-shown", "is-pressed"));
             wordCard.classList.remove("is-shown", "is-saved");
             newWordRow.classList.remove("is-shown");
             selectWordFilter("all");
@@ -581,9 +454,7 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
             track("demo_replay_click", {
                 location: "hero",
                 replay_count: replays,
-                seconds_since_complete: Math.round(
-                    (Date.now() - completedAt) / 1000,
-                ),
+                seconds_since_complete: Math.round((Date.now() - completedAt) / 1000),
                 interrupted: pauses > 0,
                 reduced_motion: reduceMotion,
             });
@@ -609,8 +480,11 @@ const FILTERS: { value: ReadStatus | "all"; label: string }[] = [
         io.observe(wrap);
 
         document.addEventListener("visibilitychange", () => {
-            if (document.hidden) pause();
-            else if (inView && started) play();
+            if (document.hidden) {
+                pause();
+            } else if (inView && started) {
+                play();
+            }
         });
     }
 </script>

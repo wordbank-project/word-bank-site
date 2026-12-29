@@ -18,6 +18,8 @@ npm run dev       # astro dev server (hot reload)
 npm run build     # astro build → static dist/
 npm run preview   # serve the built dist/
 npm run check     # astro check (type-checks .astro + TS)
+npm run lint      # eslint .
+npm run format    # Prettier (format:check only checks)
 ```
 Deploy = build and host the static `dist/` on any static host.
 
@@ -178,13 +180,18 @@ not individually documented):
   [`src/components/WordWall.astro`](src/components/WordWall.astro) for the canonical shape: one
   `if (...) { return ...; }` per rule, all at the same indentation level.
 - **Every `if`/`for`/`while` body is braced**, even single-statement ones — no one-liners like
-  `if (x) return y;`. Not ESLint-enforced here (no ESLint in this project), just the convention;
-  keep it manually.
-- **[TSDoc](https://tsdoc.org/) on every named function in `.ts` files and `.astro`
-  frontmatter**, with the same rules as `word-bank-app`'s `AGENTS.md`: a summary of one or two
-  sentences, then `@param name - Description.` and `@returns Description.` No types in braces
-  (TypeScript has them), no `@returns` for `void`, no blank `*` line before the closing `*/`.
-  See [`src/lib/analytics.ts`](src/lib/analytics.ts)'s `track`/`initAnalytics`.
+  `if (x) return y;`. ESLint's `curly` rule in [`eslint.config.js`](eslint.config.js) enforces
+  it, inside `<script>` blocks too; run `npm run lint` before committing.
+- **A [TSDoc](https://tsdoc.org/) comment on every exported function**, with the same rules as
+  `word-bank-app`'s `AGENTS.md`: a summary of one or two sentences, then
+  `@param name - Description.` and `@returns Description.` when they add something the name and
+  type don't say. No types in braces (TypeScript has them), no `@returns` for `void`, no blank
+  `*` line before the closing `*/`. Other functions get a comment when there is something to
+  explain. See [`src/lib/analytics.ts`](src/lib/analytics.ts)'s `track`/`initAnalytics`.
+  `npm run lint` checks that the comment exists, that every `@param` names a real parameter, and
+  that there are no types in braces or unknown tags.
+- **Prettier formats the code**, with the same settings in every Word Bank repo: 4 spaces and
+  120 characters wide, 2 spaces for JSON and YAML. Markdown isn't formatted.
 - **Other comments explain *why***, in about 4 lines at most. Longer background goes in `docs/`.
 
 ---

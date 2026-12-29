@@ -33,8 +33,7 @@ const FALLBACK = {
         },
         {
             partOfSpeech: "noun",
-            definition:
-                "A ceremonious passage such as a fanfare; an ornamental embellishment.",
+            definition: "A ceremonious passage such as a fanfare; an ornamental embellishment.",
         },
         { partOfSpeech: "verb", definition: "To thrive or grow well." },
         { partOfSpeech: "verb", definition: "To prosper or fare well." },
@@ -75,10 +74,7 @@ function posClass(pos: string): string {
 // (see droplet-deploy.md); set PUBLIC_DICT_API_URL to point elsewhere, e.g. back
 // at the public https://api.wiktapi.dev. Read in the client script below too.
 const DICT_API =
-    (import.meta.env.PUBLIC_DICT_API_URL as string | undefined)?.replace(
-        /\/$/,
-        "",
-    ) || "https://dict.wordbankapp.com";
+    (import.meta.env.PUBLIC_DICT_API_URL as string | undefined)?.replace(/\/$/, "") || "https://dict.wordbankapp.com";
 
 // Build-time lookup (see word-bank-app's src/utils/api/words-api.ts for the
 // sibling implementation this mirrors). Two concurrent calls: /definitions for
@@ -89,12 +85,8 @@ let phonetic = FALLBACK.phonetic;
 let items: Item[] = FALLBACK.items;
 try {
     const [defRes, pronRes] = await Promise.allSettled([
-        fetch(
-            `${DICT_API}/v1/en/word/${encodeURIComponent(WORD)}/definitions?lang=en`,
-        ),
-        fetch(
-            `${DICT_API}/v1/en/word/${encodeURIComponent(WORD)}/pronunciations?lang=en`,
-        ),
+        fetch(`${DICT_API}/v1/en/word/${encodeURIComponent(WORD)}/definitions?lang=en`),
+        fetch(`${DICT_API}/v1/en/word/${encodeURIComponent(WORD)}/pronunciations?lang=en`),
     ]);
     if (defRes.status === "fulfilled" && defRes.value.ok) {
         const data = await defRes.value.json();
@@ -129,9 +121,7 @@ try {
             if (pronRes.status === "fulfilled" && pronRes.value.ok) {
                 const pronData = await pronRes.value.json();
                 for (const entry of pronData.pronunciations ?? []) {
-                    const ipa = entry.sounds?.find(
-                        (s: { ipa?: string }) => s.ipa,
-                    )?.ipa;
+                    const ipa = entry.sounds?.find((s: { ipa?: string }) => s.ipa)?.ipa;
                     if (ipa) {
                         phonetic = ipa;
                         break;
@@ -146,8 +136,7 @@ try {
 
 // Group definitions by part of speech (in order); each row keeps its global
 // index into `items` so a selection maps back correctly.
-const groups: { pos: string; rows: { index: number; definition: string }[] }[] =
-    [];
+const groups: { pos: string; rows: { index: number; definition: string }[] }[] = [];
 items.forEach((it, index) => {
     let group = groups.find((g) => g.pos === it.partOfSpeech);
     if (!group) {
@@ -166,15 +155,8 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
             <h2 class="text-left max-[720px]:text-center">
                 {t.dictionary.heading}
             </h2>
-            {
-                t.dictionary.paragraphs.map((p) => (
-                    <p class="text-ink-soft">{p}</p>
-                ))
-            }
-            <div
-                class="mt-8 flex flex-wrap gap-2.5 gap-y-2"
-                aria-label={t.dictionary.chipsAria}
-            >
+            {t.dictionary.paragraphs.map((p) => <p class="text-ink-soft">{p}</p>)}
+            <div class="mt-8 flex flex-wrap gap-2.5 gap-y-2" aria-label={t.dictionary.chipsAria}>
                 {
                     /* One chip per dictionary language (DICT_LANGS order) — names come
                     from the copy so they're translated per page, and the Record
@@ -222,47 +204,23 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                         placeholder={t.dictionary.tryPlaceholder}
                         class="min-w-0 flex-1 rounded-[10px] border border-line bg-surface-soft px-3 py-2 text-[0.95rem] text-ink placeholder:text-ink-muted"
                     />
-                    <button
-                        type="submit"
-                        class="button button-small disabled:opacity-60"
-                    >
+                    <button type="submit" class="button button-small disabled:opacity-60">
                         {t.dictionary.tryButton}
                     </button>
                 </div>
-                <p
-                    data-dict-typewriter-tip
-                    hidden
-                    class="mt-1.5 text-[0.8rem] text-ink-muted"
-                >
-                    {t.dictionary.tryTipPre}<strong
-                        class="font-semibold text-ink-soft"
-                        >{t.dictionary.tryButton}</strong
+                <p data-dict-typewriter-tip hidden class="mt-1.5 text-[0.8rem] text-ink-muted">
+                    {t.dictionary.tryTipPre}<strong class="font-semibold text-ink-soft">{t.dictionary.tryButton}</strong
                     >{t.dictionary.tryTipPost}
                 </p>
-                <p
-                    data-dict-status
-                    role="status"
-                    hidden
-                    class="error-message text-[0.85rem] text-ink-muted"
-                >
-                </p>
+                <p data-dict-status role="status" hidden class="error-message text-[0.85rem] text-ink-muted"></p>
             </form>
             <div class="flex flex-wrap items-baseline gap-3">
-                <span
-                    data-dict-word
-                    class="font-display text-[1.4rem] font-bold">{word}</span
-                >
-                <span
-                    data-dict-phonetic
-                    class="font-mono text-[0.9rem] text-ink-muted"
-                    hidden={!phonetic}
-                >
+                <span data-dict-word class="font-display text-[1.4rem] font-bold">{word}</span>
+                <span data-dict-phonetic class="font-mono text-[0.9rem] text-ink-muted" hidden={!phonetic}>
                     {phonetic}
                 </span>
             </div>
-            <span id="dict-pos" class={posLabelClass}
-                >{items[0].partOfSpeech}</span
-            >
+            <span id="dict-pos" class={posLabelClass}>{items[0].partOfSpeech}</span>
             <p id="dict-definition" class="mb-2 text-[0.95rem] text-ink-soft">
                 {items[0].definition}
             </p>
@@ -282,8 +240,7 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 )
             }
             <div class="mt-2.5 border-t border-line pt-2.5" data-dict-example>
-                <span
-                    class="text-[0.7rem] font-bold uppercase tracking-[0.06em] text-ink-muted"
+                <span class="text-[0.7rem] font-bold uppercase tracking-[0.06em] text-ink-muted"
                     >{t.dictionary.sentenceLabel}</span
                 >
                 <p class="mt-0.5 mb-0 text-[0.9rem] text-ink-soft">
@@ -291,22 +248,14 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 </p>
             </div>
             <div class="mt-2.5 border-t border-line pt-2.5" data-dict-example>
-                <span
-                    class="text-[0.7rem] font-bold uppercase tracking-[0.06em] text-ink-muted"
+                <span class="text-[0.7rem] font-bold uppercase tracking-[0.06em] text-ink-muted"
                     >{t.dictionary.notesLabel}</span
                 >
-                <p
-                    class="mt-0.5 mb-0 text-[0.9rem] text-ink-soft"
-                    set:html={t.dictionary.demoNotesHtml}
-                />
+                <p class="mt-0.5 mb-0 text-[0.9rem] text-ink-soft" set:html={t.dictionary.demoNotesHtml} />
             </div>
             <!-- Swapped in for the two blocks above after a live lookup — the
                  baked-in Sentence/Notes are written for the original demo word. -->
-            <div
-                class="mt-2.5 border-t border-line pt-2.5"
-                data-dict-hint
-                hidden
-            >
+            <div class="mt-2.5 border-t border-line pt-2.5" data-dict-hint hidden>
                 <p class="mt-0.5 mb-0 text-[0.9rem] italic text-ink-muted">
                     {t.dictionary.tryHint}
                 </p>
@@ -317,15 +266,8 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
 
 {
     items.length > 1 && (
-        <div
-            id="dict-modal"
-            class="fixed inset-0 z-50 hidden items-end justify-center"
-            aria-hidden="true"
-        >
-            <div
-                data-dict-backdrop
-                class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-200"
-            />
+        <div id="dict-modal" class="fixed inset-0 z-50 hidden items-end justify-center" aria-hidden="true">
+            <div data-dict-backdrop class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-200" />
             <div
                 data-dict-panel
                 role="dialog"
@@ -360,27 +302,19 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                                     <span
                                         class:list={[
                                             "dict-def-text flex-1 text-[0.95rem] leading-5",
-                                            r.index === 0
-                                                ? "font-semibold text-accent"
-                                                : "text-ink",
+                                            r.index === 0 ? "font-semibold text-accent" : "text-ink",
                                         ]}
                                     >
                                         {r.definition}
                                     </span>
-                                    <span
-                                        class="dict-check text-[0.9rem] font-bold text-accent"
-                                        hidden={r.index !== 0}
-                                    >
+                                    <span class="dict-check text-[0.9rem] font-bold text-accent" hidden={r.index !== 0}>
                                         ✓
                                     </span>
                                 </button>
                             ))}
                         </Fragment>
                     ))}
-                    <p
-                        data-dict-empty
-                        class="hidden p-6 text-center text-[0.9rem] text-ink-muted"
-                    >
+                    <p data-dict-empty class="hidden p-6 text-center text-[0.9rem] text-ink-muted">
                         {t.dictionary.emptyPre}
                         <span data-dict-query />
                         {t.dictionary.emptyPost}
@@ -430,13 +364,17 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
 
     type Item = { pos: string; definition: string };
 
+    // The parts of wiktapi.dev's /definitions response used here. Everything is
+    // optional because it comes from the network.
+    type DictSense = { glosses?: string[]; raw_glosses?: string[] } | null;
+    type DictDefinition = { pos?: string; senses?: DictSense[] } | null;
+    type DictResponse = { word?: string; definitions?: DictDefinition[] } | null;
+
     // Mirrors the frontmatter constant — Astro inlines PUBLIC_* env at build, so
     // this resolves to the same URL without being passed through the DOM.
     const DICT_API =
-        (import.meta.env.PUBLIC_DICT_API_URL as string | undefined)?.replace(
-            /\/$/,
-            "",
-        ) || "https://dict.wordbankapp.com";
+        (import.meta.env.PUBLIC_DICT_API_URL as string | undefined)?.replace(/\/$/, "") ||
+        "https://dict.wordbankapp.com";
 
     const modal = document.getElementById("dict-modal");
     const openBtn = document.getElementById("dict-open");
@@ -445,32 +383,30 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
 
     if (modal && openBtn && definitionEl && posEl) {
         const panel = modal.querySelector<HTMLElement>("[data-dict-panel]")!;
-        const backdrop = modal.querySelector<HTMLElement>(
-            "[data-dict-backdrop]",
-        )!;
+        const backdrop = modal.querySelector<HTMLElement>("[data-dict-backdrop]")!;
         const listEl = modal.querySelector<HTMLElement>("[data-dict-list]")!;
         // `let` — both are rebuilt when a visitor looks up a new word.
-        let rows = Array.from(
-            modal.querySelectorAll<HTMLButtonElement>("[data-dict-row]"),
-        );
-        let heads = Array.from(
-            modal.querySelectorAll<HTMLElement>("[data-dict-poshead]"),
-        );
+        let rows = Array.from(modal.querySelectorAll<HTMLButtonElement>("[data-dict-row]"));
+        let heads = Array.from(modal.querySelectorAll<HTMLElement>("[data-dict-poshead]"));
         const empty = modal.querySelector<HTMLElement>("[data-dict-empty]");
         const queryOut = modal.querySelector<HTMLElement>("[data-dict-query]");
-        const search =
-            modal.querySelector<HTMLInputElement>("[data-dict-search]");
-        const reduceMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)",
-        ).matches;
+        const search = modal.querySelector<HTMLInputElement>("[data-dict-search]");
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         const posClass = (pos: string): string => {
             const p = pos.toLowerCase();
-            if (p.startsWith("noun")) return "text-pos-noun";
-            if (p.startsWith("verb")) return "text-pos-verb";
-            if (p.startsWith("adject") || p === "adj")
+            if (p.startsWith("noun")) {
+                return "text-pos-noun";
+            }
+            if (p.startsWith("verb")) {
+                return "text-pos-verb";
+            }
+            if (p.startsWith("adject") || p === "adj") {
                 return "text-pos-adjective";
-            if (p.startsWith("adverb") || p === "adv") return "text-pos-adverb";
+            }
+            if (p.startsWith("adverb") || p === "adv") {
+                return "text-pos-adverb";
+            }
             return "text-accent";
         };
 
@@ -479,29 +415,23 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
         const applyFilter = () => {
             const q = (search?.value ?? "").trim().toLowerCase();
             rows.forEach((row) => {
-                const text =
-                    row
-                        .querySelector(".dict-def-text")
-                        ?.textContent?.toLowerCase() ?? "";
+                const text = row.querySelector(".dict-def-text")?.textContent?.toLowerCase() ?? "";
                 const pos = (row.getAttribute("data-pos") ?? "").toLowerCase();
-                row.toggleAttribute(
-                    "hidden",
-                    !(!q || text.includes(q) || pos.includes(q)),
-                );
+                row.toggleAttribute("hidden", !(!q || text.includes(q) || pos.includes(q)));
             });
             let anyVisible = false;
             heads.forEach((head) => {
                 const pos = head.getAttribute("data-pos");
-                const hasVisible = rows.some(
-                    (r) =>
-                        r.getAttribute("data-pos") === pos &&
-                        !r.hasAttribute("hidden"),
-                );
+                const hasVisible = rows.some((r) => r.getAttribute("data-pos") === pos && !r.hasAttribute("hidden"));
                 head.toggleAttribute("hidden", !hasVisible);
-                if (hasVisible) anyVisible = true;
+                if (hasVisible) {
+                    anyVisible = true;
+                }
             });
             empty?.classList.toggle("hidden", anyVisible);
-            if (queryOut) queryOut.textContent = search?.value ?? "";
+            if (queryOut) {
+                queryOut.textContent = search?.value ?? "";
+            }
         };
 
         const close = () => {
@@ -512,10 +442,15 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 modal.classList.add("hidden");
                 modal.classList.remove("flex");
             };
-            if (reduceMotion) hide();
-            else setTimeout(hide, 250);
+            if (reduceMotion) {
+                hide();
+            } else {
+                setTimeout(hide, 250);
+            }
             // Reset the search so the sheet reopens fresh (matches the app).
-            if (search) search.value = "";
+            if (search) {
+                search.value = "";
+            }
             applyFilter();
         };
 
@@ -539,83 +474,62 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
         };
 
         const setSelected = (index: number) => {
-            const chosen = rows.find(
-                (r) => Number(r.getAttribute("data-index")) === index,
-            );
-            if (!chosen) return;
-            definitionEl.textContent =
-                chosen.querySelector(".dict-def-text")?.textContent ?? "";
+            const chosen = rows.find((r) => Number(r.getAttribute("data-index")) === index);
+            if (!chosen) {
+                return;
+            }
+            definitionEl.textContent = chosen.querySelector(".dict-def-text")?.textContent ?? "";
             const pos = chosen.getAttribute("data-pos") ?? "";
             posEl.textContent = pos;
             posEl.className = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass(pos)}`;
             rows.forEach((row) => {
                 const active = Number(row.getAttribute("data-index")) === index;
                 row.classList.toggle("bg-card", active);
-                row.querySelector(".dict-def-text")?.classList.toggle(
-                    "font-semibold",
-                    active,
-                );
-                row.querySelector(".dict-def-text")?.classList.toggle(
-                    "text-accent",
-                    active,
-                );
-                row.querySelector(".dict-def-text")?.classList.toggle(
-                    "text-ink",
-                    !active,
-                );
-                row.querySelector(".dict-check")?.toggleAttribute(
-                    "hidden",
-                    !active,
-                );
+                row.querySelector(".dict-def-text")?.classList.toggle("font-semibold", active);
+                row.querySelector(".dict-def-text")?.classList.toggle("text-accent", active);
+                row.querySelector(".dict-def-text")?.classList.toggle("text-ink", !active);
+                row.querySelector(".dict-check")?.toggleAttribute("hidden", !active);
             });
         };
 
         openBtn.addEventListener("click", open);
-        modal
-            .querySelector("[data-dict-close]")
-            ?.addEventListener("click", requestClose);
+        modal.querySelector("[data-dict-close]")?.addEventListener("click", requestClose);
         backdrop.addEventListener("click", requestClose);
         // Row clicks are delegated to the list: rows are replaced wholesale
         // when a visitor looks up a new word.
         listEl.addEventListener("click", (e) => {
-            const row = (
-                e.target as HTMLElement | null
-            )?.closest<HTMLButtonElement>("[data-dict-row]");
-            if (!row) return;
+            const row = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>("[data-dict-row]");
+            if (!row) {
+                return;
+            }
             setSelected(Number(row.getAttribute("data-index")));
             requestClose();
         });
         search?.addEventListener("input", applyFilter);
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && !modal.classList.contains("hidden"))
+            if (e.key === "Escape" && !modal.classList.contains("hidden")) {
                 requestClose();
+            }
         });
 
         // ---- Live lookup: type any English word, same API as the app's
         //      English path (and the build-time demo word above). ----
         const form = document.querySelector<HTMLFormElement>("[data-dict-try]");
-        const input =
-            document.querySelector<HTMLInputElement>("#dict-try-input");
-        const status =
-            document.querySelector<HTMLElement>("[data-dict-status]");
+        const input = document.querySelector<HTMLInputElement>("#dict-try-input");
+        const status = document.querySelector<HTMLElement>("[data-dict-status]");
         const wordEl = document.querySelector<HTMLElement>("[data-dict-word]");
-        const phoneticEl = document.querySelector<HTMLElement>(
-            "[data-dict-phonetic]",
-        );
-        const countEl =
-            document.querySelector<HTMLElement>("[data-dict-count]");
+        const phoneticEl = document.querySelector<HTMLElement>("[data-dict-phonetic]");
+        const countEl = document.querySelector<HTMLElement>("[data-dict-count]");
         const titleEl = modal.querySelector<HTMLElement>("[data-dict-title]");
-        const examples = Array.from(
-            document.querySelectorAll<HTMLElement>("[data-dict-example]"),
-        );
+        const examples = Array.from(document.querySelectorAll<HTMLElement>("[data-dict-example]"));
         const hint = document.querySelector<HTMLElement>("[data-dict-hint]");
-        const typewriterTip = document.querySelector<HTMLElement>(
-            "[data-dict-typewriter-tip]",
-        );
+        const typewriterTip = document.querySelector<HTMLElement>("[data-dict-typewriter-tip]");
 
         if (form && input && wordEl) {
             const setStatus = (text: string) => {
-                if (!status) return;
+                if (!status) {
+                    return;
+                }
                 status.textContent = text;
                 status.hidden = !text;
             };
@@ -638,19 +552,20 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
 
             const startTypewriter = () => {
                 stopTypewriter();
-                if (TRY_WORD_LIST.length === 0) return;
+                if (TRY_WORD_LIST.length === 0) {
+                    return;
+                }
                 // Avoid immediately repeating the word that just finished.
                 let target = placeholderWord;
                 while (target === placeholderWord && TRY_WORD_LIST.length > 1) {
-                    target =
-                        TRY_WORD_LIST[
-                            Math.floor(Math.random() * TRY_WORD_LIST.length)
-                        ];
+                    target = TRY_WORD_LIST[Math.floor(Math.random() * TRY_WORD_LIST.length)];
                 }
                 placeholderWord = target;
                 if (reduceMotion) {
                     input.placeholder = target;
-                    if (typewriterTip) typewriterTip.hidden = false;
+                    if (typewriterTip) {
+                        typewriterTip.hidden = false;
+                    }
                     typewriterTimer = setTimeout(startTypewriter, PAUSE_MS);
                     return;
                 }
@@ -663,7 +578,9 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                         return;
                     }
                     // Word fully typed — nudge visitors toward Enter-to-accept.
-                    if (typewriterTip) typewriterTip.hidden = false;
+                    if (typewriterTip) {
+                        typewriterTip.hidden = false;
+                    }
                     typewriterTimer = setTimeout(startTypewriter, PAUSE_MS);
                 };
                 tick();
@@ -673,7 +590,9 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
             input.addEventListener("input", () => {
                 if (input.value) {
                     stopTypewriter();
-                    if (typewriterTip) typewriterTip.hidden = true;
+                    if (typewriterTip) {
+                        typewriterTip.hidden = true;
+                    }
                     return;
                 }
                 startTypewriter();
@@ -688,25 +607,18 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 return div;
             };
 
-            const makeRow = (
-                index: number,
-                pos: string,
-                definition: string,
-            ): HTMLButtonElement => {
+            const makeRow = (index: number, pos: string, definition: string): HTMLButtonElement => {
                 const btn = document.createElement("button");
                 btn.type = "button";
                 btn.setAttribute("data-dict-row", "");
                 btn.setAttribute("data-index", String(index));
                 btn.setAttribute("data-pos", pos);
-                btn.className =
-                    "flex w-full items-start gap-2 border-t border-line px-4 py-3 text-left";
+                btn.className = "flex w-full items-start gap-2 border-t border-line px-4 py-3 text-left";
                 const text = document.createElement("span");
-                text.className =
-                    "dict-def-text flex-1 text-[0.95rem] leading-5 text-ink";
+                text.className = "dict-def-text flex-1 text-[0.95rem] leading-5 text-ink";
                 text.textContent = definition;
                 const check = document.createElement("span");
-                check.className =
-                    "dict-check text-[0.9rem] font-bold text-accent";
+                check.className = "dict-check text-[0.9rem] font-bold text-accent";
                 check.hidden = true;
                 check.textContent = "✓";
                 btn.append(text, check);
@@ -738,9 +650,7 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 // group order, so appending rows right after creation would
                 // interleave groups — reinsert per group instead.
                 for (const g of groups) {
-                    const head = heads.find(
-                        (h) => h.getAttribute("data-pos") === g.pos,
-                    )!;
+                    const head = heads.find((h) => h.getAttribute("data-pos") === g.pos)!;
                     let anchor: ChildNode | null = head.nextSibling;
                     for (const row of g.items) {
                         listEl.insertBefore(row, anchor);
@@ -752,25 +662,16 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
             // Same flatten/dedupe/cap the build-time lookup applies, for
             // wiktapi.dev's shape. Phonetic isn't included here — wiktapi.dev
             // never returns it from /definitions, it's fetched separately.
-            const parseEntries = (
-                data: unknown,
-            ): { word: string; items: Item[] } => {
-                const definitions: any[] = Array.isArray(
-                    (data as any)?.definitions,
-                )
-                    ? (data as any).definitions
-                    : [];
+            const parseEntries = (data: unknown): { word: string; items: Item[] } => {
+                const response = data as DictResponse;
+                const definitions = Array.isArray(response?.definitions) ? response.definitions : [];
                 const flat: Item[] = [];
                 for (const definition of definitions) {
                     for (const sense of definition?.senses ?? []) {
-                        const gloss = (sense?.glosses ??
-                            sense?.raw_glosses ??
-                            [])[0];
+                        const gloss = (sense?.glosses ?? sense?.raw_glosses ?? [])[0];
                         if (gloss) {
                             flat.push({
-                                pos: String(
-                                    definition?.pos ?? "",
-                                ).toLowerCase(),
+                                pos: String(definition?.pos ?? "").toLowerCase(),
                                 definition: String(gloss),
                             });
                         }
@@ -780,19 +681,17 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 const items = flat
                     .filter((it) => {
                         const id = `${it.pos}|${it.definition}`;
-                        if (seen.has(id)) return false;
+                        if (seen.has(id)) {
+                            return false;
+                        }
                         seen.add(id);
                         return true;
                     })
                     .slice(0, 12);
-                return { word: String((data as any)?.word ?? ""), items };
+                return { word: String(response?.word ?? ""), items };
             };
 
-            const showWord = (
-                word: string,
-                phonetic: string,
-                items: Item[],
-            ) => {
+            const showWord = (word: string, phonetic: string, items: Item[]) => {
                 wordEl.textContent = word;
                 if (phoneticEl) {
                     phoneticEl.textContent = phonetic;
@@ -800,19 +699,23 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 }
                 renderRows(items);
                 setSelected(0);
-                if (countEl) countEl.textContent = `(${items.length})`;
+                if (countEl) {
+                    countEl.textContent = `(${items.length})`;
+                }
                 openBtn.hidden = items.length < 2;
-                openBtn.setAttribute(
-                    "aria-label",
-                    `${openBtn.dataset.ariaPre ?? ""}${word}`,
-                );
-                if (titleEl)
+                openBtn.setAttribute("aria-label", `${openBtn.dataset.ariaPre ?? ""}${word}`);
+                if (titleEl) {
                     titleEl.textContent = `${titleEl.dataset.pre ?? ""}${word}`;
+                }
                 // The baked-in Sentence/Notes were written for the original
                 // demo word — swap them for the "in the app you'd…" hint.
                 examples.forEach((el) => (el.hidden = true));
-                if (hint) hint.hidden = false;
-                if (search) search.value = "";
+                if (hint) {
+                    hint.hidden = false;
+                }
+                if (search) {
+                    search.value = "";
+                }
                 applyFilter();
             };
 
@@ -822,21 +725,20 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                 // An empty submit looks up the placeholder example word —
                 // shown in the field so it's clear what was searched.
                 const typed = input.value.trim();
-                const q =
-                    typed ||
-                    placeholderWord ||
-                    (form.dataset.exampleWord ?? "");
-                if (!q || busy) return;
+                const q = typed || placeholderWord || (form.dataset.exampleWord ?? "");
+                if (!q || busy) {
+                    return;
+                }
 
                 // Bundled locally (see TRY_WORDS in content.ts) — resolve
                 // straight from that data, no network call at all.
-                const local = TRY_WORDS.find(
-                    (w) => w.word.toLowerCase() === q.toLowerCase(),
-                );
+                const local = TRY_WORDS.find((w) => w.word.toLowerCase() === q.toLowerCase());
                 if (local) {
                     input.value = q;
                     stopTypewriter();
-                    if (typewriterTip) typewriterTip.hidden = true;
+                    if (typewriterTip) {
+                        typewriterTip.hidden = true;
+                    }
                     showWord(
                         local.word,
                         local.phonetic,
@@ -857,30 +759,25 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
 
                 input.value = q;
                 stopTypewriter();
-                if (typewriterTip) typewriterTip.hidden = true;
+                if (typewriterTip) {
+                    typewriterTip.hidden = true;
+                }
                 busy = true;
-                const submit = form.querySelector<HTMLButtonElement>(
-                    'button[type="submit"]',
-                );
-                if (submit) submit.disabled = true;
+                const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+                if (submit) {
+                    submit.disabled = true;
+                }
                 setStatus(form.dataset.msgLoading ?? "…");
                 // Outcome for analytics — set through the branches, reported once below.
                 let result: "found" | "not_found" | "error" = "error";
                 try {
                     const [defRes, pronRes] = await Promise.allSettled([
-                        fetch(
-                            `${DICT_API}/v1/en/word/${encodeURIComponent(q)}/definitions?lang=en`,
-                        ),
-                        fetch(
-                            `${DICT_API}/v1/en/word/${encodeURIComponent(q)}/pronunciations?lang=en`,
-                        ),
+                        fetch(`${DICT_API}/v1/en/word/${encodeURIComponent(q)}/definitions?lang=en`),
+                        fetch(`${DICT_API}/v1/en/word/${encodeURIComponent(q)}/pronunciations?lang=en`),
                     ]);
-                    const defResponse =
-                        defRes.status === "fulfilled" ? defRes.value : null;
+                    const defResponse = defRes.status === "fulfilled" ? defRes.value : null;
                     if (defResponse?.status === 404) {
-                        setStatus(
-                            `${form.dataset.msgNotfoundPre ?? ""}${q}${form.dataset.msgNotfoundPost ?? ""}`,
-                        );
+                        setStatus(`${form.dataset.msgNotfoundPre ?? ""}${q}${form.dataset.msgNotfoundPost ?? ""}`);
                         result = "not_found";
                         return;
                     }
@@ -891,9 +788,7 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                     }
                     const parsed = parseEntries(await defResponse.json());
                     if (parsed.items.length === 0) {
-                        setStatus(
-                            `${form.dataset.msgNotfoundPre ?? ""}${q}${form.dataset.msgNotfoundPost ?? ""}`,
-                        );
+                        setStatus(`${form.dataset.msgNotfoundPre ?? ""}${q}${form.dataset.msgNotfoundPost ?? ""}`);
                         result = "not_found";
                         return;
                     }
@@ -902,9 +797,7 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                     if (pronRes.status === "fulfilled" && pronRes.value.ok) {
                         const pronData = await pronRes.value.json();
                         for (const entry of pronData.pronunciations ?? []) {
-                            const ipa = entry.sounds?.find(
-                                (s: { ipa?: string }) => s.ipa,
-                            )?.ipa;
+                            const ipa = entry.sounds?.find((s: { ipa?: string }) => s.ipa)?.ipa;
                             if (ipa) {
                                 phonetic = ipa;
                                 break;
@@ -919,7 +812,9 @@ const posLabelClass = `mt-0.5 mb-2 inline-block text-[0.85rem] italic ${posClass
                     result = "error";
                 } finally {
                     busy = false;
-                    if (submit) submit.disabled = false;
+                    if (submit) {
+                        submit.disabled = false;
+                    }
                     // Which words visitors look up, and whether we had them.
                     // is_example flags the empty-submit demo lookup. locale
                     // rides along as a registered super-property.

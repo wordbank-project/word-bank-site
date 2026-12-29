@@ -63,10 +63,8 @@ export const nl: Copy = {
         fdroidLink: "F-Droid",
         fdroidPost: "-vermelding staat gepland.",
         nativeOnlyLabel: "Alleen in de mobiele app",
-        nativeOnly:
-            "Dagelijkse herinneringen om je Geheugen-woorden te oefenen.",
-        nativeOnlySoon:
-            "Er komen meer functies die alleen de geïnstalleerde app kan bieden.",
+        nativeOnly: "Dagelijkse herinneringen om je Geheugen-woorden te oefenen.",
+        nativeOnlySoon: "Er komen meer functies die alleen de geïnstalleerde app kan bieden.",
         nativeOnlyIssues: "Bekijk de issues",
         webPrompt: "Liever niets installeren?",
         webCta: "Open de web-app",
@@ -78,20 +76,17 @@ export const nl: Copy = {
             {
                 icon: "list",
                 title: "Houd elk boek bij dat je leest",
-                description:
-                    "Doorzoek miljoenen boeken en orden ze als Wil ik lezen, Aan het lezen of Gelezen.",
+                description: "Doorzoek miljoenen boeken en orden ze als Wil ik lezen, Aan het lezen of Gelezen.",
             },
             {
                 icon: "layers",
                 title: "Directe, precieze definities",
-                description:
-                    "Alle betekenissen in één keer, met woordsoort en IPA — zoek en kies de juiste.",
+                description: "Alle betekenissen in één keer, met woordsoort en IPA — zoek en kies de juiste.",
             },
             {
                 icon: "pencil",
                 title: "Laat woorden beklijven",
-                description:
-                    "Bewaar elk woord met de zin waarin je het vond en je eigen notities.",
+                description: "Bewaar elk woord met de zin waarin je het vond en je eigen notities.",
             },
         ],
     },
@@ -145,8 +140,7 @@ export const nl: Copy = {
             "In de app zou je dit woord nu opslaan met de zin waarin je het tegenkwam en je eigen persoonlijke notities toevoegen.",
         sentenceLabel: "Zin",
         notesLabel: "Notities",
-        demoSentence:
-            "Ze ondertekende de brief met een sierlijke pennenstreek.",
+        demoSentence: "Ze ondertekende de brief met een sierlijke pennenstreek.",
         demoNotesHtml:
             'Van het Latijnse <span class="italic">florere</span>, “bloeien” — dezelfde stam als <span class="italic">flora</span> en <span class="italic">floreren</span>.',
         chooseOther: "Kies een andere definitie",
@@ -179,27 +173,20 @@ export const nl: Copy = {
             flipHint: "Tik om te onthullen",
             cards: [
                 {
-                    definition:
-                        "Licht uitstralend; gloeiend of helder schijnend.",
+                    definition: "Licht uitstralend; gloeiend of helder schijnend.",
                     example: "Het meer werd lichtgevend onder de volle maan.",
                 },
                 {
-                    definition:
-                        "Rondlopen zonder vaste bestemming, vaak gewoon voor het plezier.",
-                    example:
-                        "We brachten de middag door met dwalen door de oude stad.",
+                    definition: "Rondlopen zonder vaste bestemming, vaak gewoon voor het plezier.",
+                    example: "We brachten de middag door met dwalen door de oude stad.",
                 },
                 {
-                    definition:
-                        "Het punt waarop iets begint of verandert; een drempel of ingang.",
-                    example:
-                        "Ze aarzelde op de drempel, niet zeker of ze zou aankloppen.",
+                    definition: "Het punt waarop iets begint of verandert; een drempel of ingang.",
+                    example: "Ze aarzelde op de drempel, niet zeker of ze zou aankloppen.",
                 },
                 {
-                    definition:
-                        "Op een snelle, energieke en doelgerichte manier.",
-                    example:
-                        "Hij liep stevig door om de laatste trein te halen.",
+                    definition: "Op een snelle, energieke en doelgerichte manier.",
+                    example: "Hij liep stevig door om de laatste trein te halen.",
                 },
             ],
             stillLearning: "Nog aan het leren",
@@ -236,8 +223,7 @@ export const nl: Copy = {
                 answer: "Ja. De Woordenlijst verzamelt elk woord uit elk boek op één plek. Doorzoek ze, filter op zelfstandige of bijvoeglijke naamwoorden, en sorteer A–Z, op boek of op meest recent toegevoegd — tik op een woord om terug te springen naar het boek waar het vandaan komt.",
             },
             {
-                question:
-                    "Kan ik boeken bijhouden die niet in de catalogus staan?",
+                question: "Kan ik boeken bijhouden die niet in de catalogus staan?",
                 answer: "Ja. Maak een eigen boek met een eigen titel, auteur en jaar, en geef het een cover rechtstreeks vanuit je camera of fotobibliotheek.",
             },
         ],
@@ -261,11 +247,9 @@ export const nl: Copy = {
         heading: "Steun Word Bank",
         intro: "Word Bank is gratis, open source en zonder advertenties — en dat blijft zo. Er zit geen bedrijf achter, alleen één ontwikkelaar en een paar servers. Elke donatie gaat naar infrastructuur: de server achter de woordenboek- en woordenfeed-API’s, en het domein daarachter — op dit moment ongeveer $6 per maand en $10 per jaar. De AI-functies draaien voorlopig op gratis tiers; dat is het deel dat het snelst kan groeien.",
         donateHeading: "Doneren",
-        donateSub:
-            "Kies het platform dat jij prettig vindt — elk beetje helpt.",
+        donateSub: "Kies het platform dat jij prettig vindt — elk beetje helpt.",
         platforms: {
-            liberapay:
-                "Terugkerende donaties op een open-sourceplatform — zonder kosten.",
+            liberapay: "Terugkerende donaties op een open-sourceplatform — zonder kosten.",
             kofi: "Een snelle eenmalige fooi — geen account nodig.",
         },
         otherHeading: "Andere manieren om te helpen",
@@ -273,18 +257,15 @@ export const nl: Copy = {
         other: {
             star: {
                 title: "Geef het project een ster op GitHub",
-                description:
-                    "Een ster maakt Word Bank beter vindbaar en laat zien dat het ertoe doet.",
+                description: "Een ster maakt Word Bank beter vindbaar en laat zien dat het ertoe doet.",
             },
             issues: {
                 title: "Meld bugs & deel ideeën",
-                description:
-                    "Iets kapot of iets gemist? Een issue op GitHub is een echte bijdrage.",
+                description: "Iets kapot of iets gemist? Een issue op GitHub is een echte bijdrage.",
             },
             share: {
                 title: "Vertel het een medelezer",
-                description:
-                    "Word Bank groeit via mond-tot-mond — deel het met iemand die graag leest.",
+                description: "Word Bank groeit via mond-tot-mond — deel het met iemand die graag leest.",
             },
         },
         shareLinks: {
@@ -461,8 +442,7 @@ export const nl: Copy = {
             addPlaceholder: "Voeg een woord toe...",
             addButton: "Toevoegen",
             pos: "zelfst. nw.",
-            definition:
-                "Twee tegenstrijdige overtuigingen tegelijk voor waar aannemen.",
+            definition: "Twee tegenstrijdige overtuigingen tegelijk voor waar aannemen.",
             sentenceLabel: "Zin",
             sentence: "“Weten en niet weten… dat is doublethink.”",
             noteLabel: "Notities",

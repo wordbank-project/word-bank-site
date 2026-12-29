@@ -30,9 +30,11 @@ export function backDismiss(opts: {
     });
 
     return {
+        /** Adds the history entry that Back will pop. */
         pushOnOpen(): void {
             history.pushState({ [opts.key]: true }, "");
         },
+        /** Closes the modal, and removes its history entry if that is on top. */
         requestClose(): void {
             // If our entry is on top, go back so it's removed; popstate runs close().
             if (history.state && history.state[opts.key]) {

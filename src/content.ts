@@ -1,16 +1,5 @@
 export type IconName =
-    | "search"
-    | "list"
-    | "stack"
-    | "bolt"
-    | "layers"
-    | "sort"
-    | "pencil"
-    | "star"
-    | "globe"
-    | "camera"
-    | "lock"
-    | "moon";
+    "search" | "list" | "stack" | "bolt" | "layers" | "sort" | "pencil" | "star" | "globe" | "camera" | "lock" | "moon";
 
 // Feature/Step/Faq copy now lives per-locale in src/i18n/{en,nl}.ts (the
 // `Copy` interface in src/i18n/index.ts defines their shape). This file keeps
@@ -36,8 +25,7 @@ export const CONTACT_EMAIL = "test";
 // the newest release, so this never needs updating when a new beta ships —
 // unlike an Expo per-build URL, which carries a fresh UUID every time. The
 // app's README badge points at this same URL.
-export const ANDROID_RELEASE_URL =
-    "https://github.com/wordbank-project/word-bank-app/releases/latest";
+export const ANDROID_RELEASE_URL = "https://github.com/wordbank-project/word-bank-app/releases/latest";
 
 // The Expo web build of the same app. Kept here rather than inline so the Hero
 // and Download sections can't drift apart.
@@ -244,8 +232,7 @@ export const GLOSSARY_FALLBACK: GlossaryWord[] = [
         word: "serendipity",
         partOfSpeech: "noun",
         phonetic: "/ˌsɛɹ.ənˈdɪp.ɪ.ti/",
-        definition:
-            "The occurrence of events by chance in a happy or beneficial way.",
+        definition: "The occurrence of events by chance in a happy or beneficial way.",
     },
     {
         word: "ephemeral",
@@ -257,8 +244,7 @@ export const GLOSSARY_FALLBACK: GlossaryWord[] = [
         word: "saunter",
         partOfSpeech: "verb",
         phonetic: "/ˈsɔːn.tər/",
-        definition:
-            "To walk in a slow, relaxed manner, without hurry or effort.",
+        definition: "To walk in a slow, relaxed manner, without hurry or effort.",
     },
     {
         word: "deftly",
@@ -270,8 +256,7 @@ export const GLOSSARY_FALLBACK: GlossaryWord[] = [
         word: "petrichor",
         partOfSpeech: "noun",
         phonetic: "/ˈpɛt.rɪ.kɔːr/",
-        definition:
-            "The pleasant, earthy smell after rain falls on dry ground.",
+        definition: "The pleasant, earthy smell after rain falls on dry ground.",
     },
     {
         word: "mellifluous",
@@ -283,15 +268,13 @@ export const GLOSSARY_FALLBACK: GlossaryWord[] = [
         word: "reverie",
         partOfSpeech: "noun",
         phonetic: "/ˈrɛv.ər.i/",
-        definition:
-            "A state of being pleasantly lost in one's thoughts; a daydream.",
+        definition: "A state of being pleasantly lost in one's thoughts; a daydream.",
     },
     {
         word: "halcyon",
         partOfSpeech: "adjective",
         phonetic: "/ˈhæl.si.ən/",
-        definition:
-            "Denoting a past period that was idyllically happy and peaceful.",
+        definition: "Denoting a past period that was idyllically happy and peaceful.",
     },
 ];
 
@@ -316,8 +299,7 @@ export const TRY_WORDS: DictionaryEntry[] = [
             },
             {
                 partOfSpeech: "noun",
-                definition:
-                    "An unsought, unintended, but fortunate discovery that happens by accident.",
+                definition: "An unsought, unintended, but fortunate discovery that happens by accident.",
             },
         ],
     },
@@ -331,8 +313,7 @@ export const TRY_WORDS: DictionaryEntry[] = [
             },
             {
                 partOfSpeech: "noun",
-                definition:
-                    "Something which lasts for only a short period of time.",
+                definition: "Something which lasts for only a short period of time.",
             },
         ],
     },
@@ -342,8 +323,7 @@ export const TRY_WORDS: DictionaryEntry[] = [
         items: [
             {
                 partOfSpeech: "noun",
-                definition:
-                    "The mental ability to recover quickly from depression, illness, or misfortune.",
+                definition: "The mental ability to recover quickly from depression, illness, or misfortune.",
             },
             {
                 partOfSpeech: "noun",
@@ -362,8 +342,7 @@ export const TRY_WORDS: DictionaryEntry[] = [
             },
             {
                 partOfSpeech: "adjective",
-                definition:
-                    "Effective in expressing meaning through speech or writing.",
+                definition: "Effective in expressing meaning through speech or writing.",
             },
         ],
     },
@@ -373,8 +352,7 @@ export const TRY_WORDS: DictionaryEntry[] = [
         items: [
             {
                 partOfSpeech: "adjective",
-                definition:
-                    "Unwilling to yield or give up; persistent and determined.",
+                definition: "Unwilling to yield or give up; persistent and determined.",
             },
             {
                 partOfSpeech: "adjective",
@@ -416,8 +394,7 @@ export const TRY_WORDS: DictionaryEntry[] = [
         items: [
             {
                 partOfSpeech: "noun",
-                definition:
-                    "A strong desire or impulse to travel and explore the world.",
+                definition: "A strong desire or impulse to travel and explore the world.",
             },
         ],
     },
@@ -427,13 +404,11 @@ export const TRY_WORDS: DictionaryEntry[] = [
         items: [
             {
                 partOfSpeech: "adjective",
-                definition:
-                    "Calm, undisturbed, and peaceful; idyllically happy.",
+                definition: "Calm, undisturbed, and peaceful; idyllically happy.",
             },
             {
                 partOfSpeech: "noun",
-                definition:
-                    "A kingfisher, said in classical mythology to nest on the sea and calm the waters.",
+                definition: "A kingfisher, said in classical mythology to nest on the sea and calm the waters.",
             },
         ],
     },

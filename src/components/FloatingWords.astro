@@ -81,8 +81,9 @@ const fallback = HERO_WORDS.slice(0, MAX_FLOATING_WORDS);
 
     function hashString(str: string): number {
         let h = 0;
-        for (let i = 0; i < str.length; i++)
+        for (let i = 0; i < str.length; i++) {
             h = (h * 31 + str.charCodeAt(i)) | 0;
+        }
         return Math.abs(h);
     }
     function seeded(n: number): number {
@@ -97,7 +98,9 @@ const fallback = HERO_WORDS.slice(0, MAX_FLOATING_WORDS);
     const base = import.meta.env.PUBLIC_WORDS_API_URL as string | undefined;
 
     function render(words: string[]): void {
-        if (!layer) return;
+        if (!layer) {
+            return;
+        }
         const shown = words.slice(0, MAX_FLOATING_WORDS);
         layer.replaceChildren(
             ...shown.map((word) => {
@@ -108,32 +111,30 @@ const fallback = HERO_WORDS.slice(0, MAX_FLOATING_WORDS);
                 span.style.left = `${range(seeded(h * 4 + 1), 2, 94).toFixed(2)}%`;
                 span.style.top = `${range(seeded(h * 4 + 2), 4, 90).toFixed(2)}%`;
                 span.style.fontSize = `${range(seeded(h * 4 + 3), 0.8, 2.2).toFixed(2)}rem`;
-                span.style.setProperty(
-                    "--delay",
-                    `${range(seeded(h * 4 + 4), 0, 8).toFixed(2)}s`,
-                );
-                span.style.setProperty(
-                    "--duration",
-                    `${range(seeded(h * 4 + 5), 10, 22).toFixed(2)}s`,
-                );
+                span.style.setProperty("--delay", `${range(seeded(h * 4 + 4), 0, 8).toFixed(2)}s`);
+                span.style.setProperty("--duration", `${range(seeded(h * 4 + 5), 10, 22).toFixed(2)}s`);
                 return span;
             }),
         );
     }
 
     async function load(): Promise<void> {
-        if (!base) return; // No server configured — keep the build-time fallback.
+        if (!base) {
+            return;
+        } // No server configured — keep the build-time fallback.
         try {
             const res = await fetch(`${base}/words?order=top&limit=80`);
-            if (!res.ok) return;
+            if (!res.ok) {
+                return;
+            }
             const data = (await res.json()) as {
                 word: string;
                 count: number;
             }[];
-            const list = Array.isArray(data)
-                ? data.map((r) => r.word).filter(Boolean)
-                : [];
-            if (list.length > 0) render(list);
+            const list = Array.isArray(data) ? data.map((r) => r.word).filter(Boolean) : [];
+            if (list.length > 0) {
+                render(list);
+            }
         } catch {
             // Keep whatever is currently shown (fallback or previous poll).
         }

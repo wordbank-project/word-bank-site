@@ -64,8 +64,7 @@ export const en: Copy = {
         fdroidPost: " listing is planned.",
         nativeOnlyLabel: "Only in the mobile app",
         nativeOnly: "Daily reminders to practice your Memory words.",
-        nativeOnlySoon:
-            "More features that only the installed app can offer are on the way.",
+        nativeOnlySoon: "More features that only the installed app can offer are on the way.",
         nativeOnlyIssues: "See issues",
         webPrompt: "Rather not install anything?",
         webCta: "Open the web app",
@@ -83,14 +82,12 @@ export const en: Copy = {
             {
                 icon: "layers",
                 title: "Instant, precise definitions",
-                description:
-                    "Every meaning at once, with part of speech and IPA — search and pick the one that fits.",
+                description: "Every meaning at once, with part of speech and IPA — search and pick the one that fits.",
             },
             {
                 icon: "pencil",
                 title: "Make words stick",
-                description:
-                    "Save each word with the sentence you found it in and your own notes.",
+                description: "Save each word with the sentence you found it in and your own notes.",
             },
         ],
     },
@@ -172,21 +169,16 @@ export const en: Copy = {
             flipHint: "Tap to reveal",
             cards: [
                 {
-                    definition:
-                        "Giving off light; glowing or shining brightly.",
+                    definition: "Giving off light; glowing or shining brightly.",
                     example: "The lake turned luminous under the full moon.",
                 },
                 {
-                    definition:
-                        "To walk without a fixed destination, often just for the pleasure of it.",
-                    example:
-                        "We spent the afternoon wandering through the old town.",
+                    definition: "To walk without a fixed destination, often just for the pleasure of it.",
+                    example: "We spent the afternoon wandering through the old town.",
                 },
                 {
-                    definition:
-                        "The point at which something begins or changes; a doorway or entrance.",
-                    example:
-                        "She paused at the threshold, unsure whether to knock.",
+                    definition: "The point at which something begins or changes; a doorway or entrance.",
+                    example: "She paused at the threshold, unsure whether to knock.",
                 },
                 {
                     definition: "In a quick, energetic, and purposeful way.",
@@ -253,8 +245,7 @@ export const en: Copy = {
         donateHeading: "Donate",
         donateSub: "Pick whichever platform you prefer — every bit helps.",
         platforms: {
-            liberapay:
-                "Recurring donations on an open-source platform — no fees.",
+            liberapay: "Recurring donations on an open-source platform — no fees.",
             kofi: "A quick one-off tip — no account needed.",
         },
         otherHeading: "Other ways to help",
@@ -262,24 +253,20 @@ export const en: Copy = {
         other: {
             star: {
                 title: "Star the project on GitHub",
-                description:
-                    "A star makes Word Bank easier to discover and tells us it matters to you.",
+                description: "A star makes Word Bank easier to discover and tells us it matters to you.",
             },
             issues: {
                 title: "Report bugs & share ideas",
-                description:
-                    "Found something broken or missing? An issue on GitHub is a real contribution.",
+                description: "Found something broken or missing? An issue on GitHub is a real contribution.",
             },
             share: {
                 title: "Tell a fellow reader",
-                description:
-                    "Word Bank grows by word of mouth — share it with someone who reads.",
+                description: "Word Bank grows by word of mouth — share it with someone who reads.",
             },
         },
         shareLinks: {
             aria: "Share Word Bank",
-            message:
-                "Word Bank — turn the books you read into vocabulary you keep. Free, open source, offline.",
+            message: "Word Bank — turn the books you read into vocabulary you keep. Free, open source, offline.",
             copy: "Copy link",
             copied: "Copied!",
         },

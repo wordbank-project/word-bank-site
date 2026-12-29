@@ -29,23 +29,18 @@ const svg = (inner: string): string =>
 
 // Non-monetary ways to help; copy lives in `supportPage.other` per locale.
 // The third card ("share") is rendered separately below with the social row.
-const OTHER_WAYS: { key: keyof typeof s.other; href: string; icon: string }[] =
-    [
-        {
-            key: "star",
-            href: REPO_URL,
-            icon: svg(
-                '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z" />',
-            ),
-        },
-        {
-            key: "issues",
-            href: `${REPO_URL}/issues`,
-            icon: svg(
-                '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />',
-            ),
-        },
-    ];
+const OTHER_WAYS: { key: keyof typeof s.other; href: string; icon: string }[] = [
+    {
+        key: "star",
+        href: REPO_URL,
+        icon: svg('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z" />'),
+    },
+    {
+        key: "issues",
+        href: `${REPO_URL}/issues`,
+        icon: svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />'),
+    },
+];
 
 const shareIcon = svg(
     '<circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />',
@@ -80,12 +75,7 @@ const cardClass =
     "rounded-[14px] border border-line bg-card p-6.5 transition-[translate,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-accent/40 hover:shadow-(--shadow) motion-reduce:hover:translate-y-0";
 ---
 
-<Layout
-    lang={lang}
-    subpath="support"
-    title={s.meta.title}
-    description={s.meta.description}
->
+<Layout lang={lang} subpath="support" title={s.meta.title} description={s.meta.description}>
     <a href="#main" class="skip-link">{t.nav.skipToContent}</a>
     <Header lang={lang} subpath="support" />
     <main id="main">
@@ -111,9 +101,7 @@ const cardClass =
                             class:list={["group block no-underline", cardClass]}
                         >
                             <span class="flex items-center justify-between gap-2">
-                                <span class="text-[1.05rem] font-semibold text-ink">
-                                    {p.name}
-                                </span>
+                                <span class="text-[1.05rem] font-semibold text-ink">{p.name}</span>
                                 <span
                                     class="text-accent transition-transform group-hover:translate-x-0.5"
                                     aria-hidden="true"
@@ -121,9 +109,7 @@ const cardClass =
                                     ↗
                                 </span>
                             </span>
-                            <p class="m-0 mt-2 text-[0.93rem] text-ink-muted">
-                                {s.platforms[p.id]}
-                            </p>
+                            <p class="m-0 mt-2 text-[0.93rem] text-ink-muted">{s.platforms[p.id]}</p>
                         </a>
                     ))
                 }
@@ -146,12 +132,8 @@ const cardClass =
                                 class="mb-3.5 inline-flex h-11.5 w-11.5 items-center justify-center rounded-xl bg-accent-soft text-accent"
                                 set:html={icon}
                             />
-                            <h3 class="mb-2 text-[1.05rem]">
-                                {s.other[key].title}
-                            </h3>
-                            <p class="m-0 text-[0.93rem] text-ink-muted">
-                                {s.other[key].description}
-                            </p>
+                            <h3 class="mb-2 text-[1.05rem]">{s.other[key].title}</h3>
+                            <p class="m-0 text-[0.93rem] text-ink-muted">{s.other[key].description}</p>
                         </a>
                     ))
                 }
@@ -166,10 +148,7 @@ const cardClass =
                     <p class="m-0 text-[0.93rem] text-ink-muted">
                         {s.other.share.description}
                     </p>
-                    <nav
-                        class="mt-4 flex flex-wrap gap-2"
-                        aria-label={s.shareLinks.aria}
-                    >
+                    <nav class="mt-4 flex flex-wrap gap-2" aria-label={s.shareLinks.aria}>
                         {
                             SHARE_TARGETS.map(({ name, href }) => (
                                 <a
@@ -186,10 +165,7 @@ const cardClass =
                         }
                         <button
                             type="button"
-                            class:list={[
-                                pillClass,
-                                "cursor-pointer bg-transparent",
-                            ]}
+                            class:list={[pillClass, "cursor-pointer bg-transparent"]}
                             data-copy-link={shareUrl}
                             data-copied-label={s.shareLinks.copied}
                             data-ph-event="share_click"
@@ -202,9 +178,7 @@ const cardClass =
             </div>
 
             <div class="flex justify-center">
-                <p
-                    class="mb-0 max-w-[62ch] text-center text-[0.95rem] text-ink-muted"
-                >
+                <p class="mb-0 max-w-[62ch] text-center text-[0.95rem] text-ink-muted">
                     {s.thanks}
                 </p>
             </div>

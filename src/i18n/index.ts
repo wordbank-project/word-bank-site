@@ -25,10 +25,7 @@ export const DICT_LANGS: DictLang[] = ["en", "nl", "fr", "el"];
 
 // Display metadata per locale — drives the language dropdown (native name bold,
 // English name muted below), plus the `og:locale` meta tag.
-export const LANG_META: Record<
-    Lang,
-    { code: string; native: string; english: string; ogLocale: string }
-> = {
+export const LANG_META: Record<Lang, { code: string; native: string; english: string; ogLocale: string }> = {
     en: {
         code: "EN",
         native: "English",
@@ -212,10 +209,7 @@ export interface Copy {
         platforms: Record<SupportPlatformId, string>; // one blurb per donation platform
         otherHeading: string;
         otherSub: string;
-        other: Record<
-            "star" | "issues" | "share",
-            { title: string; description: string }
-        >;
+        other: Record<"star" | "issues" | "share", { title: string; description: string }>;
         // The social share row inside the "share" card: nav aria label, the
         // prefilled share message, and the copy-link button's two states.
         shareLinks: {

@@ -18,9 +18,7 @@ interface Props {
 // A privacy page without a working contact isn't one: stop the build until
 // CONTACT_EMAIL in src/content.ts is filled in.
 if (!CONTACT_EMAIL) {
-    throw new Error(
-        "Set CONTACT_EMAIL in src/content.ts before building the privacy page.",
-    );
+    throw new Error("Set CONTACT_EMAIL in src/content.ts before building the privacy page.");
 }
 
 const { lang } = Astro.props;
@@ -34,12 +32,7 @@ const h2Class = "mb-3 mt-12 text-left text-[1.4rem]";
 const listClass = "m-0 mb-4 list-disc space-y-2 pl-5 text-ink-soft";
 ---
 
-<Layout
-    lang={lang}
-    subpath="privacy"
-    title={p.meta.title}
-    description={p.meta.description}
->
+<Layout lang={lang} subpath="privacy" title={p.meta.title} description={p.meta.description}>
     <a href="#main" class="skip-link">{t.nav.skipToContent}</a>
     <Header lang={lang} subpath="privacy" />
     <main id="main">
@@ -77,9 +70,7 @@ const listClass = "m-0 mb-4 list-disc space-y-2 pl-5 text-ink-soft";
                     small card, with the column names repeated as labels. */
                 }
                 <div class="overflow-hidden rounded-[14px] border border-line">
-                    <table
-                        class="w-full border-collapse text-left text-[0.93rem]"
-                    >
+                    <table class="w-full border-collapse text-left text-[0.93rem]">
                         <thead class="bg-card max-[720px]:hidden">
                             <tr>
                                 <th class="p-3 font-semibold">
@@ -145,9 +136,7 @@ const listClass = "m-0 mb-4 list-disc space-y-2 pl-5 text-ink-soft";
 
                 <h2 class={h2Class}>{p.contactHeading}</h2>
                 <p class="mb-0 text-ink-soft">
-                    {p.contactPre}<a href={`mailto:${CONTACT_EMAIL}`}
-                        >{CONTACT_EMAIL}</a
-                    >{p.contactMid}<a
+                    {p.contactPre}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{p.contactMid}<a
                         href={`${REPO_URL}/issues`}
                         target="_blank"
                         rel="noopener noreferrer">{p.contactIssuesLink}</a

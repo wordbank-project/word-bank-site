@@ -12,8 +12,7 @@ const KEY = import.meta.env.PUBLIC_POSTHOG_KEY as string | undefined;
 //   set   (local .env) → used as-is; points straight at PostHog, because
 //                        `npm run dev` doesn't apply netlify.toml rewrites
 // `||` rather than `??` so an empty value counts as unset.
-const HOST =
-    (import.meta.env.PUBLIC_POSTHOG_HOST as string | undefined) || "/ingest";
+const HOST = (import.meta.env.PUBLIC_POSTHOG_HOST as string | undefined) || "/ingest";
 
 // PostHog's real app URL, so its links and toolbar don't point at our domain.
 // Keep the region in step with netlify.toml.
@@ -59,9 +58,7 @@ export function initAnalytics(locale: Lang): void {
     // download / CTA conversions with no per-component JS. Uses delegation so it
     // also covers elements added after init.
     document.addEventListener("click", (e) => {
-        const el = (e.target as HTMLElement | null)?.closest<HTMLElement>(
-            "[data-ph-event]",
-        );
+        const el = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-ph-event]");
         const event = el?.dataset.phEvent;
         if (!event) {
             return;
