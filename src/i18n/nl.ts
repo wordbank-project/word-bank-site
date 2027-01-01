@@ -315,7 +315,7 @@ export const nl: Copy = {
                 {
                     feature: "Suggesties terwijl je een woord typt",
                     sent: "De letters die je typte",
-                    to: "Datamuse voor Engels, onze woordenboekserver voor andere talen",
+                    to: "Onze eigen servers (oudere versies van de app: Datamuse voor Engels)",
                 },
                 {
                     feature: "Een woord vertalen (alleen als je erop tikt)",

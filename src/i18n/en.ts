@@ -306,7 +306,7 @@ export const en: Copy = {
                 {
                     feature: "Suggestions while you type a word",
                     sent: "The letters you typed",
-                    to: "Datamuse for English, our dictionary server for other languages",
+                    to: "Our own servers (older versions of the app: Datamuse for English)",
                 },
                 {
                     feature: "Translating a word (only when you tap it)",
