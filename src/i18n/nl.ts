@@ -323,7 +323,7 @@ export const nl: Copy = {
                     to: "Google Translate",
                 },
                 {
-                    feature: "Een woord bewaren",
+                    feature: "Een woord bewaren (alleen als je akkoord ging met delen)",
                     sent: "Alleen het woord en de openbare betekenis, woordsoort en uitspraak. Geen boek, zin, notities of iets over jou.",
                     to: "Onze woordenfeed, openbaar te zien op de woordenmuur van deze website",
                 },
@@ -354,7 +354,7 @@ export const nl: Copy = {
                 },
             ],
             notes: [
-                "Een bewaard woord komt altijd op de openbare woordenmuur. Je kunt dit nog niet uitzetten.",
+                "Woorden die je bewaart, komen alleen op de openbare woordenmuur als je dat goedvindt. De app vraagt het één keer, en je kunt je antwoord aanpassen onder More. Woorden die je eerder deelde, blijven op de muur staan. Oudere versies van de app deelden bewaarde woorden altijd.",
                 "De drie AI-analysefuncties werken alleen als je op de knop drukt. Zet geen namen of andere persoonlijke gegevens in die tekst.",
                 "De dagelijkse oefenherinnering wordt op je telefoon ingepland. Daarvoor wordt niets verstuurd.",
                 "Je gegevens exporteren maakt een bestand op je toestel. Waar het daarna naartoe gaat, kies je zelf.",
@@ -367,7 +367,7 @@ export const nl: Copy = {
                     "De woordenfeed, de AI-functies en het woordenboek draaien op onze eigen servers bij DigitalOcean, bereikbaar via Cloudflare. Ze bewaren:",
                 ],
                 items: [
-                    "De woordenfeed: elk bewaard woord met een teller en de openbare woordenboekgegevens, tot het verwijderd wordt.",
+                    "De woordenfeed: elk gedeeld woord met een teller en de openbare woordenboekgegevens, tot het verwijderd wordt.",
                     "AI-antwoorden: elk antwoord met de tekst waar het over gaat (je zin, notities of recensie, en de titel en auteur van het boek), zodat een herhaalde vraag sneller beantwoord wordt. Dit staat alleen in het geheugen, zonder je naam of IP-adres. Het verdwijnt als nieuwere antwoorden de plaats innemen of als de server herstart.",
                     "Logs: welk adres werd aangeroepen, het resultaat en hoe lang het duurde. Geen IP-adressen en geen tekst die je stuurde. De logs hebben een vaste maximale grootte en oude regels worden overschreven.",
                     "Limieten: je IP-adres wordt één minuut in het geheugen geteld, zodat één persoon niet de gedeelde limieten kan opgebruiken.",

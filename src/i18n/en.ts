@@ -314,7 +314,7 @@ export const en: Copy = {
                     to: "Google Translate",
                 },
                 {
-                    feature: "Saving a word",
+                    feature: "Saving a word (only if you agreed to share)",
                     sent: "Only the word and its public definition, part of speech and pronunciation. No book, sentence, notes or anything about you.",
                     to: "Our word feed, shown publicly on the word wall of this website",
                 },
@@ -345,7 +345,7 @@ export const en: Copy = {
                 },
             ],
             notes: [
-                "Saving a word always adds it to the public word wall. There is no setting to turn this off yet.",
+                "Words you save are only added to the public word wall if you agree. The app asks once, and you can change your answer under More. Words you shared before stay on the wall. Older versions of the app always shared saved words.",
                 "The three AI analysis features only run when you press the button. Don’t put names or other personal details in that text.",
                 "The daily practice reminder is scheduled on your phone. Nothing is sent for it.",
                 "Exporting your data creates a file on your device. Where it goes after that is up to you.",
@@ -358,7 +358,7 @@ export const en: Copy = {
                     "The word feed, the AI features and the dictionary run on our own servers at DigitalOcean, reached through Cloudflare. They keep:",
                 ],
                 items: [
-                    "The word feed: each saved word with a count and its public dictionary information, until it is removed.",
+                    "The word feed: each shared word with a count and its public dictionary information, until it is removed.",
                     "AI answers: each answer with the text it’s about (your sentence, notes or review, and the book’s title and author), so a repeated question is answered faster. This is in memory only, without your name or IP address. It is gone when newer answers push it out or the server restarts.",
                     "Logs: which address was called, the result and how long it took. No IP addresses and no text you sent. The logs have a fixed maximum size, and old lines are overwritten.",
                     "Rate limiting: your IP address is counted in memory for one minute, to stop one person from using up the shared limits.",

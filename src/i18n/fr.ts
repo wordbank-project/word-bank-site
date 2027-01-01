@@ -326,7 +326,7 @@ export const fr: Copy = {
                     to: "Google Traduction",
                 },
                 {
-                    feature: "Enregistrer un mot",
+                    feature: "Enregistrer un mot (seulement si vous avez accepté le partage)",
                     sent: "Uniquement le mot et sa définition publique, sa nature et sa prononciation. Aucun livre, phrase, note ni rien sur vous.",
                     to: "Notre flux de mots, affiché publiquement sur le mur de mots de ce site",
                 },
@@ -357,7 +357,7 @@ export const fr: Copy = {
                 },
             ],
             notes: [
-                "Un mot enregistré est toujours ajouté au mur de mots public. Il n’existe pas encore de réglage pour désactiver cela.",
+                "Les mots que vous enregistrez ne sont ajoutés au mur de mots public que si vous l’acceptez. L’application vous le demande une seule fois, et vous pouvez changer d’avis sous More. Les mots déjà partagés restent sur le mur. Les anciennes versions de l’application partageaient toujours les mots enregistrés.",
                 "Les trois fonctions d’analyse par IA ne s’exécutent que lorsque vous appuyez sur le bouton. N’y mettez pas de noms ni d’autres données personnelles.",
                 "Le rappel d’entraînement quotidien est programmé sur votre téléphone. Rien n’est envoyé pour cela.",
                 "Exporter vos données crée un fichier sur votre appareil. Ce que vous en faites ensuite vous appartient.",
@@ -370,7 +370,7 @@ export const fr: Copy = {
                     "Le flux de mots, les fonctions d’IA et le dictionnaire tournent sur nos propres serveurs chez DigitalOcean, accessibles via Cloudflare. Ils conservent :",
                 ],
                 items: [
-                    "Le flux de mots : chaque mot enregistré avec un compteur et ses informations publiques de dictionnaire, jusqu’à sa suppression.",
+                    "Le flux de mots : chaque mot partagé avec un compteur et ses informations publiques de dictionnaire, jusqu’à sa suppression.",
                     "Les réponses de l’IA : chaque réponse avec le texte concerné (votre phrase, vos notes ou votre critique, et le titre et l’auteur du livre), pour répondre plus vite à une question répétée. Tout cela reste uniquement en mémoire, sans votre nom ni votre adresse IP, et disparaît quand des réponses plus récentes prennent la place ou au redémarrage du serveur.",
                     "Les journaux : quelle adresse a été appelée, le résultat et la durée. Aucune adresse IP et aucun texte envoyé. Les journaux ont une taille maximale fixe et les anciennes lignes sont écrasées.",
                     "La limitation de débit : votre adresse IP est comptée en mémoire pendant une minute, pour éviter qu’une seule personne épuise les limites partagées.",
