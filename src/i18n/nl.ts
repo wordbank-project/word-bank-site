@@ -284,7 +284,7 @@ export const nl: Copy = {
                 "Wat Word Bank op je toestel bewaart, wat het waarheen stuurt, en wat onze servers en deze website bijhouden.",
         },
         heading: "Privacy",
-        updated: "Laatst bijgewerkt: 26 december 2026",
+        updated: "Laatst bijgewerkt: 1 januari 2027",
         intro: "Word Bank wordt gemaakt door één ontwikkelaar, niet door een bedrijf. Deze pagina legt in gewone taal uit wat op je toestel blijft, wat het verlaat en waar het naartoe gaat.",
         summary: {
             heading: "Kort samengevat",
@@ -368,7 +368,7 @@ export const nl: Copy = {
                 ],
                 items: [
                     "De woordenfeed: elk bewaard woord met een teller en de openbare woordenboekgegevens, tot het verwijderd wordt.",
-                    "AI-antwoorden: alleen in het geheugen, zodat een herhaalde vraag sneller beantwoord wordt. Ze verdwijnen als de server herstart.",
+                    "AI-antwoorden: elk antwoord met de tekst waar het over gaat (je zin, notities of recensie, en de titel en auteur van het boek), zodat een herhaalde vraag sneller beantwoord wordt. Dit staat alleen in het geheugen, zonder je naam of IP-adres. Het verdwijnt als nieuwere antwoorden de plaats innemen of als de server herstart.",
                     "Logs: welk adres werd aangeroepen, het resultaat en hoe lang het duurde. Geen IP-adressen en geen tekst die je stuurde. De logs hebben een vaste maximale grootte en oude regels worden overschreven.",
                     "Limieten: je IP-adres wordt één minuut in het geheugen geteld, zodat één persoon niet de gedeelde limieten kan opgebruiken.",
                 ],

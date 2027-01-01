@@ -287,7 +287,7 @@ export const fr: Copy = {
                 "Ce que Word Bank garde sur votre appareil, ce qu’il envoie et où, et ce que nos serveurs et ce site conservent.",
         },
         heading: "Confidentialité",
-        updated: "Dernière mise à jour : 26 décembre 2026",
+        updated: "Dernière mise à jour : 1er janvier 2027",
         intro: "Word Bank est créé par un seul développeur, pas par une entreprise. Cette page explique simplement ce qui reste sur votre appareil, ce qui en sort et où cela va.",
         summary: {
             heading: "En bref",
@@ -371,7 +371,7 @@ export const fr: Copy = {
                 ],
                 items: [
                     "Le flux de mots : chaque mot enregistré avec un compteur et ses informations publiques de dictionnaire, jusqu’à sa suppression.",
-                    "Les réponses de l’IA : en mémoire uniquement, pour répondre plus vite à une question répétée. Elles disparaissent au redémarrage du serveur.",
+                    "Les réponses de l’IA : chaque réponse avec le texte concerné (votre phrase, vos notes ou votre critique, et le titre et l’auteur du livre), pour répondre plus vite à une question répétée. Tout cela reste uniquement en mémoire, sans votre nom ni votre adresse IP, et disparaît quand des réponses plus récentes prennent la place ou au redémarrage du serveur.",
                     "Les journaux : quelle adresse a été appelée, le résultat et la durée. Aucune adresse IP et aucun texte envoyé. Les journaux ont une taille maximale fixe et les anciennes lignes sont écrasées.",
                     "La limitation de débit : votre adresse IP est comptée en mémoire pendant une minute, pour éviter qu’une seule personne épuise les limites partagées.",
                 ],

@@ -279,7 +279,7 @@ export const en: Copy = {
                 "What Word Bank keeps on your device, what it sends where, and what our servers and this website store.",
         },
         heading: "Privacy",
-        updated: "Last updated: 26 December 2026",
+        updated: "Last updated: 1 January 2027",
         intro: "Word Bank is made by one developer, not a company. This page explains in plain language what stays on your device, what leaves it, and where it goes.",
         summary: {
             heading: "The short version",
@@ -359,7 +359,7 @@ export const en: Copy = {
                 ],
                 items: [
                     "The word feed: each saved word with a count and its public dictionary information, until it is removed.",
-                    "AI answers: in memory only, so a repeated question is answered faster. They are gone when the server restarts.",
+                    "AI answers: each answer with the text it’s about (your sentence, notes or review, and the book’s title and author), so a repeated question is answered faster. This is in memory only, without your name or IP address. It is gone when newer answers push it out or the server restarts.",
                     "Logs: which address was called, the result and how long it took. No IP addresses and no text you sent. The logs have a fixed maximum size, and old lines are overwritten.",
                     "Rate limiting: your IP address is counted in memory for one minute, to stop one person from using up the shared limits.",
                 ],
