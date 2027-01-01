@@ -318,7 +318,7 @@ export const fr: Copy = {
                 {
                     feature: "Suggestions pendant que vous tapez un mot",
                     sent: "Les lettres tapées",
-                    to: "Datamuse pour l’anglais, notre serveur de dictionnaire pour les autres langues",
+                    to: "Nos propres serveurs (anciennes versions de l’application : Datamuse pour l’anglais)",
                 },
                 {
                     feature: "Traduire un mot (seulement quand vous le touchez)",
